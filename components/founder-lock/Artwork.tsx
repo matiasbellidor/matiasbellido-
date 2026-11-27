@@ -49,7 +49,7 @@ export function ArtworkCard({ art, ui }: { art: GuideArtwork; ui: Ui }) {
   return (
     <div
       data-artwork={art.id}
-      className={`flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.02] p-3 sm:p-4 ${row ? "gap-4 sm:flex-row sm:items-center sm:gap-6" : ""}`}
+      className={`flex h-full flex-col rounded-3xl border border-[color:var(--tone-edge,rgba(255,255,255,0.1))] bg-black/25 p-3 sm:p-4 ${row ? "gap-4 sm:flex-row sm:items-center sm:gap-6" : ""}`}
     >
       <div className={`overflow-hidden rounded-2xl border border-white/10 ${row ? "mx-auto w-40 shrink-0 sm:mx-0" : ""}`}>
         <ArtworkCanvas art={art} onReady={setCanvas} />
@@ -92,9 +92,9 @@ function Caption({ text, ui }: { text: string; ui: Ui }) {
     }
   };
   return (
-    <div className="mt-4 rounded-2xl border border-[#C9A961]/25 bg-[#C9A961]/[0.04] p-4">
+    <div className="mt-4 rounded-2xl border border-[color:var(--tone-edge,rgba(201,169,97,0.25))] bg-black/30 p-4">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C9A961]">{ui.caption}</span>
+        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--tone-ink,#C9A961)]">{ui.caption}</span>
         <button
           type="button"
           onClick={() => void copy()}

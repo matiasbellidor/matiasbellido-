@@ -8,6 +8,8 @@ export type GuideExample = {
   text: string;
   /** Límite de caracteres de LinkedIn para ese campo: la guía muestra el conteo */
   limit?: number;
+  /** Aptitudes sugeridas para ese texto (se muestran debajo) */
+  skills?: string[];
 };
 
 /* Un cargo, en la sección Experiencia */
@@ -49,9 +51,13 @@ export type GuideExperience = {
   markers: string[];
   skillsLabel: string;
   companies: GuideCompany[];
+  /** Empresas cuyos textos se muestran para copiar debajo del esquema. Sin
+      este campo van todas; con [] no va ninguna (el esquema solo ilustra) */
+  copyCompanies?: string[];
 };
 
-export type GuideSection = {
+/* Un bloque: una tarjeta con título dentro de una sección de color */
+export type GuideBlock = {
   id: string;
   title: string;
   intro?: string;
@@ -102,23 +108,41 @@ export type GuideReference = {
   featured?: string[];
 };
 
-export type GuidePart = {
+/* Color de una sección: cada una tiene el suyo para ver de un vistazo cuándo
+   se cambia de sección (el cian queda para pestañas activas y acciones) */
+export type BandTone = "gold" | "violet" | "emerald" | "rose" | "blue";
+
+/* Una sección: franja de color con su número, título, resumen y bloques */
+export type GuideBand = {
   id: string;
+  tone: BandTone;
+  title: string;
+  /** Una línea para el índice */
+  summary: string;
+  intro?: string;
+  reference?: GuideReference;
+  artworks?: GuideArtwork[];
+  blocks: GuideBlock[];
+};
+
+/* Una pestaña de la guía */
+export type GuideTab = {
+  id: string;
+  /** Lo que dice la pestaña */
   label: string;
+  /** Título del contenido de la pestaña */
   title: string;
   /** Una línea para el índice */
   summary: string;
   intro: string;
-  reference?: GuideReference;
-  artworks?: GuideArtwork[];
-  sections: GuideSection[];
+  bands: GuideBand[];
 };
 
 export type GuideContent = {
   title: string;
   subtitle: string;
   checked: string;
-  parts: GuidePart[];
+  tabs: GuideTab[];
   sources: { label: string; url: string }[];
 };
 
