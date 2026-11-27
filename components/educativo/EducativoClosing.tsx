@@ -5,10 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { BrandName, FitnessSection, Reveal, SectionHeading, WhatsAppButton, useGmailLink, whatsappUrl } from "@/components/fitness/shared";
+import { FitnessSection, Reveal, SectionHeading, WhatsAppButton, useGmailLink, whatsappUrl } from "@/components/fitness/shared";
+import BrandHubLink from "@/components/bellido-asesoramientos/BrandHubLink";
 import { Emoji, type EmojiName } from "./emoji";
 import { EDU_FORM_PREVIEW, EDU_FORM_URL, LINKEDIN_URL } from "./data";
-import logo from "@/app/icon.png";
 /* Logos de apps tal cual, sin círculo ni fondo blanco (regla de Matías del
    2026-11-18; los mismos PNG de los palacios de estudio) */
 import gmailLogo from "@/public/educativo/gmail.png";
@@ -197,10 +197,8 @@ export function EducativoContact() {
         <div className="max-w-6xl mx-auto text-center md:text-left">
           <div className="h-px bg-gradient-to-r from-transparent via-cyan/40 to-transparent" />
           <div className="pt-8 flex flex-col items-center md:flex-row md:items-center md:justify-between gap-4 md:gap-6">
-            <div className="flex items-center gap-3">
-              <Image src={logo} alt="" width={32} height={32} className="w-8 h-8 object-contain" />
-              <BrandName className="text-[1.75rem]" sub={0.38} />
-            </div>
+            {/* La marca es un botón al hub de Bellido Asesoramientos */}
+            <BrandHubLink />
             <Link href="/" className="fit-focus inline-flex min-h-11 items-center rounded text-sm font-medium text-cyan hover:underline underline-offset-4">
               {e.footer.back}
             </Link>

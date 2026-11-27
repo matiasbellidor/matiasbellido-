@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
-import { BrandName, Reveal, WhatsAppButton, useGmailLink, whatsappUrl } from "./shared";
-import logo from "@/app/icon.png";
+import { Reveal, WhatsAppButton, useGmailLink, whatsappUrl } from "./shared";
+import BrandHubLink from "@/components/bellido-asesoramientos/BrandHubLink";
 
 /* Contacto (PDF): el único momento centrado de la página. El objetivo es
    que escriban por WhatsApp: ese es el botón grande; el email va debajo,
@@ -56,10 +56,8 @@ export default function FitnessFinalCta() {
         <div className="max-w-6xl mx-auto text-center md:text-left">
           <div className="h-px bg-gradient-to-r from-transparent via-cyan/40 to-transparent" />
           <div className="pt-8 flex flex-col items-center md:flex-row md:items-center md:justify-between gap-4 md:gap-6">
-            <div className="flex items-center gap-3">
-              <Image src={logo} alt="" width={32} height={32} className="w-8 h-8 object-contain" />
-              <BrandName className="text-[1.75rem]" sub={0.38} />
-            </div>
+            {/* La marca es un botón al hub de Bellido Asesoramientos */}
+            <BrandHubLink />
             {/* min-h-11: 44 px de zona táctil (en el celular medía 20 px de alto) */}
             <Link href="/" className="fit-focus inline-flex min-h-11 items-center rounded text-sm font-medium text-cyan hover:underline underline-offset-4">
               {f.footer.back}
