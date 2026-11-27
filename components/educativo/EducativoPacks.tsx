@@ -6,7 +6,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { EASE, FitnessSection, Reveal, SectionHeading, WhatsAppButton } from "@/components/fitness/shared";
 import { Emoji } from "./emoji";
 import { AddToCartButton } from "./cart";
-import { PACKS, STORE_CART_URL, discountPct, formatPrice, type EducativoPack } from "./data";
+import { PACKS, STORE_CART_URL, discountPct, formatPrice, savingVsSingle, unitPrice, type EducativoPack } from "./data";
 
 /* ── Packs y servicios ──
    Precios en data.ts; descripciones en t.educativo.packs.
@@ -102,6 +102,8 @@ function Price({ pack, compact = false, className = "" }: { pack: EducativoPack;
   const { t, lang } = useLanguage();
   const p = t.educativo.packs;
   const pct = discountPct(pack);
+  const unit = unitPrice(pack);
+  const saving = savingVsSingle(pack);
 
   return (
     <div className={className}>
@@ -114,6 +116,14 @@ function Price({ pack, compact = false, className = "" }: { pack: EducativoPack;
       )}
       <p className={`mt-1 font-display font-bold text-fg tabular-nums ${compact ? "text-2xl" : "text-3xl"}`}>{formatPrice(pack.price, lang)}</p>
       <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-fg-muted">{pack.unit === "month" ? p.perMonth : p.perClass}</p>
+      {/* Packs: la métrica que se compara (precio por clase) y el ahorro contra la clase suelta,
+          calculados con los mismos datos que el precio */}
+      {unit !== null && (
+        <p className={`mt-2 text-sm leading-snug text-fg-soft tabular-nums ${compact ? "md:text-right" : ""}`}>
+          {p.unitPrice.replace("{price}", formatPrice(unit, lang))}
+          {saving !== null && saving > 0 && <span className="text-cyan"> · {p.vsSingle.replace("{pct}", String(saving))}</span>}
+        </p>
+      )}
     </div>
   );
 }

@@ -67,6 +67,8 @@ type FitnessPlan = {
   excluded?: string[];
   /** Precio en pesos argentinos, sin decimales. null → se muestra plans.priceFallback y no va al carrito */
   price: number | null;
+  /** Sesiones guiadas por mes (solo los packs): se muestra el precio por sesión */
+  sessions?: number;
 };
 
 /* Textos del carrito y del pago con Mercado Pago (ver components/fitness/FitnessCart.tsx) */
@@ -240,6 +242,8 @@ type FitnessDict = {
     tabsLabel: string;
     priceFallback: string;
     billing: string;
+    /** Precio por sesión guiada en los packs; {price} = el monto */
+    perSession: string;
     includes: string;
     cta: string;
     /** {plan} se reemplaza por el nombre del plan */
@@ -366,6 +370,9 @@ type EducativoDict = {
     featured: string;
     perMonth: string;
     perClass: string;
+    /** Precio por clase de los packs y cuánto menos que la clase suelta: {price}, {pct} */
+    unitPrice: string;
+    vsSingle: string;
     before: string;
     newTab: string;
     /** Botón tranquilo de consulta por WhatsApp; el mensaje lleva {pack} = nombre del pack */
@@ -513,6 +520,8 @@ type HubDict = {
     accent: string;
     lead: string;
     doors: { href: string; label: string; hint: string }[];
+    /** Prueba debajo de las puertas: solo datos reales (2023, +70, primera charla gratis) */
+    proof: string[];
   };
   marquee: { label: string; items: string[]; pause: string; play: string };
   about: {
@@ -529,7 +538,10 @@ type HubDict = {
     eyebrow: string;
     title: string;
     intro: string;
-    items: { id: "fitness" | "educativo"; name: string; desc: string; includes: string[]; cta: string }[];
+    /** Etiqueta de la línea de precios de cada servicio */
+    priceLabel: string;
+    /** price: «desde» calculado con los mismos datos de las landings ({packs}, {online}, {single}) */
+    items: { id: "fitness" | "educativo"; name: string; desc: string; includes: string[]; cta: string; price: string }[];
     extras: { id: "material" | "afiliados"; text: string; cta: string }[];
   };
   contact: {
@@ -1123,6 +1135,7 @@ export const translations: Record<Lang, Dict> = {
         tabsLabel: "Tipo de servicio",
         priceFallback: "Consultá el valor",
         billing: "por mes",
+        perSession: "≈ {price} por sesión guiada",
         includes: "Incluye",
         extras: "Este pack suma",
         cta: "Consultar por WhatsApp",
@@ -1140,6 +1153,7 @@ export const translations: Record<Lang, Dict> = {
                 name: "Intensive Pack",
                 highlight: "20 sesiones guiadas por mes",
                 price: 395700,
+                sessions: 20,
                 items: [
                   "20 sesiones de entrenamiento guiadas, virtuales o presenciales",
                   "Acceso anticipado a productos y servicios nuevos",
@@ -1153,6 +1167,7 @@ export const translations: Record<Lang, Dict> = {
                 name: "Discipline Pack",
                 highlight: "15 sesiones guiadas por mes",
                 price: 297300,
+                sessions: 15,
                 items: [
                   "15 sesiones de entrenamiento guiadas, virtuales o presenciales",
                   "Acceso anticipado a productos y servicios nuevos",
@@ -1166,6 +1181,7 @@ export const translations: Record<Lang, Dict> = {
                 name: "Inicial Pack",
                 highlight: "8 sesiones guiadas por mes",
                 price: 181000,
+                sessions: 8,
                 excluded: ["Acceso anticipado a productos y servicios nuevos", "Videollamadas semanales", "Acompañamiento motivacional", "Recetario de regalo"],
                 items: ["8 sesiones de entrenamiento guiadas, virtuales o presenciales"],
               },
@@ -1462,6 +1478,8 @@ export const translations: Record<Lang, Dict> = {
         featured: "Recomendado",
         perMonth: "por mes",
         perClass: "por clase",
+        unitPrice: "{price} por clase",
+        vsSingle: "{pct} % menos que la clase suelta",
         before: "Antes",
         newTab: "(se abre en otra pestaña)",
         consult: "Consultar",
@@ -1656,6 +1674,7 @@ export const translations: Record<Lang, Dict> = {
           { href: "/fitness", label: "Fitness", hint: "Entrenamiento y alimentación" },
           { href: "/educativo", label: "Educativo", hint: "Clases particulares 1 a 1" },
         ],
+        proof: ["+70 personas acompañadas desde 2023", "La primera charla es gratis"],
       },
       marquee: {
         label: "Lo que trabajamos",
@@ -1698,20 +1717,23 @@ export const translations: Record<Lang, Dict> = {
         eyebrow: "Servicios",
         title: "Lo que ofrecemos.",
         intro: "Dos áreas, el mismo acompañamiento. Elegí la tuya y mirá todos los planes y precios.",
+        priceLabel: "Precios",
         items: [
           {
             id: "fitness",
             name: "Fitness coaching",
             desc: "Entrenamiento y alimentación personalizados, con seguimiento por WhatsApp. Virtual o presencial.",
             includes: ["Packs con 8, 15 o 20 sesiones guiadas por mes", "Planes online para entrenar por tu cuenta", "Entrenamiento presencial 1 a 1 en el gimnasio", "Guías de anatomía, alimentación y recetas"],
-            cta: "Ver Fitness",
+            cta: "Ver planes de fitness",
+            price: "Packs desde {packs} por mes · planes online desde {online} por mes",
           },
           {
             id: "educativo",
             name: "Clases particulares",
             desc: "Clases virtuales 1 a 1 de nivel primario, secundario y universitario, con temario y consultas las 24 h.",
             includes: ["Packs de 10, 15 o 20 clases por mes", "Planes con una clase por semana o solo asesoramiento", "Clase suelta de una hora", "Reembolso en los packs si no se obtienen los resultados esperados"],
-            cta: "Ver Educativo",
+            cta: "Ver packs de clases",
+            price: "Packs desde {packs} por mes · clase suelta {single}",
           },
         ],
         extras: [
@@ -2202,6 +2224,7 @@ export const translations: Record<Lang, Dict> = {
         tabsLabel: "Service type",
         priceFallback: "Ask for the price",
         billing: "per month",
+        perSession: "≈ {price} per guided session",
         includes: "Includes",
         extras: "This pack adds",
         cta: "Ask on WhatsApp",
@@ -2219,6 +2242,7 @@ export const translations: Record<Lang, Dict> = {
                 name: "Intensive Pack",
                 highlight: "20 guided sessions a month",
                 price: 395700,
+                sessions: 20,
                 items: [
                   "20 guided training sessions, online or in person",
                   "Early access to new products and services",
@@ -2232,6 +2256,7 @@ export const translations: Record<Lang, Dict> = {
                 name: "Discipline Pack",
                 highlight: "15 guided sessions a month",
                 price: 297300,
+                sessions: 15,
                 items: [
                   "15 guided training sessions, online or in person",
                   "Early access to new products and services",
@@ -2245,6 +2270,7 @@ export const translations: Record<Lang, Dict> = {
                 name: "Inicial Pack",
                 highlight: "8 guided sessions a month",
                 price: 181000,
+                sessions: 8,
                 excluded: ["Early access to new products and services", "Weekly video calls", "Motivational support", "Free recipe book"],
                 items: ["8 guided training sessions, online or in person"],
               },
@@ -2523,6 +2549,8 @@ export const translations: Record<Lang, Dict> = {
         featured: "Recommended",
         perMonth: "per month",
         perClass: "per class",
+        unitPrice: "{price} per class",
+        vsSingle: "{pct}% less than a single class",
         before: "Before",
         newTab: "(opens in a new tab)",
         consult: "Ask",
@@ -2717,6 +2745,7 @@ export const translations: Record<Lang, Dict> = {
           { href: "/fitness", label: "Fitness", hint: "Training and nutrition" },
           { href: "/educativo", label: "Education", hint: "1-on-1 private classes" },
         ],
+        proof: ["+70 people supported since 2023", "The first chat is free"],
       },
       marquee: {
         label: "What we work on",
@@ -2759,20 +2788,23 @@ export const translations: Record<Lang, Dict> = {
         eyebrow: "Services",
         title: "What we offer.",
         intro: "Two areas, the same support. Pick yours to see every plan and price.",
+        priceLabel: "Prices",
         items: [
           {
             id: "fitness",
             name: "Fitness coaching",
             desc: "Personalized training and nutrition, with follow-up on WhatsApp. Online or in person.",
             includes: ["Packs with 8, 15 or 20 guided sessions a month", "Online plans to train on your own", "In-person 1-on-1 training at the gym", "Guides on anatomy, nutrition and recipes"],
-            cta: "See Fitness",
+            cta: "See fitness plans",
+            price: "Packs from {packs} a month · online plans from {online} a month",
           },
           {
             id: "educativo",
             name: "Private tutoring",
             desc: "Online 1-on-1 classes for primary, secondary and university students, with a syllabus and questions answered 24/7.",
             includes: ["Packs of 10, 15 or 20 classes a month", "Plans with one class a week or support only", "Single one-hour class", "Refund on packs if the expected results aren't achieved"],
-            cta: "See Education",
+            cta: "See class packs",
+            price: "Packs from {packs} a month · single class {single}",
           },
         ],
         extras: [

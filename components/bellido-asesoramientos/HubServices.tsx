@@ -4,21 +4,42 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { PACKS, formatPrice } from "@/components/educativo/data";
 import { HubEmoji, type HubEmojiName } from "./emoji";
 import { HubReveal, SectionLabel } from "./shared";
 
 /* 04 · Servicios: las dos áreas con lo que incluye cada una (sacado de
-   /fitness y /educativo, donde están los planes y precios) y su CTA, más los
-   extras (material gratis para la UBA y afiliados) en filas tranquilas. */
+   /fitness y /educativo), el precio «desde» de cada una y su CTA, más los
+   extras (material gratis para la UBA y afiliados) en filas tranquilas.
+   Los precios se calculan con los mismos datos que usan las landings
+   (planes de fitness en el diccionario, packs de educativo en data.ts):
+   si cambia un precio allá, cambia acá. */
 
 const HREF = { fitness: "/fitness", educativo: "/educativo" } as const;
 const SERVICE_EMOJI: Record<"fitness" | "educativo", HubEmojiName> = { fitness: "weightlifter", educativo: "book" };
 const EXTRA_HREF = { material: "/educativo#material", afiliados: "/fitness#afiliados" } as const;
 const EXTRA_EMOJI: Record<"material" | "afiliados", HubEmojiName> = { material: "classicalBuilding", afiliados: "moneyBag" };
 
+const minPrice = (prices: (number | null | undefined)[]) => {
+  const valid = prices.filter((n): n is number => typeof n === "number");
+  return valid.length ? Math.min(...valid) : null;
+};
+
 export default function HubServices() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const s = t.hub.services;
+
+  /* «Desde» de cada área, con los datos reales de cada landing */
+  const groups = t.fitness.plans.groups;
+  const fitnessPacks = minPrice(groups.find((g) => g.id === "packs")?.plans.map((p) => p.price) ?? []);
+  const fitnessOnline = minPrice(groups.find((g) => g.id === "planes")?.plans.map((p) => p.price) ?? []);
+  const eduPacks = minPrice(PACKS.filter((p) => p.group === "packs").map((p) => p.price));
+  const eduSingle = PACKS.find((p) => p.group === "single")?.price ?? null;
+  const money = (n: number | null) => (n === null ? "—" : formatPrice(n, lang));
+  const priceLine = (id: "fitness" | "educativo", template: string) =>
+    id === "fitness"
+      ? template.replace("{packs}", money(fitnessPacks)).replace("{online}", money(fitnessOnline))
+      : template.replace("{packs}", money(eduPacks)).replace("{single}", money(eduSingle));
 
   return (
     <section id="servicios" className="relative px-4 py-24 sm:px-6 md:px-16 md:py-32">
@@ -56,6 +77,10 @@ export default function HubServices() {
                     ))}
                   </ul>
                   <div className="mt-auto pt-8">
+                    <p className="mb-5 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm leading-relaxed text-fg tabular-nums">
+                      <span className="mr-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#C9A961]">{s.priceLabel}</span>
+                      {priceLine(item.id, item.price)}
+                    </p>
                     <CtaLink href={HREF[item.id]}>{item.cta}</CtaLink>
                   </div>
                 </article>

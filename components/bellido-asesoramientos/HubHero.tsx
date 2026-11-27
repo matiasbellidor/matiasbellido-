@@ -3,7 +3,7 @@
 import { useRef, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { HubEmoji, type HubEmojiName } from "./emoji";
 
@@ -91,6 +91,15 @@ export default function HubHero() {
             </Link>
           ))}
         </div>
+        {/* Prueba junto a las puertas: cifras reales y la primera charla gratis */}
+        <ul className="hub-shift mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-fg-soft" style={{ "--i": 3 } as CSSProperties}>
+          {h.proof.map((line) => (
+            <li key={line} className="flex items-center gap-2">
+              <Check aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan" />
+              {line}
+            </li>
+          ))}
+        </ul>
       </motion.div>
     </section>
   );

@@ -158,6 +158,10 @@ export default function FitnessPlans() {
               <div className="mt-4 pb-6 border-b border-cyan/15">
                 <p className="font-display text-3xl font-bold text-fg tabular-nums">{plan.price !== null ? formatARS(plan.price) : pl.priceFallback}</p>
                 <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-fg-muted">{pl.billing}</p>
+                {/* Packs: precio por sesión guiada, calculado con el mismo precio y la cantidad de sesiones */}
+                {plan.sessions && plan.price !== null && (
+                  <p className="mt-2 text-sm text-fg-soft tabular-nums">{pl.perSession.replace("{price}", formatARS(Math.round(plan.price / plan.sessions)))}</p>
+                )}
               </div>
               <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-fg-muted">{group.common ? pl.extras : pl.includes}</p>
               <ul className="mt-3 space-y-3 flex-1">
