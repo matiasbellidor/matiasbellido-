@@ -124,7 +124,7 @@ export default function Footer() {
               type="button"
               onClick={() => setCvOpen(true)}
               className={socialClass}
-              aria-label="Curriculum Vitae"
+              aria-label="CV (Curriculum Vitae)"
               aria-haspopup="dialog"
             >
               <span className={`${logoCircle} grid place-items-center bg-electric`}>
@@ -164,7 +164,7 @@ export default function Footer() {
           <p className="mt-3 text-sm text-fg-soft">
             {t.footer.tagline}
           </p>
-          <p className="mt-8 text-xs text-fg-faint">
+          <p className="mt-8 text-xs text-fg-muted">
             {t.footer.rights}
           </p>
         </div>

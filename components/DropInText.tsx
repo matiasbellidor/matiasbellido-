@@ -62,7 +62,10 @@ export default function DropInText({
   if (reduced) return <p className={className}>{text}</p>;
 
   return (
-    <p ref={ref} aria-label={text} className={className}>
+    <p ref={ref} className={className}>
+      {/* El texto entero para lectores de pantalla (aria-label no vale en un <p>);
+          las letras animadas quedan ocultas para ellos */}
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true">
         {text.split(" ").map((w, wi, words) => (
           <Fragment key={`${w}-${wi}`}>

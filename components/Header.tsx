@@ -183,8 +183,9 @@ export default function Header() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={handleLangToggle}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-cyan/10 transition-colors touch-manipulation"
-                  aria-label="Toggle language"
+                  className="flex min-h-[44px] items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-cyan/10 transition-colors touch-manipulation"
+                  /* El nombre incluye el texto visible (ES/EN): WCAG 2.5.3 */
+                  aria-label={lang === "es" ? "Idioma: ES. Cambiar a inglés" : "Language: EN. Switch to Spanish"}
                 >
                   <Languages className="w-4 h-4 text-cyan" />
                   <AnimatePresence mode="wait">
@@ -203,8 +204,8 @@ export default function Header() {
 
                 <button
                   onClick={toggleTheme}
-                  className="p-2 rounded-full hover:bg-cyan/10 transition-colors touch-manipulation"
-                  aria-label="Toggle theme"
+                  className="grid min-h-[44px] min-w-[44px] place-items-center p-2 rounded-full hover:bg-cyan/10 transition-colors touch-manipulation"
+                  aria-label={lang === "es" ? (isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro") : isDark ? "Switch to light theme" : "Switch to dark theme"}
                 >
                   <AnimatePresence mode="wait">
                     {isDark ? (
@@ -221,8 +222,9 @@ export default function Header() {
 
                 <button
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                  className="md:hidden p-2 rounded-full hover:bg-cyan/10 transition-colors touch-manipulation"
-                  aria-label="Toggle menu"
+                  className="md:hidden grid min-h-[44px] min-w-[44px] place-items-center p-2 rounded-full hover:bg-cyan/10 transition-colors touch-manipulation"
+                  aria-label={lang === "es" ? (mobileMenuOpen ? "Cerrar menú" : "Abrir menú") : mobileMenuOpen ? "Close menu" : "Open menu"}
+                  aria-expanded={mobileMenuOpen}
                 >
                   {mobileMenuOpen ? <X className="w-5 h-5 text-cyan" /> : <Menu className="w-5 h-5 text-cyan" />}
                 </button>

@@ -42,7 +42,7 @@ export default function HubHero() {
   const content = useTransform(scrollYProgress, shift(16));
 
   return (
-    <section id="inicio" ref={ref} className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden px-4 pb-12 pt-28 sm:px-6 md:px-16 md:pb-20">
+    <section id="inicio" ref={ref} className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden px-4 pb-12 pt-28 sm:justify-end sm:px-6 md:px-16 md:pb-20">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <motion.div style={{ y: grid }} className="hub-grid absolute inset-0" />
         <motion.div style={{ y: glowA }} className="hub-glow hub-glow--cyan -right-[30vmax] -top-[25vmax] h-[80vmax] w-[80vmax]" />

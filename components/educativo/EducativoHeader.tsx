@@ -111,7 +111,8 @@ export default function EducativoHeader() {
     >
       <div ref={rootRef} className="max-w-6xl mx-auto">
         <div className="liquid-glass relative overflow-hidden rounded-full h-14 pl-3 pr-2 grid grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-2">
-          <a href="#inicio" aria-label={nav.home} className="fit-focus justify-self-start flex items-center gap-2 min-w-0 rounded-full">
+          {/* Sin aria-label: el nombre sale del texto visible («Bellido Asesoramientos»), WCAG 2.5.3 */}
+          <a href="#inicio" className="fit-focus justify-self-start flex items-center gap-2 min-w-0 rounded-full">
             <Image src={logo} alt="" width={32} height={32} priority className="w-8 h-8 object-contain shrink-0" />
             <BrandName className="text-[1.5rem]" sub={0.42} />
           </a>

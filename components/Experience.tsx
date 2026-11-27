@@ -160,11 +160,11 @@ export default function Experience() {
           </div>
           {/* Flechas - solo en desktop. Mobile usa swipe */}
           <div className="hidden md:flex items-center gap-2">
-            <button onClick={scrollPrev} disabled={view.atStart} aria-label="Previous"
+            <button onClick={scrollPrev} disabled={view.atStart} aria-label={lang === "es" ? "Anterior" : "Previous"}
               className="p-2 rounded-full glass hover:shadow-glow transition-all disabled:opacity-10 disabled:cursor-not-allowed disabled:hover:shadow-none touch-manipulation">
               <ChevronLeft className="w-5 h-5 text-cyan" />
             </button>
-            <button onClick={scrollNext} disabled={view.atEnd || isAtEnd} aria-label="Next"
+            <button onClick={scrollNext} disabled={view.atEnd || isAtEnd} aria-label={lang === "es" ? "Siguiente" : "Next"}
               className="p-2 rounded-full glass hover:shadow-glow transition-all disabled:opacity-10 disabled:cursor-not-allowed disabled:hover:shadow-none touch-manipulation">
               <ChevronRight className="w-5 h-5 text-cyan" />
             </button>
@@ -176,7 +176,11 @@ export default function Experience() {
             pb-6 -mb-4: la fila no scrollea en vertical mientras las tarjetas
             entran con y: 20. scroll-pl-* = px-*: el snap alinea cada tarjeta
             con el margen de la sección. */}
+        {/* Región con foco: se recorre con las flechas del teclado (axe: scrollable-region-focusable) */}
         <div ref={carouselRef}
+          tabIndex={0}
+          role="region"
+          aria-label={t.experience.experienceTitle}
           className="flex gap-6 overflow-x-auto overflow-y-hidden snap-x snap-proximity no-scrollbar pb-6 -mb-4 -mx-5 px-5 scroll-pl-5 sm:-mx-6 sm:px-6 sm:scroll-pl-6 md:-mx-16 md:px-16 md:scroll-pl-16"
           style={{
             touchAction: "pan-x pan-y",
@@ -230,7 +234,7 @@ export default function Experience() {
             <button
               key={i}
               onClick={() => scrollToCard(i)}
-              aria-label={`Go to experience ${i + 1}`}
+              aria-label={lang === "es" ? `Ir a la experiencia ${i + 1}` : `Go to experience ${i + 1}`}
               // Zona táctil mínima de 24×24 px (WCAG 2.5.8)
               className="touch-manipulation p-1.5 group inline-flex min-h-6 min-w-6 items-center justify-center"
             >
@@ -312,7 +316,17 @@ export default function Experience() {
                       ))}
                     </ul>
                   )}
-                  <p className="text-[11px] uppercase tracking-wider text-cyan/70 mt-4">{item.clickHint ?? (lang === "es" ? "Click para leer más →" : "Click to read more →")}</p>
+                  {/* Botón real: el resto de la tarjeta se abre con el mouse, esto la abre con teclado y lector de pantalla */}
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setExpandedIdx(i);
+                    }}
+                    className="mt-4 rounded text-xs uppercase tracking-wider text-cyan/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
+                  >
+                    {item.clickHint ?? (lang === "es" ? "Leer más →" : "Read more →")}
+                  </button>
                 </div>
               </motion.div>
             ))}
@@ -400,7 +414,7 @@ export default function Experience() {
                     <Languages className="w-4 h-4 text-cyan" />
                     <span className="text-xs uppercase text-white">{lang}</span>
                   </button>
-                  <button onClick={() => setExpandedIdx(null)} className="p-2.5 rounded-full bg-black/60 backdrop-blur-sm hover:bg-cyan/20 border border-white/10 transition-all touch-manipulation">
+                  <button onClick={() => setExpandedIdx(null)} aria-label={lang === "es" ? "Cerrar" : "Close"} className="p-2.5 rounded-full bg-black/60 backdrop-blur-sm hover:bg-cyan/20 border border-white/10 transition-all touch-manipulation">
                     <X className="w-5 h-5 text-white" />
                   </button>
                 </div>

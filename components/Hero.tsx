@@ -83,14 +83,17 @@ export default function Hero() {
   };
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center px-5 sm:px-6 md:px-10 lg:px-16 py-24">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-center w-full min-w-0">
+    <section id="home" className="relative min-h-screen flex items-center px-5 sm:px-6 md:px-10 lg:px-16 pt-20 pb-16 sm:py-24">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 lg:gap-12 items-center w-full min-w-0">
         {/* ── Columna izquierda: foto con tilt 3D + aurora ──
             (las redes viven solo en Contacto, al final del sitio) */}
         <div className="hero-photo-in relative flex flex-col items-center">
-          {/* Mobile: 260px de ancho para que nombre, intro y botones entren en
-              la primera pantalla (a ancho completo la foto la ocupaba entera) */}
-          <div className="relative w-full max-w-[260px] sm:max-w-sm" style={{ perspective: 1100 }}>
+          {/* Mobile: 180px de ancho y menos aire arriba (el header termina en
+              ~74px) para que nombre, intro y botones entren en la primera
+              pantalla: con 260px los botones arrancaban en y=800 de 812 y en
+              375×667 no se veía ninguno (auditoría 2026-11-27). En pantallas
+              de menos de 700px de alto, 140px. */}
+          <div className="relative w-full max-w-[180px] [@media(max-height:700px)]:max-w-[140px] sm:max-w-sm sm:[@media(max-height:700px)]:max-w-sm" style={{ perspective: 1100 }}>
             {/* Aurora animada (reemplaza al glow estático) */}
             <div className="aurora-wrap" aria-hidden="true">
               <span className="aurora-blob aurora-blob-1" />
@@ -112,10 +115,10 @@ export default function Hero() {
                 fill
                 priority
                 quality={80}
-                /* En mobile la foto mide 260px; declarar 240px hace que las
-                   pantallas 3x bajen la de 768w y las 2x la de 512w (nítidas
-                   igual), en vez de saltar a 1024w. sm+: 384px reales. */
-                sizes="(max-width: 640px) 240px, 384px"
+                /* En mobile la foto mide 180px: las pantallas 3x bajan la de
+                   640w y las 2x la de 384w (nítidas), en vez de saltar a
+                   1024w. sm+: 384px reales. */
+                sizes="(max-width: 640px) 180px, 384px"
                 className="object-cover object-top scale-90"
               />
 

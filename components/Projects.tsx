@@ -742,7 +742,18 @@ function ProjectCard({ project, index, onClick, lang, onAsesoramientosClick, onO
           {project.tags.map((tag) => <span key={tag} className="text-[10px] px-2.5 py-1 rounded-full bg-electric/10 text-cyan border border-cyan/20">{tag}</span>)}
         </div>
 
-        <p className="text-[10px] uppercase tracking-wider text-cyan/70 mt-3">{project.clickHint ?? (lang === "es" ? "Click para leer más →" : "Click to read more →")}</p>
+        {/* Botón real: la tarjeta entera se abre con el mouse; esto la abre con teclado y
+            lector de pantalla (un role="button" en la tarjeta anidaría los botones de Propuesta) */}
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onClick();
+          }}
+          className="mt-3 self-start rounded text-xs uppercase tracking-wider text-cyan/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
+        >
+          {project.clickHint ?? (lang === "es" ? "Leer más →" : "Read more →")}
+        </button>
       </div>
     </motion.article>
   );

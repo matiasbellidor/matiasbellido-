@@ -51,7 +51,8 @@ export default function FitnessFinalCta() {
       {/* Pie: centrado en el celular (pedido de Matías); desde md, la marca a
           la izquierda y la vuelta al portfolio a la derecha, con los textos
           alineados a la izquierda */}
-      <footer className="px-4 sm:px-6 md:px-16 pb-12">
+      {/* pb-28: el botón flotante del carrito no tapa la última línea legal */}
+      <footer className="px-4 sm:px-6 md:px-16 pb-28">
         <div className="max-w-6xl mx-auto text-center md:text-left">
           <div className="h-px bg-gradient-to-r from-transparent via-cyan/40 to-transparent" />
           <div className="pt-8 flex flex-col items-center md:flex-row md:items-center md:justify-between gap-4 md:gap-6">
