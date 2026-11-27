@@ -130,6 +130,17 @@ export default function FounderGuide({ guide }: { guide: FounderGuideContent }) 
     el.scrollIntoView();
   }, [tabId]);
 
+  /* El encabezado fijo mide 56 px: sin esto, al enfocar con teclado un elemento
+     de arriba de la pantalla quedaría tapado */
+  useEffect(() => {
+    const root = document.documentElement;
+    const previous = root.style.scrollPaddingTop;
+    root.style.scrollPaddingTop = "5rem";
+    return () => {
+      root.style.scrollPaddingTop = previous;
+    };
+  }, []);
+
   /* Sección que se está leyendo, para marcarla en el menú lateral */
   useEffect(() => {
     let frame = 0;
@@ -248,7 +259,7 @@ export default function FounderGuide({ guide }: { guide: FounderGuideContent }) 
             </div>
           </nav>
 
-          <div ref={panelRef} id="guia-panel" role="tabpanel" aria-labelledby={`tab-${tab.id}`} tabIndex={0} className="min-w-0 scroll-mt-20 outline-none">
+          <div ref={panelRef} id="guia-panel" role="tabpanel" aria-labelledby={`tab-${tab.id}`} className="min-w-0 scroll-mt-20">
             <TabPanel key={tab.id} tab={tab} ui={ui} />
           </div>
         </div>
@@ -332,7 +343,7 @@ function TabPanel({ tab, ui }: { tab: GuideTab; ui: Ui }) {
   return (
     <>
       <header>
-        <h2 className="font-hub text-[clamp(1.75rem,4.5vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-fg">{tab.title}</h2>
+        <h2 className="font-hub text-[clamp(1.75rem,4.5vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-fg [text-wrap:balance]">{tab.title}</h2>
         <p className="mt-4 max-w-3xl leading-relaxed text-fg-soft">{withMarks(tab.intro)}</p>
       </header>
 
@@ -390,7 +401,7 @@ function Band({ band, n, ui }: { band: GuideBand; n: number; ui: Ui }) {
             {ui.backToIndex}
           </a>
         </div>
-        <h3 id={`${band.id}-title`} className="mt-4 font-hub text-[clamp(1.5rem,3.5vw,2.25rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-fg">
+        <h3 id={`${band.id}-title`} className="mt-4 font-hub text-[clamp(1.5rem,3.5vw,2.25rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-fg [text-wrap:balance]">
           {band.title}
         </h3>
         <p className="mt-2 max-w-3xl text-sm text-fg-muted">{band.summary}</p>
@@ -443,7 +454,7 @@ function Bullet({ item }: { item: GuideBullet }) {
 function Block({ block, number, ui }: { block: GuideBlock; number: string; ui: Ui }) {
   return (
     <section id={block.id} aria-labelledby={`${block.id}-title`} className="scroll-mt-20 rounded-2xl border border-[color:var(--tone-edge)] bg-black/25 p-4 sm:p-6">
-      <h4 id={`${block.id}-title`} className="font-hub text-xl font-semibold text-fg md:text-2xl">
+      <h4 id={`${block.id}-title`} className="font-hub text-xl font-semibold text-fg [text-wrap:balance] md:text-2xl">
         <span className="mr-2 tabular-nums text-[color:var(--tone-ink)]">{number}</span>
         {withMarks(block.title)}
       </h4>
