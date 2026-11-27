@@ -16,6 +16,26 @@ const nextConfig = {
   // hub en React de app/bellido-asesoramientos/page.tsx, que queda de respaldo:
   // sacando este rewrite vuelve. La guía privada (/bellido-asesoramientos/founder),
   // la API del candado y la imagen OG siguen saliendo de app/.
+  // Sin el encabezado "X-Powered-By: Next.js" (no anuncia la tecnología)
+  poweredByHeader: false,
+  // Encabezados de seguridad en todo el sitio: sin rastreo de tipo de archivo,
+  // referer recortado a otros sitios, nadie puede meter el sitio en un iframe
+  // ajeno (clickjacking, por ejemplo sobre la ventana del PIN) y sin acceso a
+  // cámara, micrófono ni ubicación.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+        ],
+      },
+    ];
+  },
   async rewrites() {
     return {
       beforeFiles: [{ source: "/bellido-asesoramientos", destination: "/bellido-asesoramientos/index.html" }],
