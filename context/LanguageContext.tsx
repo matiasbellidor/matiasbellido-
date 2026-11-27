@@ -342,6 +342,13 @@ type EducativoDict = {
     subjectsTitle: string;
     /** Materias que da Matías, de más a menos pedidas (la última invita a consultar por otras) */
     subjects: string[];
+    /** Carrusel de materias: botón que despliega la lista completa, consulta por otras (WhatsApp) y pausa (WCAG 2.2.2) */
+    subjectsAll: string;
+    subjectsHide: string;
+    subjectsAsk: string;
+    subjectsAskMessage: string;
+    subjectsPause: string;
+    subjectsPlay: string;
     /** Niveles a los que adapta las clases */
     levels: string;
     /** Invitación al portfolio profesional (link a /) */
@@ -367,6 +374,11 @@ type EducativoDict = {
     descriptions: Record<EducativoPackId, string>;
     /** Lo que incluye cada plan, textual de las fichas de la tienda de Matías */
     includes: Record<"black" | "avanzado" | "smart", string[]>;
+    /** Lo que ese plan NO trae (se muestra con "−"): beneficios que sí están en otro plan, para comparar de un vistazo */
+    excludes: Record<"black" | "avanzado" | "smart", string[]>;
+    /** Títulos de las dos listas de un plan: lo que incluye y lo que no */
+    yes: string;
+    no: string;
     featured: string;
     perMonth: string;
     perClass: string;
@@ -1425,6 +1437,12 @@ export const translations: Record<Lang, Dict> = {
         text: "Doy clases desde 2023 y me reparto las clases con otros profes de mi equipo: algunas las doy yo y otras un profe asignado según tu materia, siempre con el mismo método. Superviso que todo funcione. Trabajo con estadística, datos y programación en mis propios proyectos, así que no te explico solo la cuenta: te explico para qué sirve y cuándo usarla.",
         subjectsTitle: "Materias",
         subjects: ["Matemática", "Álgebra", "Estadística", "Economía", "Contabilidad", "Microeconomía", "Macroeconomía", "Inglés", "Excel", "Python", "SQL", "Inteligencia Artificial", "HTML", "Y más: consultame la tuya"],
+        subjectsAll: "Ver lista completa de materias",
+        subjectsHide: "Ocultar la lista",
+        subjectsAsk: "Consultar por otras materias",
+        subjectsAskMessage: "Hola Matías, quería consultar si das clases de: ",
+        subjectsPause: "Pausar el carrusel de materias",
+        subjectsPlay: "Reanudar el carrusel de materias",
         levels: "Adaptadas a nivel primario, secundario y universitario.",
         portfolioIntro: "¿Querés conocerme mejor?",
         portfolioCta: "Ver mi portfolio profesional",
@@ -1475,6 +1493,13 @@ export const translations: Record<Lang, Dict> = {
           avanzado: ["Temario organizacional en pasos", "Asesoramiento semanal", "Videos explicativos personalizados", "16,1% de descuento en el próximo mes de suscripción"],
           smart: ["Temario organizacional en pasos", "Asesoramiento semanal", "12,7% de descuento en el próximo mes de suscripción"],
         },
+        excludes: {
+          black: [],
+          avanzado: ["Clases 1 a 1", "Asesoramiento P2P las 24 h", "Reembolso de no obtener resultados esperados"],
+          smart: ["Clases 1 a 1", "Asesoramiento P2P las 24 h", "Videos explicativos personalizados", "Reembolso de no obtener resultados esperados"],
+        },
+        yes: "Incluye",
+        no: "No incluye",
         featured: "Recomendado",
         perMonth: "por mes",
         perClass: "por clase",
@@ -2496,6 +2521,12 @@ export const translations: Record<Lang, Dict> = {
         text: "I've been tutoring since 2023 and I share the classes with other tutors on my team: I teach some myself and others are taught by a tutor assigned to your subject, always with the same method. I make sure everything runs right. I work with statistics, data and programming in my own projects, so I don't just explain the math: I explain what it's for and when to use it.",
         subjectsTitle: "Subjects",
         subjects: ["Mathematics", "Algebra", "Statistics", "Economics", "Accounting", "Microeconomics", "Macroeconomics", "English", "Excel", "Python", "SQL", "Artificial Intelligence", "HTML", "And more: ask about yours"],
+        subjectsAll: "See the full list of subjects",
+        subjectsHide: "Hide the list",
+        subjectsAsk: "Ask about other subjects",
+        subjectsAskMessage: "Hi Matías, I'd like to ask if you teach: ",
+        subjectsPause: "Pause the subjects carousel",
+        subjectsPlay: "Resume the subjects carousel",
         levels: "Adapted to primary, secondary and university levels.",
         portfolioIntro: "Want to get to know me better?",
         portfolioCta: "See my professional portfolio",
@@ -2546,6 +2577,13 @@ export const translations: Record<Lang, Dict> = {
           avanzado: ["Step-by-step study syllabus", "Weekly support", "Personalized explanatory videos", "16.1% off the next month of your subscription"],
           smart: ["Step-by-step study syllabus", "Weekly support", "12.7% off the next month of your subscription"],
         },
+        excludes: {
+          black: [],
+          avanzado: ["1-on-1 classes", "Personalized P2P support, 24 h", "Refund if the expected results aren't achieved"],
+          smart: ["1-on-1 classes", "Personalized P2P support, 24 h", "Personalized explanatory videos", "Refund if the expected results aren't achieved"],
+        },
+        yes: "Includes",
+        no: "Not included",
         featured: "Recommended",
         perMonth: "per month",
         perClass: "per class",

@@ -1,11 +1,13 @@
 "use client";
 
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, List, Pause, Play } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { EASE, FitnessSection, Reveal, SectionHeading, WhatsAppButton } from "@/components/fitness/shared";
 import { Emoji, type EmojiName } from "./emoji";
+import subjectStyles from "./subjects.module.css";
 
 /* Secciones de contenido de /educativo, con las mismas piezas que /fitness
    (FitnessSection, SectionHeading, Reveal, .fit-surface). Propuesta corta:
@@ -65,18 +67,7 @@ export function EducativoAbout() {
         <h2 className={H2}>{a.title}</h2>
         <p className="mt-6 text-base md:text-lg text-fg-soft leading-relaxed">{a.text}</p>
         <h3 className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-fg-muted">{a.subjectsTitle}</h3>
-        <ul className="mt-3 flex flex-wrap gap-2">
-          {a.subjects.map((subject, i) => (
-            <li
-              key={subject}
-              className={`rounded-full border px-3.5 py-1.5 text-sm font-medium ${
-                i === a.subjects.length - 1 ? "border-dashed border-cyan/40 text-fg-soft" : "border-cyan/25 bg-cyan/5 text-fg"
-              }`}
-            >
-              {subject}
-            </li>
-          ))}
-        </ul>
+        <SubjectsCarousel />
         <p className="mt-3 text-sm text-fg-soft">{a.levels}</p>
         {/* Para quien quiere saber más de Matías: al portfolio profesional, discreto */}
         <p className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-fg-soft">
@@ -91,6 +82,111 @@ export function EducativoAbout() {
         </p>
       </Reveal>
     </FitnessSection>
+  );
+}
+
+/* ── Materias: carrusel que pasa solo (pedido de Matías, como la cinta del
+   hub anterior), más lento con el mouse encima, quieto fuera de pantalla y
+   con botón de pausa (WCAG 2.2.2). Abajo, "Ver lista completa" despliega
+   todas y "Consultar por otras materias" abre WhatsApp. La última materia
+   ("Y más: consultame la tuya") no va en el carrusel: la reemplaza ese botón.
+   Solo la primera copia del carrusel es accesible; la segunda va aria-hidden. ── */
+function SubjectsCarousel() {
+  const { t } = useLanguage();
+  const a = t.educativo.about;
+  const list = a.subjects.slice(0, -1);
+  const [open, setOpen] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const listId = useId();
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  /* Con el mouse encima va más lento, sin saltar (updatePlaybackRate) */
+  const setRate = (rate: number) => {
+    wrapRef.current?.querySelector(`.${subjectStyles.track}`)?.getAnimations().forEach((animation) => animation.updatePlaybackRate(rate));
+  };
+
+  const chip = "whitespace-nowrap rounded-full border border-cyan/25 bg-cyan/5 px-4 py-2 text-sm font-medium text-fg";
+  const row = (dup: boolean) => (
+    <ul className={`${subjectStyles.row} ${dup ? subjectStyles.dup : ""}`} aria-hidden={dup || undefined}>
+      {list.map((subject) => (
+        <li key={subject} className={`mx-1.5 ${chip}`}>
+          {subject}
+        </li>
+      ))}
+    </ul>
+  );
+
+  return (
+    <div className="mt-3">
+      {/* El botón de pausa va al costado (no encima): así no tapa ninguna materia */}
+      <div className="flex items-center gap-2">
+        <div
+          ref={wrapRef}
+          className={`${subjectStyles.marquee} min-w-0 flex-1`}
+          data-playing={paused || !visible ? "false" : "true"}
+          onPointerEnter={(e) => e.pointerType === "mouse" && setRate(0.35)}
+          onPointerLeave={(e) => e.pointerType === "mouse" && setRate(1)}
+        >
+          <div className={subjectStyles.track}>
+            {row(false)}
+            {row(true)}
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => setPaused((p) => !p)}
+          aria-label={paused ? a.subjectsPlay : a.subjectsPause}
+          className="fit-focus grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/15 bg-white/[0.03] text-fg-soft transition-colors hover:text-fg motion-reduce:hidden"
+        >
+          {paused ? <Play aria-hidden="true" className="h-4 w-4" /> : <Pause aria-hidden="true" className="h-4 w-4" />}
+        </button>
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={listId}
+          onClick={() => setOpen((o) => !o)}
+          className="fit-surface fit-focus inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold text-fg transition-colors hover:border-cyan/40 touch-manipulation"
+        >
+          <List aria-hidden="true" className="h-4 w-4 text-cyan" />
+          {open ? a.subjectsHide : a.subjectsAll}
+          <ChevronDown
+            aria-hidden="true"
+            className={`h-4 w-4 text-cyan transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
+          />
+        </button>
+        <WhatsAppButton message={a.subjectsAskMessage} label={a.subjectsAsk} size="sm" variant="quiet" />
+      </div>
+
+      {/* Lista completa: se despliega con grid-template-rows (sin medir en JS) */}
+      <div
+        id={listId}
+        aria-hidden={!open}
+        className="grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none"
+        style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
+      >
+        <div className="overflow-hidden">
+          <ul className="flex flex-wrap gap-2 pt-4">
+            {list.map((subject) => (
+              <li key={subject} className={chip}>
+                {subject}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
   );
 }
 

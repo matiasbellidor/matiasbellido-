@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check } from "lucide-react";
+import { Check, Minus } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { EASE, FitnessSection, Reveal, SectionHeading, WhatsAppButton } from "@/components/fitness/shared";
 import { Emoji } from "./emoji";
@@ -152,6 +152,15 @@ function StoreLink({ href, label, hidden }: { href: string; label: string; hidde
   );
 }
 
+function IncludeItem({ item }: { item: string }) {
+  return (
+    <li className="flex gap-2 text-sm text-fg leading-snug">
+      <Check className="w-4 h-4 shrink-0 mt-0.5 text-cyan" aria-hidden="true" strokeWidth={3} />
+      {item}
+    </li>
+  );
+}
+
 /* Planes y clase suelta: una fila por opción (nombre, una línea y todo lo
    que incluye · precio · acciones). La lista de cada plan es la de su ficha
    en la tienda: la persona entiende acá qué compra, sin salir de la página.
@@ -160,6 +169,8 @@ function OtherRow({ pack, index }: { pack: EducativoPack; index: number }) {
   const { t } = useLanguage();
   const p = t.educativo.packs;
   const includes = pack.id in p.includes ? p.includes[pack.id as keyof typeof p.includes] : null;
+  /* Lo que no trae este plan y sí otro: con "−", en gris, para comparar de un vistazo (pedido de Matías) */
+  const excludes = pack.id in p.excludes ? p.excludes[pack.id as keyof typeof p.excludes] : [];
 
   return (
     <motion.li
@@ -172,15 +183,40 @@ function OtherRow({ pack, index }: { pack: EducativoPack; index: number }) {
         <div className="min-w-0">
           <h3 className="font-display text-lg font-bold text-fg">{pack.name}</h3>
           <p className="mt-1 text-sm text-fg-soft leading-relaxed">{p.descriptions[pack.id]}</p>
-          {includes && (
+          {includes && excludes.length === 0 && (
             <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5">
               {includes.map((item) => (
-                <li key={item} className="flex gap-2 text-sm text-fg leading-snug">
-                  <Check className="w-4 h-4 shrink-0 mt-0.5 text-cyan" aria-hidden="true" strokeWidth={3} />
-                  {item}
-                </li>
+                <IncludeItem key={item} item={item} />
               ))}
             </ul>
+          )}
+          {/* Con algo que no trae: dos listas con título, "Incluye" (✓) y "No incluye" (−) */}
+          {includes && excludes.length > 0 && (
+            <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+              <div>
+                <p id={`${pack.id}-yes`} className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-cyan">
+                  {p.yes}
+                </p>
+                <ul aria-labelledby={`${pack.id}-yes`} className="grid gap-y-1.5">
+                  {includes.map((item) => (
+                    <IncludeItem key={item} item={item} />
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p id={`${pack.id}-no`} className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-fg-muted">
+                  {p.no}
+                </p>
+                <ul aria-labelledby={`${pack.id}-no`} className="grid gap-y-1.5">
+                  {excludes.map((item) => (
+                    <li key={item} className="flex gap-2 text-sm text-fg-muted leading-snug">
+                      <Minus className="w-4 h-4 shrink-0 mt-0.5 text-fg-muted" aria-hidden="true" strokeWidth={3} />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           )}
         </div>
         <Price pack={pack} compact className="md:text-right" />

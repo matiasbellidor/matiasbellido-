@@ -1,0 +1,54 @@
+/* Carrusel de materias de /educativo (mismo patrón que la cinta del hub
+   anterior). La lista va dos veces: al llegar a -50 % está donde empezó.
+   Se pausa con el botón y fuera de pantalla (data-playing="false"). Con
+   "reducir movimiento" es una lista quieta, en varias líneas. */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: subjects-marquee 40s linear infinite;
+  will-change: transform;
+}
+
+.marquee[data-playing="false"] .track {
+  animation-play-state: paused;
+}
+
+.row {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 4px 0;
+}
+
+@keyframes subjects-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .track {
+    width: auto;
+    animation: none;
+  }
+
+  .row {
+    flex-wrap: wrap;
+    gap: 8px 0;
+  }
+
+  .dup {
+    display: none;
+  }
+}

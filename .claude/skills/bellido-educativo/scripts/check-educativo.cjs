@@ -164,6 +164,19 @@ async function scrollThrough(page) {
     ok("Quién soy: botón al portfolio profesional (misma pestaña)", (await portfolioLink.count()) === 1 && !(await portfolioLink.getAttribute("target")) && /portfolio profesional/i.test(await portfolioLink.innerText()));
     ok("lista las materias y dice Actuario", ["Matemática", "Estadística", "Contabilidad", "Macroeconomía", "Inglés", "Excel", "Python", "SQL", "HTML", "Inteligencia Artificial"].every((m) => bodyText.includes(m)) && /Estudio Actuario en la UBA/.test(bodyText) && /primario, secundario y universitario/.test(bodyText));
     ok("aclara que muchas clases las da alguien del equipo", /me reparto las clases con otros profes/.test(await page.$eval("#sobre-mi", (s) => s.innerText)));
+    // Materias: carrusel (dos copias, la segunda aria-hidden) con pausa, lista completa desplegable y consulta por WhatsApp
+    const carousel = await page.$$eval("#sobre-mi ul", (uls) => uls.map((u) => ({ hidden: u.getAttribute("aria-hidden"), n: u.children.length })));
+    ok("carrusel de materias: 13 materias, copia aria-hidden y lista completa", carousel.length >= 3 && carousel[0].n === 13 && carousel[1].hidden === "true", JSON.stringify(carousel));
+    ok("carrusel con botón de pausa", (await page.locator("#sobre-mi button[aria-label*='carrusel']").count()) === 1);
+    const allBtn = page.locator("#sobre-mi button[aria-expanded]");
+    ok("'Ver lista completa de materias' cerrado por defecto", (await allBtn.getAttribute("aria-expanded")) === "false" && /lista completa/i.test(await allBtn.innerText()));
+    await allBtn.click();
+    await page.waitForTimeout(450);
+    const listOpen = await page.evaluate(() => { const b = document.querySelector("#sobre-mi button[aria-expanded]"); const r = document.getElementById(b.getAttribute("aria-controls")); return { exp: b.getAttribute("aria-expanded"), h: r.getBoundingClientRect().height, hidden: r.getAttribute("aria-hidden") }; });
+    ok("al tocarlo se despliega la lista", listOpen.exp === "true" && listOpen.h > 30 && listOpen.hidden === "false", JSON.stringify(listOpen));
+    await allBtn.click();
+    const ask = await page.$eval("#sobre-mi a[href*='wa.me']", (a) => ({ href: decodeURIComponent(a.href), text: a.innerText.trim(), target: a.target }));
+    ok("'Consultar por otras materias' abre WhatsApp con el mensaje", /Consultar por otras materias/.test(ask.text) && /si das clases de/.test(ask.href) && ask.target === "_blank", JSON.stringify(ask));
     ok("sin 'Para padres' en la página", !/Para padres|Para madres/.test(await page.evaluate(() => document.body.innerText)));
     const first = page.locator("#preguntas button[aria-expanded]").first();
     await first.click();
