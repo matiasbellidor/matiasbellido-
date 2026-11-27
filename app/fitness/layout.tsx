@@ -21,15 +21,17 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
+  alternates: { canonical: "/fitness" },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
+    url: "/fitness",
     siteName: "Bellido Asesoramientos",
     locale: "es_AR",
     type: "website",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
   },

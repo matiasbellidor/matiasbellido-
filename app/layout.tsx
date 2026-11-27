@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { ModalProvider } from "@/context/ModalContext";
 import CursorGlow from "@/components/CursorGlow";
+import { SITE_URL } from "@/lib/site";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
@@ -13,7 +14,12 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+/* metadataBase: el dominio real del deploy (lib/site.ts). Las rutas hijas
+   heredan la base y resuelven sus canonical y OG contra ella. La imagen para
+   compartir sale de app/opengraph-image.tsx. */
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
   title: "Matías Bellido — Actuario & Data Analyst",
   description: "Portfolio profesional de Matías Bellido. Actuario, Data Analyst y emprendedor enfocado en soluciones digitales y gestión estratégica.",
   icons: {
@@ -24,8 +30,10 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Matías Bellido — Actuario & Data Analyst",
     description: "Portfolio profesional de Matías Bellido. Actuario, Data Analyst y emprendedor enfocado en soluciones digitales y gestión estratégica.",
-    url: "https://portfoliobellido.vercel.app",
+    url: "/",
     siteName: "Portfolio Bellido",
+    locale: "es_AR",
+    alternateLocale: ["en_US"],
     type: "website",
   },
   twitter: {

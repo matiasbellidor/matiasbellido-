@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { preload } from "react-dom";
 import ForceDark from "@/components/bellido-asesoramientos/ForceDark";
+import { SITE_URL } from "@/lib/site";
 /* Mismo material que /fitness y /educativo (vidrio, CTA, foco, marca en Cinzel) */
 import "../fitness/fitness.css";
 import "./hub.css";
@@ -32,7 +33,7 @@ const DESCRIPTION =
   "Coaching fitness y clases particulares con un mismo método: diagnóstico, plan a medida y seguimiento. Fundada por Matías Rodrigo Bellido, estudiante de Actuario en la FCE-UBA.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portfoliobellido.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/bellido-asesoramientos" },
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
   },

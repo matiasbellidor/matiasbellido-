@@ -14,15 +14,17 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
+  alternates: { canonical: "/educativo" },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
+    url: "/educativo",
     siteName: "Bellido Asesoramientos",
     locale: "es_AR",
     type: "website",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
   },

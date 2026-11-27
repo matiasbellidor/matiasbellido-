@@ -1,5 +1,6 @@
 import "server-only";
 import type { FounderGuideContent, GuideExperience } from "./types";
+import { SITE_URL } from "@/lib/site";
 
 /* Guía privada «Founder LinkedIn Playbook» (es y en), en tres partes:
    qué poner en el perfil personal, qué poner en la página de la empresa y qué
@@ -11,7 +12,8 @@ import type { FounderGuideContent, GuideExperience } from "./types";
    se pudo confirmar en una fuente oficial dice «verificá en LinkedIn».
    El nombre de Matías va siempre completo: Matías Rodrigo Bellido. */
 
-const SITE = "https://portfoliobellido.vercel.app";
+/* El dominio real del deploy (antes apuntaba a portfoliobellido.vercel.app, que da 404) */
+const SITE = SITE_URL;
 const HUB = `${SITE}/bellido-asesoramientos`;
 
 const SOURCES = [
