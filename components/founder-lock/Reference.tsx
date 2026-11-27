@@ -196,11 +196,12 @@ export function ExperienceReference({ data }: { data: GuideExperience }) {
                   </p>
                   <RoleBody role={role} data={data} place={company.place} />
                 </div>
-                {c === groupedIndex + 1 && <Marker n={4} className="right-0 top-5" />}
+                {data.markers.length >= 4 && groupedIndex >= 0 && c === groupedIndex + 1 && <Marker n={4} className="right-0 top-5" />}
               </li>
             );
           }
-          const first = c === groupedIndex;
+          /* Los marcadores 1 a 3 van solo si el esquema los define (el de Founder no tiene) */
+          const first = c === groupedIndex && data.markers.length >= 3;
           const start = company.roles.map((role) => role.start).sort()[0];
           const ends = company.roles.map((role) => role.end);
           const end = ends.every(Boolean) ? (ends as string[]).sort().at(-1) : undefined;

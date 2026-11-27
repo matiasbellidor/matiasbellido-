@@ -55,7 +55,7 @@ const TAGLINE_EN = "Fitness coaching and private tutoring. We build a plan aroun
    semanales. Números que dio Matías: +70 en total, +30 en fitness y +40 en
    clases. */
 const FOUNDER_ES =
-  "Fundé Bellido Asesoramientos en 2023 para acompañar a personas que entrenan o estudian, con un mismo método: diagnóstico, plan a medida, seguimiento y ajuste.\n• Liderazgo: coordino un equipo de profes y entrenadores, y asigno cada caso según el perfil y lo que necesita cada persona.\n• Gestión: defino los servicios, los packs y los precios, y armé la web con carrito y cobro por Mercado Pago.\n• Más de 70 personas acompañadas desde 2023.";
+  "Fundé y dirijo un servicio de acompañamiento en entrenamiento y estudio con un método propio: diagnóstico, plan a medida, seguimiento semanal y ajuste.\n• Lidero un equipo de profes y entrenadores y asigno cada caso según el perfil y la necesidad de cada persona.\n• Diseñé la estructura de precios por volumen: en el pack de 20 clases, cada clase sale 29 % menos que la clase suelta.\n• Armé el canal de venta propio: web con carrito y cobro por Mercado Pago.\n• Gestiono con datos: objetivos y control semanal del avance de cada persona para decidir cuándo ajustar el plan.\n• Más de 70 personas acompañadas desde 2023.";
 const DATA_ES =
   "Uso los datos del negocio y de cada persona para decidir.\n• NutriOps: modelo de programación lineal (Excel Solver) que, con precios de supermercados de CABA obtenidos por web scraping, arma la compra al menor costo para cada plan de alimentación.\n• KPIs semanales de avance y adherencia, que marcan cuándo y cómo ajustar cada plan.";
 const TRAINER_ES =
@@ -63,7 +63,7 @@ const TRAINER_ES =
 const TUTOR_ES =
   "Clases particulares 1 a 1, virtuales, de Análisis Matemático, Álgebra Lineal y Estadística Descriptiva para alumnos del CBC y de primer año de la UBA.\n• Traduzco los conceptos abstractos a pasos concretos, al ritmo de cada alumno, con material propio como los palacios de estudio.\n• Más de 40 alumnos acompañados.";
 const IMPORTS_ES =
-  "Importaciones minoristas bajo pedido desde Estados Unidos, sin stock propio.\n• Comparo ofertas internacionales y precios locales para llegar al mejor precio final.\n• Negocio con proveedores y coordino la logística de cada pedido.";
+  "Fundé un servicio de importaciones minoristas bajo pedido desde Estados Unidos, sin stock: el capital no queda inmovilizado en inventario.\n• Comparo ofertas internacionales y precios locales para fijar precios competitivos.\n• Negocio con proveedores directos para evitar sobrecostos de intermediarios y coordino la logística de cada pedido.\n• Empezó en perfumería y hoy cubre cualquier categoría a pedido.";
 const ARCOS_ES =
   "Atención en un entorno corporativo de altos estándares.\n• Procesos estandarizados medidos por tiempo y eficiencia.\n• Resolución de problemas en horas pico y coordinación con el equipo.";
 const SOMECLUB_ES =
@@ -74,7 +74,7 @@ const APOLO_ES =
   "Programa ACAP del Gobierno de la Ciudad de Buenos Aires, en proyectos de transparencia institucional y políticas públicas.\n• Búsqueda y síntesis de fuentes.\n• Resúmenes ejecutivos y organización de documentos.";
 
 const FOUNDER_EN =
-  "I founded Bellido Asesoramientos in 2023 to support people who train or study, with one method: diagnosis, a tailored plan, follow-up and adjustment.\n• Leadership: I coordinate a team of tutors and trainers and assign each case based on the person's profile and needs.\n• Management: I set the services, packages and prices, and built the website with a cart and Mercado Pago checkout.\n• More than 70 people supported since 2023.";
+  "I founded and run a coaching service for people who train or study, built on our own method: diagnosis, a tailored plan, weekly follow-up and adjustment.\n• I lead a team of tutors and trainers and assign each case based on the person's profile and needs.\n• I designed volume-based pricing: in the 20-class pack, each class costs 29% less than a single class.\n• I built our own sales channel: a website with a cart and Mercado Pago checkout.\n• I manage with data: goals and a weekly check on each person's progress to decide when to adjust the plan.\n• More than 70 people supported since 2023.";
 const DATA_EN =
   "I use business and client data to make decisions.\n• NutriOps: a linear programming model (Excel Solver) that uses Buenos Aires supermarket prices, collected with web scraping, to build the lowest-cost grocery list for each nutrition plan.\n• Weekly progress and adherence KPIs that decide when and how to adjust each plan.";
 const TRAINER_EN =
@@ -82,7 +82,7 @@ const TRAINER_EN =
 const TUTOR_EN =
   "1-on-1 online classes in Calculus, Linear Algebra and Descriptive Statistics for University of Buenos Aires (UBA) students in the CBC and first year.\n• I turn abstract concepts into concrete steps at each student's pace, with our own material such as the study memory palaces.\n• More than 40 students supported.";
 const IMPORTS_EN =
-  "On-demand retail imports from the United States, with no inventory.\n• I compare international offers and local prices to reach the best final price.\n• I negotiate with suppliers and coordinate the logistics of each order.";
+  "I founded an on-demand retail import service from the United States with no inventory, so no capital sits tied up in stock.\n• I compare international offers and local prices to set competitive prices.\n• I negotiate directly with suppliers to avoid middlemen markups and coordinate the logistics of each order.\n• It started with fragrances and now covers any category on request.";
 const ARCOS_EN =
   "Customer service in a high-standard corporate environment.\n• Standardized processes measured by time and efficiency.\n• Problem-solving at peak hours and coordination with the team.";
 const SOMECLUB_EN =
@@ -91,6 +91,11 @@ const FIAT_EN =
   "Full sales cycle in the automotive sector, with monthly targets.\n• Sales advice and closing through consultative negotiation and objection handling.\n• Tracking of sales KPIs and customer satisfaction.";
 const APOLO_EN =
   "City of Buenos Aires ACAP program, on institutional transparency and public policy projects.\n• Source research and synthesis.\n• Executive summaries and document organization.";
+
+const BUDGENTS_ES =
+  "Cofundé Budgents: agentes de IA que atienden el primer contacto, califican leads y agendan reuniones para PyMEs y marcas personales.\n• Diseñé la arquitectura de automatización: pasé de Make a n8n para integrar más APIs, con webhooks y Supabase.\n• Cada conversación queda registrada y ordenada en tiempo real para el seguimiento comercial.\n• Implementaciones en +3 PyMEs.";
+const BUDGENTS_EN =
+  "I co-founded Budgents: AI agents that handle first contact, qualify leads and book meetings for SMBs and personal brands.\n• I designed the automation architecture, moving from Make to n8n to integrate more APIs, with webhooks and Supabase.\n• Every conversation is logged and organized in real time for sales follow-up.\n• Deployed at 3+ SMBs.";
 
 const EXPERIENCE_ES: GuideExperience = {
   note: "Así quedaría tu sección Experiencia (esquema de referencia, no es una captura de LinkedIn). Las duraciones se calculan con la fecha de hoy, como en LinkedIn.",
@@ -106,11 +111,18 @@ const EXPERIENCE_ES: GuideExperience = {
       type: "Autónomo",
       place: "Buenos Aires, Argentina · Híbrido",
       roles: [
-        { title: "Founder", dates: "jun. de 2023 - actualidad", start: "2023-06", description: FOUNDER_ES, skills: ["Liderazgo de equipos", "Gestión de negocios", "Emprendimiento", "Estrategia comercial"] },
+        { title: "Founder", dates: "jun. de 2023 - actualidad", start: "2023-06", description: FOUNDER_ES, skills: ["Liderazgo de equipos", "Estrategia comercial", "Pricing", "Gestión de operaciones", "Análisis de datos"] },
         { title: "Data Analyst", dates: "jun. de 2023 - actualidad", start: "2023-06", description: DATA_ES, skills: ["Análisis de datos", "Programación lineal", "Microsoft Excel", "Web scraping", "Investigación de operaciones"] },
         { title: "Personal Trainer", dates: "jun. de 2023 - actualidad", start: "2023-06", description: TRAINER_ES, skills: ["Entrenamiento personal", "Planificación del entrenamiento", "Nutrición deportiva", "Coaching"] },
         { title: "Profesor particular · Matemática y Estadística", dates: "abr. de 2024 - actualidad", start: "2024-04", description: TUTOR_ES, skills: ["Docencia", "Análisis matemático", "Álgebra lineal", "Estadística", "Comunicación"] },
       ],
+    },
+    {
+      company: "Budgents",
+      logo: "none",
+      type: "[TODO: tipo de empleo]",
+      place: "[TODO: ubicación]",
+      roles: [{ title: "Co-Founder & Chief AI Architect", dates: "may. de 2025 - actualidad [TODO: confirmar]", start: "2025-05", description: BUDGENTS_ES, skills: ["Agentes de IA", "n8n", "LLMs", "APIs y webhooks", "Supabase"] }],
     },
     {
       company: "Bellido Importaciones",
@@ -164,11 +176,18 @@ const EXPERIENCE_EN: GuideExperience = {
       type: "Self-employed",
       place: "Buenos Aires, Argentina · Hybrid",
       roles: [
-        { title: "Founder", dates: "Jun 2023 - Present", start: "2023-06", description: FOUNDER_EN, skills: ["Team Leadership", "Business Management", "Entrepreneurship", "Sales Strategy"] },
+        { title: "Founder", dates: "Jun 2023 - Present", start: "2023-06", description: FOUNDER_EN, skills: ["Team Leadership", "Sales Strategy", "Pricing Strategy", "Operations Management", "Data Analysis"] },
         { title: "Data Analyst", dates: "Jun 2023 - Present", start: "2023-06", description: DATA_EN, skills: ["Data Analysis", "Linear Programming", "Microsoft Excel", "Web Scraping", "Operations Research"] },
         { title: "Personal Trainer", dates: "Jun 2023 - Present", start: "2023-06", description: TRAINER_EN, skills: ["Personal Training", "Training Programming", "Sports Nutrition", "Coaching"] },
         { title: "Private Tutor · Math and Statistics", dates: "Apr 2024 - Present", start: "2024-04", description: TUTOR_EN, skills: ["Teaching", "Calculus", "Linear Algebra", "Statistics", "Communication"] },
       ],
+    },
+    {
+      company: "Budgents",
+      logo: "none",
+      type: "[TODO: employment type]",
+      place: "[TODO: location]",
+      roles: [{ title: "Co-Founder & Chief AI Architect", dates: "May 2025 - Present [TODO: confirm]", start: "2025-05", description: BUDGENTS_EN, skills: ["AI Agents", "n8n", "LLMs", "APIs and Webhooks", "Supabase"] }],
     },
     {
       company: "Bellido Importaciones",
@@ -205,6 +224,35 @@ const EXPERIENCE_EN: GuideExperience = {
       place: "Buenos Aires, Argentina · On-site",
       roles: [{ title: "Research Assistant (Intern)", dates: "Aug 2023 - Dec 2023", start: "2023-08", end: "2023-12", description: APOLO_EN, skills: ["Research", "Public Policy", "Report Writing"] }],
     },
+  ],
+};
+
+/* Etapa 3: solo las entradas de Founder, una por emprendimiento */
+const FOUNDERS_ES: GuideExperience = {
+  note: "Solo las entradas de Founder, reescritas (esquema de referencia, no es una captura de LinkedIn).",
+  current: "Actualidad",
+  more: ["y {n} aptitud más", "y {n} aptitudes más"],
+  units: ["año", "años", "mes", "meses"],
+  markers: [],
+  skillsLabel: "Aptitudes sugeridas",
+  companies: [
+    { company: "Bellido Asesoramientos", logo: "bellido", type: "Autónomo", place: "Buenos Aires, Argentina · Híbrido", roles: [{ title: "Founder", dates: "jun. de 2023 - actualidad", start: "2023-06", description: FOUNDER_ES, skills: ["Liderazgo de equipos", "Estrategia comercial", "Pricing", "Gestión de operaciones", "Análisis de datos"] }] },
+    { company: "Budgents", logo: "none", type: "[TODO: tipo de empleo]", place: "[TODO: ubicación]", roles: [{ title: "Co-Founder & Chief AI Architect", dates: "may. de 2025 - actualidad [TODO: confirmar]", start: "2025-05", description: BUDGENTS_ES, skills: ["Agentes de IA", "n8n", "LLMs", "APIs y webhooks", "Supabase"] }] },
+    { company: "Bellido Importaciones", logo: "none", type: "Autónomo", place: "Buenos Aires, Argentina", roles: [{ title: "Founder & Operations Lead", dates: "mar. de 2025 - actualidad [TODO: confirmar]", start: "2025-03", description: IMPORTS_ES, skills: ["Negociación", "Logística", "Análisis de precios", "Comercio internacional"] }] },
+  ],
+};
+
+const FOUNDERS_EN: GuideExperience = {
+  note: "Founder entries only, rewritten (reference sketch, not a LinkedIn screenshot).",
+  current: "Present",
+  more: ["and {n} more skill", "and {n} more skills"],
+  units: ["yr", "yrs", "mo", "mos"],
+  markers: [],
+  skillsLabel: "Suggested skills",
+  companies: [
+    { company: "Bellido Asesoramientos", logo: "bellido", type: "Self-employed", place: "Buenos Aires, Argentina · Hybrid", roles: [{ title: "Founder", dates: "Jun 2023 - Present", start: "2023-06", description: FOUNDER_EN, skills: ["Team Leadership", "Sales Strategy", "Pricing Strategy", "Operations Management", "Data Analysis"] }] },
+    { company: "Budgents", logo: "none", type: "[TODO: employment type]", place: "[TODO: location]", roles: [{ title: "Co-Founder & Chief AI Architect", dates: "May 2025 - Present [TODO: confirm]", start: "2025-05", description: BUDGENTS_EN, skills: ["AI Agents", "n8n", "LLMs", "APIs and Webhooks", "Supabase"] }] },
+    { company: "Bellido Importaciones", logo: "none", type: "Self-employed", place: "Buenos Aires, Argentina", roles: [{ title: "Founder & Operations Lead", dates: "Mar 2025 - Present [TODO: confirm]", start: "2025-03", description: IMPORTS_EN, skills: ["Negotiation", "Logistics", "Pricing Analysis", "International Trade"] }] },
   ],
 };
 
@@ -294,6 +342,18 @@ export const FOUNDER_GUIDE: FounderGuideContent = {
               { lead: "En el portfolio:", text: "hoy figuran «Personal Trainer & Wellness Coach» y «Tutor Académico Particular» como Freelance - Autónomo. Para que coincida con LinkedIn, pasan a ser cargos de Bellido Asesoramientos, con Founder arriba." },
             ],
             experience: EXPERIENCE_ES,
+          },
+          {
+            id: "b-founder",
+            title: "3.1 Founder: cada emprendimiento reescrito",
+            intro: "Solo las entradas de Founder, reescritas para roles de Research, Strategy y Data: verbo de acción, qué, cómo y un resultado que se pueda comprobar. Lo demás del perfil queda como está.",
+            bullets: [
+              { lead: "Decisión:", text: "una entrada por emprendimiento. LinkedIn agrupa por empresa, cada uno tiene fechas y rol propios (en Budgents sos cofundador) y una sola entrada mezclaría un producto de IA con dos negocios de servicios sin el logo de ninguno." },
+              { lead: "Orden:", text: "Bellido Asesoramientos arriba (es la más larga y tiene equipo). LinkedIn ordena los cargos actuales por fecha y pondría primero a Budgents: se corrige con el ícono de ordenar (verificá en LinkedIn)." },
+              { lead: "Para completar:", text: "en Budgents, tipo de empleo, ubicación y si sigue activo; en Bellido Importaciones, si sigue activa. Está marcado con [TODO] en el esquema." },
+              { lead: "Con el cargo Data Analyst:", text: "si lo sumás dentro de Bellido Asesoramientos (punto 3), sacá del Founder la viñeta «Gestiono con datos» para no repetirla." },
+            ],
+            experience: FOUNDERS_ES,
           },
           {
             id: "b-destacados",
@@ -564,6 +624,21 @@ export const FOUNDER_GUIDE: FounderGuideContent = {
         ],
         sections: [
           {
+            id: "c-post-ae2",
+            title: "POST LINKEDIN DEL TP AE2",
+            intro: "Post sobre el trabajo práctico de Análisis Estadístico II, con el prompt para regenerarlo con /humanizer. Todos los datos salen del repo matiasbellidor/trabajo_practico_AE2 (README y conclusión); el marco es PBI real del INDEC mensualizado, no el EMAE.",
+            bullets: [
+              { lead: "Gancho 1 (elegido):", text: "«¿Cuando la economía argentina crece, sube el bono AL30D? Con 56 meses de datos no encontramos evidencia de esa relación (p = 0,994).» Es la pregunta del trabajo con su respuesta y un número; se entiende sin saber estadística y entra completo antes de «ver más»." },
+              { lead: "Gancho 2:", text: "«Tuvimos un p = 0,0142 y no lo tomamos como resultado: eran 19 datos y la conclusión se daba vuelta al sacar un trimestre.»" },
+              { lead: "Gancho 3:", text: "«Fijamos todas las decisiones del análisis antes de calcular el primer p-valor. Después, 56 meses de datos no mostraron relación entre el PBI y el bono AL30D.»" },
+              { lead: "Antes de publicar:", text: "reemplazá [TAGUEAR EQUIPO] por las menciones del grupo (María Victoria Acebedo, Melina Antonella Escalante, Luka Santino Orpianesi y Manuel Rodriguez figuran en el README) y publicalo desde tu perfil." },
+            ],
+            examples: [
+              { label: "Prompt para /humanizer", text: "/humanizer\n\nEscribí un post de LinkedIn en español rioplatense (voseo) sobre el trabajo práctico de Análisis Estadístico II que defendimos la semana pasada. Usá solo estos datos; no agregues cifras, resultados ni nombres:\n\n- Materia: Análisis Estadístico II, FCE-UBA, cátedra Tito Lasanta, segundo cuatrimestre de 2026. Trabajo grupal (Grupo 1), defendido la semana pasada.\n- Pregunta: ¿la variación mensual del PBI real argentino se asocia con la variación del AL30D (bono del Estado en dólares que vence en 2030)?\n- Datos: precio diario del AL30D (Data912) y PBI trimestral del INDEC a precios de 2004, desestacionalizado con STL y llevado a mensual con un spline cúbico. 56 meses, de octubre de 2021 a mayo de 2026.\n- Método: regresión lineal simple como prueba principal (H0: β1 = 0, α = 0,05), más regresión múltiple, ANOVA, diferencia de medias, estimador, intervalo de confianza y bondad de ajuste. Cada herramienta programada en Python desde su fórmula y verificada contra scipy y statsmodels. Las decisiones de método se fijaron en config.yaml antes de calcular cualquier p-valor.\n- Resultado: β1 = 0,0154, IC 95 % [−4,0639 ; 4,0948], p = 0,9940: no se rechaza H0. Con el PBI del mes siguiente, p = 0,3573. Diferencia de medias, p = 0,9610.\n- Tamaño acotado: aun en el extremo del IC, un desvío estándar del PBI (0,84 pp) se asociaría con unos 3,4 pp de variación del bono, que se mueve típicamente 12,5 pp por mes.\n- Excepción: con datos trimestrales sin interpolar (n = 19), β1 = −4,5407 y p = 0,0142, con el signo opuesto. No se tomó como resultado: son menos de 50 observaciones y sin 2024Q1 la decisión se invierte.\n- Link (uno solo): https://matiasbellidor.github.io/trabajo_practico_AE2/\n\nInstrucciones:\n- Objetivo: posicionar mi marca como perfil técnico (actuarial + datos + IA aplicada) y mostrar el trabajo.\n- Gancho de 1 o 2 líneas con un dato concreto o una tensión, visible antes de «ver más». Escribí 3 variantes y elegí una.\n- Contá brevemente de qué trata, cómo lo encaramos y una lección central.\n- Máximo 1.800 caracteres, párrafos cortos y un solo link.\n- CTA suave, de 3 a 5 hashtags y el marcador [TAGUEAR EQUIPO].\n- Tono directo, analítico, formal pero humano. Sin relleno corporativo ni frases hechas: que llame la atención por lo específico.\n- Pasada de humanizer: sin contrastes «no X sino Y», sin cierres de una línea, sin tríadas forzadas, sin palabras de relleno típicas de IA, sin abuso de guiones y sin afirmaciones infladas." },
+              { label: "Post final", limit: 1800, text: "¿Cuando la economía argentina crece, sube el bono AL30D? Con 56 meses de datos no encontramos evidencia de esa relación (p = 0,994).\n\nLa semana pasada defendimos el trabajo práctico de Análisis Estadístico II en la FCE-UBA (cátedra Tito Lasanta). Analizamos si la variación mensual del PBI real se asocia con la del AL30D, el bono del Estado argentino en dólares que vence en 2030.\n\nUsamos el precio diario del bono (Data912) y el PBI trimestral del INDEC, desestacionalizado y llevado a mensual con un spline, de octubre de 2021 a mayo de 2026. La prueba principal fue una regresión simple; la acompañamos con regresión múltiple, ANOVA y diferencia de medias, cada herramienta programada desde su fórmula y verificada contra scipy y statsmodels. Las decisiones de método quedaron fijadas antes de calcular el primer p-valor.\n\nMe llevo cómo leer un resultado que no rechaza H0. No prueba que la relación sea cero, pero el intervalo de β1 la acota: aun en su extremo, un movimiento típico del PBI explicaría unos 3,4 puntos de un bono que se mueve 12,5 por mes. Con la muestra trimestral apareció un p = 0,0142 que no tomamos como hallazgo, porque eran 19 datos y la decisión se invertía al sacar un solo trimestre.\n\nCódigo, datos y presentación: https://matiasbellidor.github.io/trabajo_practico_AE2/\n\nGracias al equipo: [TAGUEAR EQUIPO]. Si trabajás con datos del mercado argentino, me interesa saber cómo lo hubieras encarado.\n\n#Estadística #DataAnalysis #CienciasActuariales #FCEUBA #Python" },
+            ],
+          },
+          {
             id: "c-pilares",
             title: "1. Pilares de contenido que unen las dos áreas",
             bullets: [
@@ -727,6 +802,18 @@ export const FOUNDER_GUIDE: FounderGuideContent = {
               { lead: "On the portfolio:", text: "today it lists “Personal Trainer & Wellness Coach” and “Tutor Académico Particular” as Freelance - Autónomo. To match LinkedIn, they become roles at Bellido Asesoramientos, with Founder on top." },
             ],
             experience: EXPERIENCE_EN,
+          },
+          {
+            id: "b-founder",
+            title: "3.1 Founder: each venture rewritten",
+            intro: "Founder entries only, rewritten for Research, Strategy and Data roles: action verb, what, how and a result that can be checked. Everything else on the profile stays as it is.",
+            bullets: [
+              { lead: "Decision:", text: "one entry per venture. LinkedIn groups by company, each venture has its own dates and role (at Budgents you're a co-founder), and a single entry would mix an AI product with two service businesses without either logo." },
+              { lead: "Order:", text: "Bellido Asesoramientos on top (it's the longest and has a team). LinkedIn sorts current positions by date and would put Budgents first: fix it with the sort icon (verify in LinkedIn)." },
+              { lead: "To complete:", text: "for Budgents, employment type, location and whether it's still active; for Bellido Importaciones, whether it's still active. Marked [TODO] in the sketch." },
+              { lead: "With the Data Analyst role:", text: "if you add it inside Bellido Asesoramientos (point 3), drop the “I manage with data” bullet from Founder so it isn't repeated." },
+            ],
+            experience: FOUNDERS_EN,
           },
           {
             id: "b-destacados",
@@ -996,6 +1083,21 @@ export const FOUNDER_GUIDE: FounderGuideContent = {
           },
         ],
         sections: [
+          {
+            id: "c-post-ae2",
+            title: "POST LINKEDIN DEL TP AE2",
+            intro: "Post about the Statistical Analysis II group project, with the prompt to regenerate it with /humanizer. Every fact comes from the matiasbellidor/trabajo_practico_AE2 repo (README and conclusion); the framing is INDEC's real GDP converted to monthly, not the EMAE. The post goes out in Spanish; the English version below is a faithful translation.",
+            bullets: [
+              { lead: "Hook 1 (chosen):", text: "“When Argentina's economy grows, does the AL30D bond go up? With 56 months of data, we found no evidence of that relationship (p = 0.994).” It's the project's question with its answer and a number; it reads without knowing statistics and fits before “see more”." },
+              { lead: "Hook 2:", text: "“We had a p = 0.0142 and didn't take it as a result: it was 19 data points and the conclusion flipped when one quarter was removed.”" },
+              { lead: "Hook 3:", text: "“We fixed every analysis decision before computing the first p-value. Then 56 months of data showed no relationship between GDP and the AL30D bond.”" },
+              { lead: "Before posting:", text: "replace [TAGUEAR EQUIPO] with the group's mentions (María Victoria Acebedo, Melina Antonella Escalante, Luka Santino Orpianesi and Manuel Rodriguez are listed in the README) and post it from your profile." },
+            ],
+            examples: [
+              { label: "Prompt for /humanizer", text: "/humanizer\n\nWrite a LinkedIn post in Rioplatense Spanish (voseo) about the Statistical Analysis II group project we defended last week. Use only these facts; don't add figures, results or names:\n\n- Course: Statistical Analysis II, FCE-UBA, Tito Lasanta's course, second term of 2026. Group project (Group 1), defended last week.\n- Question: is the monthly change in Argentina's real GDP associated with the change in the AL30D (the government's dollar bond maturing in 2030)?\n- Data: AL30D daily price (Data912) and INDEC's quarterly GDP at 2004 prices, seasonally adjusted with STL and converted to monthly with a cubic spline. 56 months, October 2021 to May 2026.\n- Method: simple linear regression as the main test (H0: β1 = 0, α = 0.05), plus multiple regression, ANOVA, difference of means, estimator, confidence interval and goodness of fit. Each tool coded in Python from its formula and checked against scipy and statsmodels. Method decisions were fixed in config.yaml before computing any p-value.\n- Result: β1 = 0.0154, 95% CI [−4.0639; 4.0948], p = 0.9940: H0 is not rejected. With next month's GDP, p = 0.3573. Difference of means, p = 0.9610.\n- Bounded size: even at the edge of the CI, one standard deviation of GDP (0.84 pp) would be associated with about 3.4 pp of bond change, while the bond typically moves 12.5 pp a month.\n- Exception: with non-interpolated quarterly data (n = 19), β1 = −4.5407 and p = 0.0142, with the opposite sign. Not taken as a result: fewer than 50 observations, and without 2024Q1 the decision flips.\n- Link (only one): https://matiasbellidor.github.io/trabajo_practico_AE2/\n\nInstructions:\n- Goal: position my brand as a technical profile (actuarial + data + applied AI) and showcase the work.\n- A 1–2 line hook with a concrete fact or tension, visible before \"see more\". Write 3 hook variants and pick one.\n- Briefly cover what the project is about, how we approached it and one central lesson.\n- Max 1,800 characters, short paragraphs, a single link.\n- Soft CTA, 3 to 5 hashtags and the [TAGUEAR EQUIPO] placeholder.\n- Direct, analytical tone, formal but human. No corporate fluff or stock phrases: eye-catching through specifics.\n- Humanizer pass: no \"not X but Y\" contrasts, no one-line closers, no forced triads, no stock AI filler words, no dash overuse, no inflated claims." },
+              { label: "Final post (translation)", limit: 1800, text: "When Argentina's economy grows, does the AL30D bond go up? With 56 months of data, we found no evidence of that relationship (p = 0.994).\n\nLast week we defended our Statistical Analysis II group project at FCE-UBA (Tito Lasanta's course). We tested whether the monthly change in real GDP is associated with the change in the AL30D, the Argentine government's dollar bond maturing in 2030.\n\nWe used the bond's daily price (Data912) and INDEC's quarterly GDP, seasonally adjusted and converted to monthly with a spline, from October 2021 to May 2026. The main test was a simple regression, alongside multiple regression, ANOVA and a difference of means, each tool coded from its formula and checked against scipy and statsmodels. All method decisions were fixed before computing the first p-value.\n\nWhat I take away is how to read a result that doesn't reject H0. It doesn't prove the relationship is zero, but the β1 interval bounds it: even at its edge, a typical GDP move would explain about 3.4 points of a bond that moves 12.5 a month. The quarterly sample produced a p = 0.0142 that we didn't take as a finding, because it was 19 data points and the decision flipped when a single quarter was removed.\n\nCode, data and presentation: https://matiasbellidor.github.io/trabajo_practico_AE2/\n\nThanks to the team: [TAGUEAR EQUIPO]. If you work with Argentine market data, I'd like to hear how you would have approached it.\n\n#Statistics #DataAnalysis #ActuarialScience #FCEUBA #Python" },
+            ],
+          },
           {
             id: "c-pilares",
             title: "1. Content pillars that connect both areas",
