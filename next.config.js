@@ -11,6 +11,16 @@ const nextConfig = {
     imageSizes: [56, 96, 112, 256, 384],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
+  // /bellido-asesoramientos es una página estática de un solo archivo
+  // (public/bellido-asesoramientos/index.html). Va en beforeFiles para ganarle al
+  // hub en React de app/bellido-asesoramientos/page.tsx, que queda de respaldo:
+  // sacando este rewrite vuelve. La guía privada (/bellido-asesoramientos/founder),
+  // la API del candado y la imagen OG siguen saliendo de app/.
+  async rewrites() {
+    return {
+      beforeFiles: [{ source: "/bellido-asesoramientos", destination: "/bellido-asesoramientos/index.html" }],
+    };
+  },
 };
 
 module.exports = nextConfig;
