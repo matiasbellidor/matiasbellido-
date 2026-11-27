@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Check, Copy, Minus, Plus, ShoppingCart, Trash2, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCart, type CartStep } from "./cart";
-import { formatARS, MERCADO_PAGO, PURCHASE_FORM_URL, WhatsAppButton } from "./shared";
+import { formatARS, MERCADO_PAGO, PURCHASE_FORM_URL, WhatsAppButton, isSubscriptionOnly, purchaseFormUrl, readLeadEmail } from "./shared";
 
 const STEPS: CartStep[] = ["cart", "pay", "done"];
 
@@ -193,7 +193,7 @@ export default function FitnessCart() {
                     {cart.step === "done" && (
                       <>
                         {PURCHASE_FORM_URL && (
-                          <a href={PURCHASE_FORM_URL} target="_blank" rel="noopener noreferrer" className="liquid-cta fit-focus inline-flex h-12 items-center justify-center rounded-full font-semibold">
+                          <a href={PURCHASE_FORM_URL} target="_blank" rel="noopener noreferrer" onClick={(e) => { e.currentTarget.href = purchaseFormUrl(readLeadEmail()); }} className="liquid-cta fit-focus inline-flex h-12 items-center justify-center rounded-full font-semibold">
                             {c.formButton}
                           </a>
                         )}
@@ -310,6 +310,8 @@ function CartStepItems() {
         {cart.code && (
           <ExtraRow label={c.codeLabel} value={cart.code} onRemove={() => cart.setCode("")} />
         )}
+        {/* BELLIDO10OFF: solo el primer mes de planes y packs (ver isSubscriptionOnly) */}
+        {cart.code && isSubscriptionOnly(cart.code) && <li className="px-4 text-xs text-fg-muted">{c.codeSubscriptionsOnly}</li>}
         {cart.referrer && <ExtraRow label={c.referrerLabel} value={cart.referrer} onRemove={() => cart.setReferrer("")} />}
       </ul>
     )}

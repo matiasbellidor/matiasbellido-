@@ -17,6 +17,7 @@ import FitnessPlans from "./FitnessPlans";
 import { FitnessAffiliates, FitnessInfoproducts } from "./FitnessOffers";
 import FitnessFinalCta from "./FitnessFinalCta";
 import FitnessCart from "./FitnessCart";
+import LeadOffer from "./LeadOffer";
 import SectionStepper from "@/components/SectionStepper";
 import { CartProvider } from "./cart";
 import type { FitnessAssets } from "./shared";
@@ -92,6 +93,8 @@ export default function FitnessLanding({ assets }: { assets: FitnessAssets }) {
         </div>
         {/* Carrito: botón flotante + panel de compra con Mercado Pago */}
         <FitnessCart />
+        {/* 10 % OFF a cambio del email: tarjeta chica que aparece sola unos segundos después de entrar */}
+        <LeadOffer />
       </main>
       </CartProvider>
     </MotionConfig>

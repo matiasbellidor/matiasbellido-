@@ -24,6 +24,9 @@ async function open(browser, { width = 1280, height = 900, theme = "dark", lang 
       if (saveTheme) localStorage.setItem("theme", theme); else localStorage.removeItem("theme");
       localStorage.setItem("lang", lang);
       sessionStorage.setItem("intro-seen", "1");
+      // La oferta de 10 % OFF (LeadOffer) se prueba aparte: acá se marca como cerrada
+      // para que su tarjeta no se cruce con el resto de las pruebas
+      localStorage.setItem("bellido-fitness-lead-dismissed", String(Date.now()));
     } catch {}
   }, { theme, lang, saveTheme });
   const page = await ctx.newPage();
@@ -340,7 +343,7 @@ async function overflow(page) {
     const f3 = await fab();
     log(/4 · \$\s?460\.900/.test(f3 || ""), `2 clases presenciales a $ 24.700: "${f3}"`);
     // Persistencia
-    await page.reload({ waitUntil: "networkidle" });
+    await page.reload({ waitUntil: "load" }).then(() => page.waitForTimeout(800));
     await page.waitForTimeout(600);
     const f4 = await fab();
     log(f4 === f3, `el carrito sobrevive a una recarga: "${f4}"`);
@@ -368,7 +371,7 @@ async function overflow(page) {
     log(inView, `panel y "Ya pagué" dentro de la pantalla: ${inView}`);
     await page.locator("[role='dialog']").screenshot({ path: path.join(OUT, "pago-1280.png") });
     // Vuelve de Mercado Pago (recarga en el paso de pago): el carrito se abre solo en ese paso
-    await page.reload({ waitUntil: "networkidle" });
+    await page.reload({ waitUntil: "load" }).then(() => page.waitForTimeout(800));
     await page.waitForSelector("[role='dialog']", { timeout: 5000 }).catch(() => {});
     const back = await page.evaluate(() => document.querySelector("[role='dialog'] [aria-current='step']")?.textContent);
     log(/Pago/.test(back || ""), `al volver de pagar se abre en "${back}"`);
@@ -644,7 +647,7 @@ async function overflow(page) {
     log(/Código de descuento: BELLIDO25OFF/.test(msg) && /Me recomendó: Ana García/.test(msg) && msg.includes(String(total).replace(/\B(?=(\d{3})+(?!\d))/g, ".")), `${t} comprobante: lleva código, afiliado y total`);
     // Quitar el código → vuelve el precio completo; un código inventado en localStorage se descarta; presencial e infoproductos no se descuentan
     const setCart = (v) => page.evaluate((v) => localStorage.setItem("bellido-fitness-cart-v1", JSON.stringify(v)), v);
-    const openCart = async () => { await page.reload({ waitUntil: "networkidle" }); await page.getByRole("button", { name: /Ver carrito/ }).click(); await page.getByRole("dialog").waitFor(); return page.getByRole("dialog"); };
+    const openCart = async () => { await page.reload({ waitUntil: "load" }).then(() => page.waitForTimeout(800)); await page.getByRole("button", { name: /Ver carrito/ }).click(); await page.getByRole("dialog").waitFor(); return page.getByRole("dialog"); };
     await setCart({ lines: [{ id: "premium", qty: 1 }], step: "cart", code: "BELLIDO25OFF", referrer: "" });
     let d = await openCart();
     await d.getByRole("button", { name: "Quitar: Código de descuento" }).click();
@@ -723,7 +726,11 @@ async function overflow(page) {
       const seen = [new Set(), new Set()];
       for (let i = 0; i < 8; i++) { (await poses(page)).forEach((v, j) => seen[j].add(v)); await page.waitForTimeout(250); }
       log(seen.every((s) => s.size >= 6), `${t} animación: movimiento continuo (${seen.map((s) => s.size).join(" y ")} poses distintas en 2 s)`);
-      const cards = await page.$$eval("a[href='/fitness'], a[href$='Educativo.pdf']", (els) => {
+      // El mouse queda donde estaba el botón "Propuesta": si cae sobre una tarjeta, su hover la
+      // levanta unos px y la medición de la grilla falla sin que el layout esté mal
+      await page.mouse.move(2, 2);
+      await page.waitForTimeout(400);
+      const cards = await page.$eval("a[href='/fitness'], a[href$='Educativo.pdf']", (els) => {
         const m = els[0].closest(".modal-surface").getBoundingClientRect();
         return els.map((e) => { const r = e.getBoundingClientRect(); return { l: Math.round(r.left - m.left), r: Math.round(m.right - r.right), top: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }; });
       });

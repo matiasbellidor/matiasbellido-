@@ -109,6 +109,8 @@ type FitnessCartDict = {
   /* Código de descuento y quién recomendó (se cargan en la sección Afiliados).
      El código se resta solo; el porcentaje no se muestra en ningún texto. */
   codeLabel: string;
+  /** Debajo del código en el carrito, si vale solo para suscripciones (BELLIDO10OFF) */
+  codeSubscriptionsOnly: string;
   referrerLabel: string;
   removeExtra: string;
   subtotal: string;
@@ -292,9 +294,48 @@ type FitnessDict = {
     /** Nombre del botón de email para lectores de pantalla (el visible es la dirección) */
     emailLabel: string;
     email: string;
+    /** Link al formulario de inicio para quien ya compró (también va al final del carrito) */
+    formQuestion: string;
+    formLink: string;
   };
   /** withdrawal = "Botón de arrepentimiento" (Res. 424/2020, obligatorio en ventas online en Argentina) */
-  footer: { back: string; health: string; rights: string; withdrawal: string; withdrawalMessage: string };
+  footer: { back: string; health: string; rights: string; withdrawal: string; withdrawalMessage: string; privacy: string };
+  /** Oferta: email a cambio de 10 % OFF el primer mes (LeadOffer.tsx). privacy = texto
+   *  informativo de la Ley 25.326 (art. 6) y la leyenda de la Disposición 10/2008 de la AAIP. */
+  lead: {
+    title: string;
+    desc: string;
+    emailLabel: string;
+    placeholder: string;
+    submit: string;
+    sending: string;
+    consent: string;
+    howLink: string;
+    terms: string;
+    /** Solo en la vista previa (?oferta) con el formulario de suscriptores sin conectar */
+    preview: string;
+    invalid: string;
+    networkError: string;
+    close: string;
+    doneTitle: string;
+    doneApplied: string;
+    doneKept: string;
+    copy: string;
+    copied: string;
+    seePlans: string;
+    affiliateHint: string;
+    affiliateCta: string;
+    privacy: {
+      title: string;
+      back: string;
+      items: { label: string; text: string }[];
+      legal: string;
+      deleteTitle: string;
+      deleteDesc: string;
+      deleteButton: string;
+      deleted: string;
+    };
+  };
 };
 
 /* ── Landing de /educativo (Bellido Asesoramientos Educativo) ──
@@ -1331,6 +1372,7 @@ export const translations: Record<Lang, Dict> = {
         receiptMessage: "Hola Matías, ya pagué por Mercado Pago. Compré: {items}. Total: {total}.{extras} Te mando el comprobante.",
         finish: "Terminar",
         codeLabel: "Código de descuento",
+        codeSubscriptionsOnly: "Este código vale solo para el primer mes de planes y packs.",
         referrerLabel: "Te recomendó",
         removeExtra: "Quitar",
         subtotal: "Subtotal",
@@ -1382,6 +1424,8 @@ export const translations: Record<Lang, Dict> = {
         freeCall: "La primera charla 1 a 1 es gratis.",
         emailLabel: "Escribir por email a rbellidomatias@gmail.com",
         email: "rbellidomatias@gmail.com",
+        formQuestion: "¿Ya compraste?",
+        formLink: "Completá el formulario de inicio",
       },
       footer: {
         back: "Ir al portfolio profesional →",
@@ -1389,6 +1433,47 @@ export const translations: Record<Lang, Dict> = {
         rights: "© 2026 Matías Rodrigo Bellido · Bellido Asesoramientos",
         withdrawal: "Botón de arrepentimiento",
         withdrawalMessage: "Hola Matías, quiero arrepentirme de mi compra (botón de arrepentimiento). Mi nombre es: ",
+        privacy: "Privacidad y borrar mis datos",
+      },
+      lead: {
+        title: "10% OFF en tu primer mes",
+        desc: "Dejá tu email y te doy un 10% OFF en el primer mes de cualquier plan o pack.",
+        emailLabel: "Tu email",
+        placeholder: "nombre@email.com",
+        submit: "Quiero mi 10% OFF",
+        sending: "Guardando…",
+        consent: "Al tocar el botón aceptás que guarde tu email para darte el descuento y mandarte novedades y ofertas por email. Podés darte de baja cuando quieras.",
+        howLink: "Cómo uso tu email",
+        terms: "Vale solo para el primer mes de planes y packs (suscripción mensual), no para clases presenciales ni infoproductos. Un código por compra, no se suma a otros códigos.",
+        preview: "Vista previa: el formulario de suscriptores todavía no está conectado, así que este email no se guarda.",
+        invalid: "Revisá el email: tiene que ser como nombre@email.com.",
+        networkError: "No se pudo guardar. Revisá tu conexión y probá de nuevo.",
+        close: "Cerrar",
+        doneTitle: "¡Listo! Este es tu código",
+        doneApplied: "Ya quedó aplicado en el carrito: se descuenta del primer mes del plan o pack que elijas.",
+        doneKept: "Ya tenés un código con más descuento en el carrito, así que dejé ese. Guardá este para otra compra.",
+        copy: "Copiar",
+        copied: "Copiado",
+        seePlans: "Ver planes",
+        affiliateHint: "¿No tenés código?",
+        affiliateCta: "Dejá tu email y llevate 10% OFF",
+        privacy: {
+          title: "Cómo uso tu email",
+          back: "Volver",
+          items: [
+            { label: "Quién lo guarda", text: "Matías Rodrigo Bellido (Bellido Asesoramientos), rbellidomatias@gmail.com." },
+            { label: "Para qué", text: "Para darte el código de descuento y mandarte novedades y ofertas de mis servicios. No lo vendo ni lo comparto." },
+            { label: "Dónde", text: "En un formulario de Google a mi nombre. Google puede guardarlo en servidores fuera de Argentina." },
+            { label: "Si no lo dejás", text: "No pasa nada: podés comprar igual, solo que sin este descuento." },
+            { label: "Tus derechos", text: "Podés pedirme ver, corregir o borrar tu email cuando quieras, gratis: con el botón de abajo, por email o por WhatsApp. Lo borro en hasta 5 días hábiles, y cada email que te mande trae cómo darte de baja." },
+            { label: "Menores de 18", text: "Antes de dejar tu email, pedile autorización a una persona adulta responsable." },
+          ],
+          legal: "El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto conforme lo establecido en el artículo 14, inciso 3 de la Ley Nº 25.326. La Agencia de Acceso a la Información Pública, en su carácter de Órgano de Control de la Ley Nº 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.",
+          deleteTitle: "Borrar mi email",
+          deleteDesc: "Escribí el email que dejaste y te saco de la lista.",
+          deleteButton: "Borrar mi email",
+          deleted: "Listo: pediste que borre tu email. Lo saco de la lista en hasta 5 días hábiles.",
+        },
       },
     },
 
@@ -2418,6 +2503,7 @@ export const translations: Record<Lang, Dict> = {
         receiptMessage: "Hi Matías, I've paid with Mercado Pago. I bought: {items}. Total: {total}.{extras} Sending you the receipt.",
         finish: "Done",
         codeLabel: "Discount code",
+        codeSubscriptionsOnly: "This code only applies to the first month of plans and packs.",
         referrerLabel: "Recommended by",
         removeExtra: "Remove",
         subtotal: "Subtotal",
@@ -2469,6 +2555,8 @@ export const translations: Record<Lang, Dict> = {
         freeCall: "The first 1-on-1 call is free.",
         emailLabel: "Email rbellidomatias@gmail.com",
         email: "rbellidomatias@gmail.com",
+        formQuestion: "Already bought?",
+        formLink: "Fill in the starting form",
       },
       footer: {
         back: "Go to my professional portfolio →",
@@ -2476,6 +2564,47 @@ export const translations: Record<Lang, Dict> = {
         rights: "© 2026 Matías Rodrigo Bellido · Bellido Asesoramientos",
         withdrawal: "Cancel my purchase",
         withdrawalMessage: "Hi Matías, I want to cancel my purchase (botón de arrepentimiento). My name is: ",
+        privacy: "Privacy and delete my data",
+      },
+      lead: {
+        title: "10% OFF your first month",
+        desc: "Leave your email and I'll give you 10% OFF the first month of any plan or pack.",
+        emailLabel: "Your email",
+        placeholder: "name@email.com",
+        submit: "Get my 10% OFF",
+        sending: "Saving…",
+        consent: "By tapping the button you agree that I keep your email to give you the discount and send you news and offers by email. You can unsubscribe anytime.",
+        howLink: "How I use your email",
+        terms: "Only for the first month of plans and packs (monthly subscription), not for in-person sessions or digital products. One code per purchase, can't be combined with other codes.",
+        preview: "Preview: the subscribers form isn't connected yet, so this email isn't saved.",
+        invalid: "Check the email: it should look like name@email.com.",
+        networkError: "It couldn't be saved. Check your connection and try again.",
+        close: "Close",
+        doneTitle: "Done! Here's your code",
+        doneApplied: "It's already applied in the cart: it comes off the first month of the plan or pack you choose.",
+        doneKept: "You already have a code with a bigger discount in the cart, so I kept that one. Save this one for another purchase.",
+        copy: "Copy",
+        copied: "Copied",
+        seePlans: "See plans",
+        affiliateHint: "Don't have a code?",
+        affiliateCta: "Leave your email and get 10% OFF",
+        privacy: {
+          title: "How I use your email",
+          back: "Back",
+          items: [
+            { label: "Who keeps it", text: "Matías Rodrigo Bellido (Bellido Asesoramientos), rbellidomatias@gmail.com." },
+            { label: "What for", text: "To give you the discount code and send you news and offers about my services. I don't sell or share it." },
+            { label: "Where", text: "In a Google form under my name. Google may store it on servers outside Argentina." },
+            { label: "If you don't leave it", text: "Nothing happens: you can still buy, just without this discount." },
+            { label: "Your rights", text: "You can ask me to see, correct or delete your email anytime, for free: with the button below, by email or by WhatsApp. I delete it within 5 business days, and every email I send includes how to unsubscribe." },
+            { label: "Under 18", text: "Before leaving your email, ask a responsible adult for permission." },
+          ],
+          legal: "El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto conforme lo establecido en el artículo 14, inciso 3 de la Ley Nº 25.326. La Agencia de Acceso a la Información Pública, en su carácter de Órgano de Control de la Ley Nº 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.",
+          deleteTitle: "Delete my email",
+          deleteDesc: "Type the email you left and I'll take you off the list.",
+          deleteButton: "Delete my email",
+          deleted: "Done: you asked me to delete your email. I'll take it off the list within 5 business days.",
+        },
       },
     },
 

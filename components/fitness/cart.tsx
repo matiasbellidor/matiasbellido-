@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { Check } from "lucide-react";
 import { Emoji } from "./emoji";
 import { useLanguage } from "@/context/LanguageContext";
-import { DISCOUNT_CODES, isValidCode } from "./shared";
+import { DISCOUNT_CODES, codeAppliesTo, isValidCode } from "./shared";
 
 /* ═════════════════════════════════════════════════════════════
    Carrito de /fitness: planes, packs, clases presenciales e
@@ -150,13 +150,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
     // Líneas cuyo producto ya no existe (ej. cambió un id) se ignoran.
     // El código se aplica a todo el carrito (pedido de Matías, 2026-11-10):
     // planes y packs (en el primer mes), clases presenciales e infoproductos.
+    // Excepción: los códigos de suscripción (BELLIDO10OFF) solo a planes y packs.
     const rate = isValidCode(state.code) ? DISCOUNT_CODES[state.code] : 0;
     const lines = state.lines
       .filter((l) => catalog[l.id])
       .map((l) => {
         const product = catalog[l.id];
         const full = l.qty * product.price;
-        return { ...l, product, discounted: rate > 0, finalPrice: full - Math.round(full * rate) };
+        const lineRate = codeAppliesTo(state.code, product) ? rate : 0;
+        return { ...l, product, discounted: lineRate > 0, finalPrice: full - Math.round(full * lineRate) };
       });
     const subtotal = lines.reduce((n, l) => n + l.qty * l.product.price, 0);
     // Suma de lo que baja cada línea (no un redondeo aparte): así las líneas, el descuento y el total cierran al peso

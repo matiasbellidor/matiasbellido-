@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { EASE, FitnessSection, Reveal, SectionHeading, WhatsAppButton, formatARS, isValidCode } from "./shared";
+import { EASE, FitnessSection, Reveal, SectionHeading, WhatsAppButton, formatARS, isValidCode, openLeadOffer, useLeadsReady } from "./shared";
 import { AddToCartButton, cleanCode, cleanName, useCart } from "./cart";
 import { Emoji, type EmojiName } from "./emoji";
 
@@ -60,6 +60,7 @@ export function FitnessAffiliates() {
   const { t } = useLanguage();
   const af = t.fitness.affiliates;
   const cart = useCart();
+  const leadsReady = useLeadsReady();
 
   return (
     <FitnessSection id="afiliados">
@@ -130,6 +131,19 @@ export function FitnessAffiliates() {
           />
         </Reveal>
       </div>
+      {/* Sin código: la oferta de 10 % OFF a cambio del email (LeadOffer) */}
+      {leadsReady && (
+        <p className="mt-6 text-center text-sm md:text-base text-fg-soft">
+          {t.fitness.lead.affiliateHint}{" "}
+          <button
+            type="button"
+            onClick={() => openLeadOffer("offer")}
+            className="fit-focus inline-flex min-h-11 items-center rounded font-semibold text-cyan underline underline-offset-4 hover:text-fg"
+          >
+            {t.fitness.lead.affiliateCta}
+          </button>
+        </p>
+      )}
     </FitnessSection>
   );
 }

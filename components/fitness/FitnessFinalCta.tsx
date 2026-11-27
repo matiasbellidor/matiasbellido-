@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
-import { Reveal, WhatsAppButton, useGmailLink, whatsappUrl } from "./shared";
+import { PURCHASE_FORM_URL, Reveal, WhatsAppButton, openLeadOffer, purchaseFormUrl, readLeadEmail, useGmailLink, useLeadsReady, whatsappUrl } from "./shared";
 import BrandHubLink from "@/components/bellido-asesoramientos/BrandHubLink";
 
 /* Contacto (PDF): el único momento centrado de la página. El objetivo es
@@ -17,6 +17,7 @@ export default function FitnessFinalCta() {
   const c = f.contact;
   // Abre Gmail directo: web en otra pestaña en la compu, la app en el celular (ver useGmailLink)
   const gmail = useGmailLink(c.email);
+  const leadsReady = useLeadsReady();
 
   return (
     <>
@@ -44,6 +45,25 @@ export default function FitnessFinalCta() {
               />
               <span className="truncate">{c.email}</span>
             </a>
+            {/* Formulario de inicio para quien ya compró (pedido de Matías: también en
+                una sección de consultas, no solo al final del carrito). Si la persona
+                dejó su email en la oferta de 10 % OFF, el link lo trae completado. */}
+            {PURCHASE_FORM_URL && (
+              <p className="mt-2 text-sm text-fg-soft">
+                {c.formQuestion}{" "}
+                <a
+                  href={PURCHASE_FORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => {
+                    e.currentTarget.href = purchaseFormUrl(readLeadEmail());
+                  }}
+                  className="fit-focus inline-flex min-h-11 items-center rounded font-semibold text-cyan underline underline-offset-4 hover:text-fg"
+                >
+                  {c.formLink}
+                </a>
+              </p>
+            )}
           </div>
         </Reveal>
       </section>
@@ -74,6 +94,18 @@ export default function FitnessFinalCta() {
           >
             {f.footer.withdrawal}
           </a>
+          {/* Privacidad (Ley 25.326): qué pasa con el email de la oferta y cómo borrarlo */}
+          {leadsReady && (
+            <p>
+              <button
+                type="button"
+                onClick={() => openLeadOffer("privacy")}
+                className="fit-focus inline-flex min-h-11 items-center rounded text-sm font-semibold text-fg underline underline-offset-4 hover:text-cyan"
+              >
+                {f.footer.privacy}
+              </button>
+            </p>
+          )}
           <p className="mt-4 text-xs text-fg-muted leading-relaxed max-w-3xl mx-auto md:mx-0">{f.footer.health}</p>
         </div>
       </footer>

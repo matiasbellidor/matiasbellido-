@@ -94,6 +94,81 @@ export const MERCADO_PAGO = {
    respuesta (/viewform), no el de edición (/edit): ese pide permisos.
    Vacío = el último paso pide solo el comprobante por WhatsApp. */
 export const PURCHASE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScNHvgImZI2YxHBVhbx5Tng0rtq_2B7Yd_5ZKPGPEu4I9Xe9A/viewform";
+/* Pregunta "Email personal" de ese formulario: si la persona ya dejó su email
+   (oferta de 10 % OFF), el link lo trae completado */
+const PURCHASE_FORM_EMAIL_ENTRY = "entry.1602019918";
+export const purchaseFormUrl = (email?: string | null) =>
+  email ? `${PURCHASE_FORM_URL}?usp=pp_url&${PURCHASE_FORM_EMAIL_ENTRY}=${encodeURIComponent(email)}` : PURCHASE_FORM_URL;
+
+/* ── Suscriptores: email a cambio de 10 % OFF el primer mes ──
+   Los emails van a un Google Form propio de Matías, separado del formulario de
+   inicio (ese tiene datos de salud y 13 preguntas obligatorias). Las respuestas
+   se ven en Google Forms → Respuestas, o en la planilla vinculada.
+   El formulario tiene dos preguntas de respuesta corta: "Email" y "Acción". La
+   página manda "Alta 10% OFF" al suscribirse y "Baja: borrar mis datos" cuando
+   la persona pide que la borren (Matías la borra en hasta 5 días hábiles).
+   Para conectarlo: el link /formResponse y el entry.N de cada pregunta (se
+   leen en el HTML público del formulario). null = todavía no está conectado: en
+   desarrollo la oferta se ve igual (el envío se simula); en producción no se
+   muestra, para no prometer algo que no se guarda. */
+export const LEAD_FORM: { action: string; email: string; kind: string } | null = null;
+export const LEAD_CODE = "BELLIDO10OFF";
+/* INTERRUPTOR de la oferta de 10 % OFF por email (pedido de Matías, 2026-11-19:
+   "todavía no, molesta"). En false se apagan juntos la tarjeta flotante, el atajo
+   de Afiliados, el link de privacidad del pie y la vista previa ?oferta. Todo el
+   código sigue en el repo: para activarla, poné true (y conectá LEAD_FORM antes
+   de publicar). */
+export const LEADS_ENABLED = false;
+export const LEADS_READY = LEADS_ENABLED && (LEAD_FORM !== null || process.env.NODE_ENV === "development");
+/* Vista previa en el sitio publicado con el formulario sin conectar: /fitness?oferta
+   muestra la oferta (con un aviso de que el email no se guarda) para que Matías la
+   vea en la web. Los visitantes comunes no la ven hasta que LEAD_FORM esté cargado. */
+export const isLeadPreview = () => LEADS_ENABLED && LEAD_FORM === null && typeof window !== "undefined" && new URLSearchParams(window.location.search).has("oferta");
+/* ¿Se muestra la oferta? Se decide después de montar (la URL no existe en el servidor) */
+export function useLeadsReady() {
+  const [ready, setReady] = useState(LEADS_READY);
+  useEffect(() => {
+    if (!LEADS_READY && isLeadPreview()) setReady(true);
+  }, []);
+  return ready;
+}
+const LEAD_KEY = "bellido-fitness-lead-v1";
+/* Evento para abrir la oferta (o el panel de privacidad) desde otras partes de la página */
+export const LEAD_OPEN_EVENT = "bellido:lead-open";
+export type LeadPanel = "offer" | "privacy";
+export const openLeadOffer = (panel: LeadPanel = "offer") => window.dispatchEvent(new CustomEvent<LeadPanel>(LEAD_OPEN_EVENT, { detail: panel }));
+
+export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+export function readLeadEmail(): string | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(LEAD_KEY) || "null");
+    return typeof v?.email === "string" && EMAIL_RE.test(v.email) ? v.email : null;
+  } catch {
+    return null;
+  }
+}
+export function saveLeadEmail(email: string | null) {
+  try {
+    if (email) localStorage.setItem(LEAD_KEY, JSON.stringify({ email, at: new Date().toISOString() }));
+    else localStorage.removeItem(LEAD_KEY);
+  } catch {
+    /* storage bloqueado: la oferta igual funciona en esta visita */
+  }
+}
+
+/* Manda el email al Google Form. Con mode "no-cors" la respuesta es opaca: si la
+   red no falla se da por guardado (la página responde enseguida, regla de Matías:
+   primero la interfaz, después la sincronización). Si falla la red, rechaza. */
+export async function submitLead(email: string, kind: "alta" | "baja") {
+  const value = kind === "alta" ? "Alta 10% OFF" : "Baja: borrar mis datos";
+  if (!LEAD_FORM) {
+    if (process.env.NODE_ENV === "development") console.info("[lead] sin formulario conectado; se simula el envío:", { email, value });
+    return;
+  }
+  const body = new URLSearchParams({ [LEAD_FORM.email]: email, [LEAD_FORM.kind]: value });
+  await fetch(LEAD_FORM.action, { method: "POST", mode: "no-cors", body });
+}
 
 /* Códigos de descuento: se restan solos en el carrito, de todo lo que hay
    (planes y packs en el primer mes, clases presenciales e infoproductos;
@@ -109,6 +184,14 @@ export const DISCOUNT_CODES: Record<string, number> = {
 };
 
 export const isValidCode = (code: string) => Object.prototype.hasOwnProperty.call(DISCOUNT_CODES, code);
+
+/* Códigos que valen SOLO para el primer mes de una suscripción (planes y
+   packs, `monthly` en el catálogo del carrito): no se descuentan de clases
+   presenciales ni de infoproductos. El 10 % por dejar el email es así
+   (Matías, 2026-11-14: "es por el primer mes de suscripción nada más"). */
+const SUBSCRIPTION_ONLY_CODES = new Set(["BELLIDO10OFF"]);
+export const isSubscriptionOnly = (code: string) => SUBSCRIPTION_ONLY_CODES.has(code);
+export const codeAppliesTo = (code: string, product: { monthly: boolean }) => !isSubscriptionOnly(code) || product.monthly;
 
 /* Precios en pesos argentinos, sin decimales: 297000 → "$ 297.000" */
 const ars = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
