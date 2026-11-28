@@ -1,8 +1,6 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ArrowUp, Check, Copy, Languages, Lock } from "lucide-react";
 import { founderLockText, useLanguage } from "@/context/LanguageContext";
 import type { BandTone, FounderGuideContent, GuideBand, GuideBlock, GuideBullet, GuideExample, GuideExperience, GuideTab } from "@/lib/founder/types";
@@ -56,7 +54,6 @@ export default function FounderGuide({ guide }: { guide: FounderGuideContent }) 
   const { lang, setLang } = useLanguage();
   const g = guide[lang];
   const ui = founderLockText[lang];
-  const router = useRouter();
   const [locking, setLocking] = useState(false);
   const [tabId, setTabId] = useState(g.tabs[0].id);
   const [activeBand, setActiveBand] = useState<string | null>(null);
@@ -76,8 +73,8 @@ export default function FounderGuide({ guide }: { guide: FounderGuideContent }) 
     } catch {
       /* Sin red igual se sale: la cookie vence sola a las 12 h */
     }
-    router.replace("/bellido-asesoramientos");
-    router.refresh();
+    /* La landing es un HTML estático: navegación completa (con router, Next pediría su versión de React y recibiría un 404) */
+    window.location.replace("/bellido-asesoramientos");
   };
 
   const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -185,9 +182,9 @@ export default function FounderGuide({ guide }: { guide: FounderGuideContent }) 
     <div className="relative min-h-screen bg-[#050505]">
       <header className="sticky top-0 z-30 border-b border-white/10 bg-[#050505]/95">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          <Link href="/bellido-asesoramientos" className="fit-focus inline-flex min-h-10 items-center rounded text-sm font-medium text-fg-soft transition-colors hover:text-fg">
+          <a href="/bellido-asesoramientos" className="fit-focus inline-flex min-h-10 items-center rounded text-sm font-medium text-fg-soft transition-colors hover:text-fg">
             {ui.back}
-          </Link>
+          </a>
           <div className="flex items-center gap-2">
             <button
               type="button"

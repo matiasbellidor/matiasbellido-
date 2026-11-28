@@ -2,7 +2,6 @@
 
 import { useRef, type PointerEvent as ReactPointerEvent } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { BrandName } from "@/components/fitness/shared";
@@ -60,7 +59,9 @@ export default function BrandHubLink() {
   return (
     <div className="[perspective:700px]">
       <motion.div style={{ rotateX: springX, rotateY: springY, y: springLift, transformStyle: "preserve-3d" }} className="rounded-full">
-        <Link
+        {/* <a> y no <Link>: /bellido-asesoramientos es un HTML estático (rewrite), no una ruta de React.
+            Con <Link>, Next intenta precargarla como página (?_rsc=) y recibe un 404 en cada visita. */}
+        <a
           ref={ref}
           href="/bellido-asesoramientos"
           onPointerMove={onPointerMove}
@@ -78,7 +79,7 @@ export default function BrandHubLink() {
           <span className="relative" style={{ transform: "translateZ(22px)" }}>
             <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan transition-transform duration-200 motion-reduce:transition-none group-hover:translate-x-1" />
           </span>
-        </Link>
+        </a>
       </motion.div>
     </div>
   );
