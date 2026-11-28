@@ -34,6 +34,14 @@ const nextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
         ],
       },
+      // Archivos fijos de la landing estática (fuente, íconos, three.js y Lenis). Sin
+      // hash en el nombre, así que no van "immutable": una semana de caché y, vencida,
+      // el navegador usa la copia guardada mientras revalida. Antes se revalidaban en
+      // cada visita (max-age=0), una ida y vuelta más por archivo en el celular.
+      {
+        source: "/bellido-asesoramientos/:dir(fonts|img|vendor)/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
+      },
     ];
   },
   async rewrites() {

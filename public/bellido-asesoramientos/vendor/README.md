@@ -27,6 +27,19 @@ f53c0480c46cdb94c9c5b2f35599ac7e4578e9cbd80bff0341d274742452c9b9  three/examples
 57de46c2601ab4f14697608d0825eb0db6d53eae0614365e9ffc90de188790c2  three/examples/jsm/shaders/LuminosityHighPassShader.js
 ```
 
+## three.module.min.js
+
+La página carga `three/build/three.module.min.js`: el mismo `three.module.js` de arriba
+minificado el 2026-11-28 con el terser que trae Next (`node_modules/next/dist/compiled/terser`,
+opciones `module: true, ecma: 2018, compress: { passes: 2 }, mangle: true`, conservando el
+comentario `@license`). Pesa 603 KB (152 KB con gzip) contra 1,16 MB (237 KB con gzip) y el
+celular tarda menos en leerlo. El original queda para poder verificarlo contra npm.
+
+```
+09fc2f4087deae9ee4c1db5766fa0d3c574d878b13e3c560a98ec7764c0128e1  three/build/three.module.min.js
+```
+
 Para actualizar: `npm pack three@<versión> lenis@<versión>`, copiar los mismos
-archivos y volver a anotar los hashes. three r143 es la versión que pide el
-spec (la escena usa `WebGL1Renderer` y `outputEncoding`).
+archivos, volver a minificar `three.module.js` y volver a anotar los hashes.
+three r143 es la versión que pide el spec (la escena usa `WebGL1Renderer` y
+`outputEncoding`).
