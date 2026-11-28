@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, ChevronDown, List, Pause, Play } from "lucide-react";
@@ -8,6 +9,17 @@ import { useLanguage } from "@/context/LanguageContext";
 import { EASE, FitnessSection, Reveal, SectionHeading, WhatsAppButton } from "@/components/fitness/shared";
 import { Emoji, type EmojiName } from "./emoji";
 import subjectStyles from "./subjects.module.css";
+/* Logos de universidades: tinta clara uniforme, 96 px de alto (receta en el vault) */
+import uniUBA from "@/public/educativo/universidades/uba.png";
+import uniUB from "@/public/educativo/universidades/ub.png";
+import uniITBA from "@/public/educativo/universidades/itba.png";
+import uniUCEMA from "@/public/educativo/universidades/ucema.png";
+import uniUTN from "@/public/educativo/universidades/utn.png";
+import uniUCA from "@/public/educativo/universidades/uca.png";
+import uniUdeSA from "@/public/educativo/universidades/udesa.png";
+import uniUTDT from "@/public/educativo/universidades/utdt.png";
+import uniUP from "@/public/educativo/universidades/up.png";
+import uniUSAL from "@/public/educativo/universidades/usal.png";
 
 /* Secciones de contenido de /educativo, con las mismas piezas que /fitness
    (FitnessSection, SectionHeading, Reveal, .fit-surface). Propuesta corta:
@@ -62,7 +74,10 @@ export function EducativoAbout() {
 
   return (
     <FitnessSection id="sobre-mi">
-      <Reveal className="max-w-3xl">
+      {/* En escritorio, el bloque de universidades ocupa el espacio libre a la derecha de las
+          materias; en el celular va debajo */}
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] gap-10 lg:gap-14 items-center">
+      <Reveal className="max-w-3xl min-w-0">
         <p className={EYEBROW}>{a.eyebrow}</p>
         <h2 className={H2}>{a.title}</h2>
         <p className="mt-6 text-base md:text-lg text-fg-soft leading-relaxed">{a.text}</p>
@@ -81,7 +96,101 @@ export function EducativoAbout() {
           </Link>
         </p>
       </Reveal>
+      <Reveal delay={0.1} className="min-w-0">
+        <UniversitiesPanel />
+      </Reveal>
+      </div>
     </FitnessSection>
+  );
+}
+
+/* ── Universidades de los alumnos: 2 filas compactas (pedido de Matías,
+   2026-11-28). Logos de Wikimedia Commons (dominio público; UdeSA, CC BY-SA
+   4.0) pasados a una misma tinta clara; UCEMA y UCA no tienen logo libre y van
+   con su nombre. La aclaración dice que no hay convenio ni relación: solo se
+   acompaña a alumnos que cursan ahí. Sin botón de pausa: se frena con el mouse
+   encima, con el foco del teclado o con un toque (WCAG 2.2.2). Solo la primera
+   copia de cada fila es accesible. ── */
+const UNIS_ROWS: { logo: StaticImageData; name: string }[][] = [
+  [
+    { logo: uniUBA, name: "Universidad de Buenos Aires" },
+    { logo: uniUB, name: "Universidad de Belgrano" },
+    { logo: uniITBA, name: "Instituto Tecnológico de Buenos Aires" },
+    { logo: uniUCEMA, name: "Universidad del CEMA" },
+    { logo: uniUTN, name: "Universidad Tecnológica Nacional" },
+  ],
+  [
+    { logo: uniUCA, name: "Pontificia Universidad Católica Argentina" },
+    { logo: uniUdeSA, name: "Universidad de San Andrés" },
+    { logo: uniUTDT, name: "Universidad Torcuato Di Tella" },
+    { logo: uniUP, name: "Universidad de Palermo" },
+    { logo: uniUSAL, name: "Universidad del Salvador" },
+  ],
+];
+/* Alto en pantalla: 34 px (los PNG tienen 96 px: nítidos en pantallas 2x) */
+const UNI_H = 34;
+
+function UniversitiesPanel() {
+  const { t } = useLanguage();
+  const a = t.educativo.about;
+  const titleId = useId();
+  const [paused, setPaused] = useState(false);
+
+  const row = (items: (typeof UNIS_ROWS)[number], dup: boolean) => (
+    <ul className={`${subjectStyles.uniList} ${dup ? subjectStyles.dup : ""}`} aria-hidden={dup || undefined}>
+      {items.map(({ logo, name }) => {
+        const width = Math.round((logo.width / logo.height) * UNI_H);
+        return (
+          <li key={name} className="shrink-0">
+            <Image
+              src={logo}
+              alt={dup ? "" : name}
+              width={width}
+              height={UNI_H}
+              sizes={`${width}px`}
+              /* Sin lazy: los que esperan fuera de la franja (overflow
+                 hidden) no cuentan como visibles y aparecerían en blanco
+                 al entrar. Son 10 archivos de 2-5 KB. */
+              loading="eager"
+              className="opacity-80 transition-opacity duration-200 hover:opacity-100"
+              style={{ width, height: UNI_H }}
+            />
+          </li>
+        );
+      })}
+    </ul>
+  );
+
+  return (
+    <section aria-labelledby={titleId} className="fit-surface rounded-3xl p-5 md:p-6">
+      <h3 id={titleId} className="text-xs font-semibold uppercase tracking-[0.2em] text-fg-muted">
+        {a.unisTitle}
+      </h3>
+      <p className="mt-2 text-sm text-fg-soft leading-snug">{a.unisNote}</p>
+      <div
+        role="group"
+        aria-labelledby={titleId}
+        tabIndex={0}
+        data-paused={paused ? "true" : "false"}
+        onClick={() => setPaused((p) => !p)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setPaused((p) => !p);
+          }
+        }}
+        className={subjectStyles.unis}
+      >
+        {UNIS_ROWS.map((items, r) => (
+          <div key={r} className={subjectStyles.uniRow}>
+            <div className={`${subjectStyles.uniTrack} ${r ? subjectStyles.reverse : ""}`}>
+              {row(items, false)}
+              {row(items, true)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 

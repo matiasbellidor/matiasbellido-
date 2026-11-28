@@ -393,6 +393,9 @@ type EducativoDict = {
     subjectsAskMessage: string;
     subjectsPause: string;
     subjectsPlay: string;
+    /** Carrusel de 2 filas con logos de universidades: título y aclaración (sin convenio ni relación institucional) */
+    unisTitle: string;
+    unisNote: string;
     /** Niveles a los que adapta las clases */
     levels: string;
     /** Invitación al portfolio profesional (link a /) */
@@ -1521,13 +1524,15 @@ export const translations: Record<Lang, Dict> = {
         title: "Matías, 21 años. Estudio Actuario en la UBA.",
         text: "Doy clases desde 2023 y me reparto las clases con otros profes de mi equipo: algunas las doy yo y otras un profe asignado según tu materia, siempre con el mismo método. Superviso que todo funcione. Trabajo con estadística, datos y programación en mis propios proyectos, así que no te explico solo la cuenta: te explico para qué sirve y cuándo usarla.",
         subjectsTitle: "Materias",
-        subjects: ["Matemática", "Álgebra", "Estadística", "Economía", "Contabilidad", "Microeconomía", "Macroeconomía", "Inglés", "Excel", "Python", "SQL", "Inteligencia Artificial", "HTML", "Y más: consultame la tuya"],
+        subjects: ["Matemática", "Álgebra", "Estadística", "Economía", "Contabilidad", "Microeconomía", "Macroeconomía", "Inglés", "Excel", "Python", "SQL", "Inteligencia Artificial", "HTML", "Pensamiento Científico", "Historia Argentina", "CBC Derecho", "CBC Ingeniería", "CBC Económicas", "Y más: consultame la tuya"],
         subjectsAll: "Ver lista completa de materias",
         subjectsHide: "Ocultar la lista",
         subjectsAsk: "Consultar por otras materias",
         subjectsAskMessage: "Hola Matías, quería consultar si das clases de: ",
         subjectsPause: "Pausar el carrusel de materias",
         subjectsPlay: "Reanudar el carrusel de materias",
+        unisTitle: "Acompañamos a alumnos de",
+        unisNote: "No tenemos convenio ni relación con estas universidades: acompañamos a alumnos que cursan en ellas.",
         levels: "Adaptadas a nivel primario, secundario y universitario.",
         portfolioIntro: "¿Querés conocerme mejor?",
         portfolioCta: "Ver mi portfolio profesional",
@@ -1754,7 +1759,7 @@ export const translations: Record<Lang, Dict> = {
         rights: "© 2026 Matías Rodrigo Bellido · Bellido Asesoramientos",
         withdrawal: "Botón de arrepentimiento",
         withdrawalMessage: "Hola Matías, quiero arrepentirme de mi compra de clases (botón de arrepentimiento). Mi nombre es: ",
-        notes: "No es un servicio oficial de la UBA. Menores de 18, con autorización de un adulto responsable.",
+        notes: "No es un servicio oficial de la UBA. Menores de 18, con autorización de un adulto responsable. Los logos de universidades son marcas de sus titulares y solo indican dónde cursan nuestros alumnos; logo de la Universidad de San Andrés: Wikimedia Commons, CC BY-SA 4.0.",
       },
     },
     hub: {
@@ -2646,13 +2651,15 @@ export const translations: Record<Lang, Dict> = {
         title: "Matías, 21. I study Actuarial Science at UBA.",
         text: "I've been tutoring since 2023 and I share the classes with other tutors on my team: I teach some myself and others are taught by a tutor assigned to your subject, always with the same method. I make sure everything runs right. I work with statistics, data and programming in my own projects, so I don't just explain the math: I explain what it's for and when to use it.",
         subjectsTitle: "Subjects",
-        subjects: ["Mathematics", "Algebra", "Statistics", "Economics", "Accounting", "Microeconomics", "Macroeconomics", "English", "Excel", "Python", "SQL", "Artificial Intelligence", "HTML", "And more: ask about yours"],
+        subjects: ["Mathematics", "Algebra", "Statistics", "Economics", "Accounting", "Microeconomics", "Macroeconomics", "English", "Excel", "Python", "SQL", "Artificial Intelligence", "HTML", "Scientific Thinking", "Argentine History", "CBC Law", "CBC Engineering", "CBC Economics", "And more: ask about yours"],
         subjectsAll: "See the full list of subjects",
         subjectsHide: "Hide the list",
         subjectsAsk: "Ask about other subjects",
         subjectsAskMessage: "Hi Matías, I'd like to ask if you teach: ",
         subjectsPause: "Pause the subjects carousel",
         subjectsPlay: "Resume the subjects carousel",
+        unisTitle: "We support students from",
+        unisNote: "We have no agreement or affiliation with these universities: we support students who attend them.",
         levels: "Adapted to primary, secondary and university levels.",
         portfolioIntro: "Want to get to know me better?",
         portfolioCta: "See my professional portfolio",
@@ -2879,7 +2886,7 @@ export const translations: Record<Lang, Dict> = {
         rights: "© 2026 Matías Rodrigo Bellido · Bellido Asesoramientos",
         withdrawal: "Cancel my purchase",
         withdrawalMessage: "Hi Matías, I want to cancel my classes purchase (botón de arrepentimiento). My name is: ",
-        notes: "Not an official UBA service. Under 18: with permission from a parent or guardian.",
+        notes: "Not an official UBA service. Under 18: with permission from a parent or guardian. University logos are trademarks of their owners and only show where our students study; Universidad de San Andrés logo: Wikimedia Commons, CC BY-SA 4.0.",
       },
     },
     hub: {

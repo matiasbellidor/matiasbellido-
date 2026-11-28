@@ -52,3 +52,89 @@
     display: none;
   }
 }
+
+/* Universidades de los alumnos: 2 filas compactas que se mueven en sentidos
+   opuestos. Se frenan con el mouse encima o con el foco del teclado, y un
+   toque (o Enter) las pausa o reanuda (data-paused). Con "reducir
+   movimiento": logos quietos, en varias líneas. */
+.unis {
+  margin-top: 18px;
+  display: grid;
+  gap: 16px;
+  border-radius: 14px;
+  outline: none;
+  cursor: pointer;
+}
+
+.unis:focus-visible {
+  outline: 2px solid rgb(var(--accent-cyan) / 0.6);
+  outline-offset: 6px;
+}
+
+.uniRow {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.uniTrack {
+  display: flex;
+  width: max-content;
+  animation: unis-marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.reverse {
+  animation-direction: reverse;
+  animation-duration: 48s;
+}
+
+.uniList {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 34px;
+  padding-right: 34px;
+}
+
+.unis:focus-visible .uniTrack,
+.unis[data-paused="true"] .uniTrack {
+  animation-play-state: paused;
+}
+
+/* El :hover solo con mouse: en el celular queda pegado después de un toque y
+   el segundo toque no la reanudaría. Por eso el foco cuenta solo si es de
+   teclado (:focus-visible). */
+@media (hover: hover) and (pointer: fine) {
+  .unis:hover .uniTrack {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes unis-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uniRow {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .uniTrack {
+    width: auto;
+    animation: none;
+  }
+
+  .uniList {
+    flex-wrap: wrap;
+    gap: 14px 26px;
+    padding-right: 0;
+  }
+
+  .unis {
+    cursor: default;
+  }
+}
