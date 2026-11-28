@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, type RefObject } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import Section from "./Section";
@@ -29,11 +29,102 @@ const educationLogos = [
   "/projects/Imagenes/STJ.png",
 ];
 
+/* Educación y Formación complementaria en el celular (< md): una tarjeta por
+   vez, en una fila con scroll-snap y puntos debajo. Desde md el contenedor
+   vuelve a su layout de siempre (columna / grilla): las mismas clases, con el
+   prefijo md: que deshace cada una. Sin librería: CSS scroll-snap.
+   - basis-full + shrink-0: cada tarjeta ocupa todo el ancho; md:basis-auto
+     md:shrink devuelve el tamaño original en la columna y la grilla.
+   - -mx-1 px-1, -mt-2 pt-2, -mb-6 pb-6: el overflow del scroll no recorta la
+     sombra ni la entrada (y: 20) de las tarjetas, sin mover nada del layout. */
+const SNAP_ROW =
+  "flex-row overflow-x-auto overflow-y-hidden snap-x snap-mandatory no-scrollbar -mx-1 px-1 -mt-2 pt-2 -mb-6 pb-6 md:overflow-visible md:snap-none md:mx-0 md:px-0 md:mt-0 md:pt-0 md:mb-0 md:pb-0";
+const SNAP_SLIDE = "basis-full shrink-0 snap-center md:basis-auto md:shrink md:snap-align-none";
+/* Las tarjetas que esperan fuera de la pantalla se ven enteras al llegar (la
+   entrada con fade las dejaba en blanco a mitad del gesto); la primera sí entra. */
+const SNAP_SLIDE_READY = "max-md:!opacity-100 max-md:![transform:none]";
+const SNAP_SCROLL_STYLE = { touchAction: "pan-x pan-y", overscrollBehaviorX: "contain" } as const;
+
+/** Menos de md (768 px): el carrusel de una tarjeta por vez está activo */
+function useIsMobile() {
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return mobile;
+}
+
+/** Tarjeta activa de una fila con snap, según el scroll (con cada tarjeta del ancho de la fila,
+    la posición del scroll es proporcional al índice), y cómo ir a una. */
+function useSnapIndex(ref: RefObject<HTMLDivElement>, count: number) {
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || count < 2) return;
+    let ticking = false;
+    const measure = () => {
+      ticking = false;
+      const max = el.scrollWidth - el.clientWidth;
+      setIndex(max <= 1 ? 0 : Math.round((el.scrollLeft / max) * (count - 1)));
+    };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(measure);
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    const ro = new ResizeObserver(onScroll);
+    ro.observe(el);
+    measure();
+    return () => {
+      el.removeEventListener("scroll", onScroll);
+      ro.disconnect();
+    };
+  }, [ref, count]);
+  const goTo = (i: number) => {
+    const el = ref.current;
+    if (!el || count < 2) return;
+    el.scrollTo({ left: ((el.scrollWidth - el.clientWidth) * i) / (count - 1), behavior: "smooth" });
+  };
+  return { index, goTo };
+}
+
+/** Puntos de paginación del carrusel del celular (los mismos del carrusel de Experiencia) */
+function SwipeDots({ count, index, onGo, label }: { count: number; index: number; onGo: (i: number) => void; label: (i: number) => string }) {
+  if (count < 2) return null;
+  return (
+    <div className="md:hidden flex items-center justify-center gap-2 mt-6">
+      {Array.from({ length: count }, (_, i) => (
+        <button
+          key={i}
+          type="button"
+          onClick={() => onGo(i)}
+          aria-label={label(i)}
+          aria-current={i === index ? "true" : undefined}
+          // Zona táctil mínima de 24×24 px (WCAG 2.5.8)
+          className="touch-manipulation p-1.5 inline-flex min-h-6 min-w-6 items-center justify-center"
+        >
+          <span className={`h-2 rounded-full transition-all duration-300 ${i === index ? "w-8 bg-cyan shadow-[0_0_10px_rgba(0,229,255,0.5)]" : "w-2 bg-cyan/20"}`} />
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export default function Experience() {
   const { t, lang, setLang } = useLanguage();
   const { setModalOpen: setGlobalModalOpen } = useModal();
   const [expandedIdx, setExpandedIdx] = useState<number | null>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
+  const eduRef = useRef<HTMLDivElement>(null);
+  const coursesRef = useRef<HTMLDivElement>(null);
+  const isMobile = useIsMobile();
+  const eduSnap = useSnapIndex(eduRef, t.experience.education.length);
+  const coursesSnap = useSnapIndex(coursesRef, t.experience.courses.length);
   /** La fila del carrusel ya entró (o está por entrar): aparecen todas sus tarjetas */
   const rowShown = useInView(carouselRef, { once: true, margin: "0px 0px 15% 0px" });
   /* Qué tarjetas se ven enteras y si el scroll está en un extremo. Se mide lo
@@ -184,6 +275,7 @@ export default function Experience() {
             con el margen de la sección. */}
         {/* Región con foco: se recorre con las flechas del teclado (axe: scrollable-region-focusable) */}
         <div ref={carouselRef}
+          data-carousel
           tabIndex={0}
           role="region"
           aria-label={t.experience.experienceTitle}
@@ -278,14 +370,25 @@ export default function Experience() {
 
       {/* Educación y Formación: las dos columnas terminan en la misma línea
           (lg:items-stretch, y la última tarjeta de cada una crece con flex-grow) */}
-      <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 lg:items-stretch">
+      {/* grid-cols-1 + min-w-0: sin plantilla por debajo de lg la columna se estiraba al ancho del
+          contenido de los carruseles del celular (965 px en una pantalla de 375) */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 lg:items-stretch">
         {/* Educación. data-step / data-step-row: paradas de la navegación con flechas (SectionStepper) */}
-        <div data-step="" className="flex flex-col h-full">
+        <div data-step="" className="flex flex-col h-full min-w-0">
           <div className="flex items-start gap-3 mb-8">
             <GraduationCap className="w-5 h-5 shrink-0 mt-0.5 sm:mt-1 text-cyan" />
             <h3 className="font-display text-base sm:text-lg font-semibold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-fg">{t.experience.educationTitle}</h3>
           </div>
-          <div className="flex flex-1 flex-col gap-8">
+          {/* Celular: una tarjeta por vez (SNAP_ROW); desde md, la columna de siempre */}
+          <div
+            ref={eduRef}
+            data-carousel
+            tabIndex={isMobile ? 0 : undefined}
+            role={isMobile ? "region" : undefined}
+            aria-label={isMobile ? t.experience.educationTitle : undefined}
+            style={SNAP_SCROLL_STYLE}
+            className={`flex flex-1 gap-4 md:flex-col md:gap-8 ${SNAP_ROW}`}
+          >
             {t.experience.education.map((item, i) => (
               <motion.div
                 key={item.institution}
@@ -296,7 +399,7 @@ export default function Experience() {
                 viewport={{ once: true, margin: "0px 0px 15% 0px" }}
                 transition={{ duration: 0.45 }}
                 onClick={() => setExpandedIdx(i)}
-                className="glass rounded-2xl p-5 sm:p-7 md:p-9 hover:shadow-glow transition-all cursor-pointer group touch-manipulation flex flex-col last:flex-grow"
+                className={`glass rounded-2xl p-5 sm:p-7 md:p-9 hover:shadow-glow transition-all cursor-pointer group touch-manipulation flex flex-col last:flex-grow ${SNAP_SLIDE} ${i > 0 ? SNAP_SLIDE_READY : ""}`}
               >
                 <div className="flex items-start gap-4 sm:gap-5 md:gap-6">
                   <div className="shrink-0 relative w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-2xl overflow-hidden">
@@ -337,17 +440,35 @@ export default function Experience() {
               </motion.div>
             ))}
           </div>
+          <SwipeDots
+            count={t.experience.education.length}
+            index={eduSnap.index}
+            onGo={eduSnap.goTo}
+            label={(i) => (lang === "es" ? `Ir a la formación ${i + 1}` : `Go to education ${i + 1}`)}
+          />
         </div>
 
         {/* Formación Complementaria */}
-        <div data-step="" className="flex flex-col h-full">
+        <div data-step="" className="flex flex-col h-full min-w-0">
           <div className="flex items-start gap-3 mb-8">
             <Award className="w-5 h-5 shrink-0 mt-0.5 sm:mt-1 text-cyan" />
             <h3 className="font-display text-base sm:text-lg font-semibold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-fg">{t.experience.coursesTitle}</h3>
           </div>
           <div className="flex flex-1 flex-col gap-5">
-            {/* Todas las tarjetas menos la última → grilla de 2 columnas. */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {/* Celular: todas las categorías en una fila, una por vez (SNAP_ROW). Desde md,
+                md:contents hace que este contenedor no exista y quedan la grilla y la
+                última tarjeta como siempre. */}
+            <div
+              ref={coursesRef}
+              data-carousel
+              tabIndex={isMobile ? 0 : undefined}
+              role={isMobile ? "region" : undefined}
+              aria-label={isMobile ? t.experience.coursesTitle : undefined}
+              style={SNAP_SCROLL_STYLE}
+              className={`flex gap-4 ${SNAP_ROW} md:contents`}
+            >
+            {/* Todas las tarjetas menos la última → grilla de 2 columnas (en el celular, contents: cada una es una diapositiva). */}
+            <div className="contents md:grid md:grid-cols-2 md:gap-5">
               {t.experience.courses.slice(0, -1).map((group, gi) => (
                 <motion.div
                   key={group.category}
@@ -356,7 +477,7 @@ export default function Experience() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ duration: 0.5, delay: gi * 0.08 }}
-                  className="glass rounded-xl p-6"
+                  className={`glass rounded-xl p-6 ${SNAP_SLIDE} ${gi > 0 ? SNAP_SLIDE_READY : ""}`}
                 >
                   <div className="flex items-center gap-2 mb-4">
                     <span className="text-xs font-mono text-cyan/60">{String(gi + 1).padStart(2, "0")}</span>
@@ -387,7 +508,7 @@ export default function Experience() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ duration: 0.5, delay: gi * 0.08 }}
-                  className="glass rounded-xl p-6 flex flex-col flex-grow"
+                  className={`glass rounded-xl p-6 flex flex-col flex-grow ${SNAP_SLIDE} ${SNAP_SLIDE_READY}`}
                 >
                   <div className="flex items-center gap-2 mb-4">
                     <span className="text-xs font-mono text-cyan/60">{String(gi + 1).padStart(2, "0")}</span>
@@ -404,6 +525,13 @@ export default function Experience() {
                 </motion.div>
               );
             })()}
+            </div>
+            <SwipeDots
+              count={t.experience.courses.length}
+              index={coursesSnap.index}
+              onGo={coursesSnap.goTo}
+              label={(i) => (lang === "es" ? `Ir a la categoría ${i + 1}` : `Go to category ${i + 1}`)}
+            />
           </div>
         </div>
       </div>
