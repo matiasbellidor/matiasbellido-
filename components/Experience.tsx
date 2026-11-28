@@ -15,7 +15,9 @@ import { useModal } from "@/context/ModalContext";
    fina y no se leía a ese tamaño. */
 const EXPERIENCE_LOGOS: Record<"bellido" | "arcos" | "someclub" | "fiat" | "apolo", string> = {
   bellido: "/logo-icon.png",
-  arcos: "/projects/Imagenes/arcosdorados.png",
+  /* SVG (logo oficial, dominio público en Wikimedia Commons, marca registrada):
+     el PNG pasaba por next/image a 112 px en AVIF y los trazos finos se ablandaban */
+  arcos: "/projects/Imagenes/arcosdorados.svg",
   someclub: "/projects/Imagenes/SOMECLUB.webp",
   fiat: "/projects/Imagenes/fiat.png",
   apolo: "/projects/Imagenes/fundacionapolo.png",
