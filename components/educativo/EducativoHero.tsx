@@ -98,7 +98,7 @@ export default function EducativoHero() {
                 priority
                 quality={90}
                 placeholder="blur"
-                sizes="(max-width: 767px) 92vw, 480px"
+                sizes="(max-width: 434px) 92vw, (max-width: 767px) 400px, 480px"
                 className="object-cover"
               />
               <motion.div

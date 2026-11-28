@@ -122,7 +122,7 @@ export default function FitnessHero({ photo }: { photo: string }) {
                 fill
                 priority
                 quality={92}
-                sizes="(max-width: 767px) 92vw, 520px"
+                sizes="(max-width: 456px) 92vw, (max-width: 767px) 420px, 520px"
                 className="object-cover object-[50%_18%]"
               />
               <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
