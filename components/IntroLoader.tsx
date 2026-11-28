@@ -3,17 +3,20 @@
 import { useEffect, useRef, useState } from "react";
 
 /* ═════════════════════════════════════════════════════════════
-   INTRO "GALAXY B": 0,5 s en total, una vez por sesión
+   INTRO "GALAXY B": 1 s en total, una vez por sesión
 
-   Secuencia (cada fase es una animación CSS de .intro-loader en globals.css):
-     0 – 150 ms   Spawn   las partículas cian y blancas convergen y forman la B;
-                          un destello central que se asienta
-     150 – 250    Orbit   aparece el anillo de partículas que orbita la B
-     250 – 400    Shift   la B (con su órbita) se desliza a la izquierda y a la
-                          derecha entra "BELLIDO / MATÍAS"
-     400 – 500    Settle  el conjunto queda con su resplandor cian y la intro
-                          entera se desvanece; a los 500 ms ya es visibilidad:
-                          hidden y pointer-events: none
+   Secuencia (cada fase es una animación CSS de .intro-loader en globals.css;
+   la duración total es --intro-ms y los tiempos de abajo son sobre 1000 ms):
+     0 – 280 ms     Spawn   las partículas cian y blancas convergen y forman la B;
+                            un destello central que se asienta
+     280 – 440      Orbit   aparece el anillo de partículas que orbita la B
+     440 – 720      Shift   la B (con su órbita) se desliza a la izquierda y a la
+                            derecha entra "BELLIDO / MATÍAS"
+     720 – 880      Settle  el conjunto queda quieto con su resplandor cian, para
+                            poder apreciarlo (pedido de Matías: con 0,5 s se veía
+                            apurado)
+     880 – 1000     Exit    fade-out de toda la intro; al segundo ya es
+                            visibility: hidden y pointer-events: none
 
    - Todo es CSS/SVG y solo anima transform y opacity (GPU): sin canvas, sin
      librerías y sin imágenes. Como no depende del JS, corre desde el primer
@@ -25,7 +28,7 @@ import { useEffect, useRef, useState } from "react";
      Para volver a verla: abrir la URL con ?intro.
    - Este componente solo marca la sesión (sessionStorage) y desmonta el
      overlay al terminar. Con "reducir movimiento" no se muestra.
-   - La entrada del Hero espera 0,4 s cuando no hay `intro-seen`
+   - La entrada del Hero espera 0,85 s cuando no hay `intro-seen`
      (.hero-reveal en globals.css). Si cambiás estos tiempos, ajustá los dos
      lugares.
    ═════════════════════════════════════════════════════════════ */
@@ -100,7 +103,7 @@ export default function IntroLoader() {
       if (e.target === root && e.animationName === "intro-life") finish();
     };
     root.addEventListener("animationend", onEnd);
-    const fallback = setTimeout(finish, 700); // por si animationend no llega (pestaña en segundo plano)
+    const fallback = setTimeout(finish, 1200); // por si animationend no llega (pestaña en segundo plano)
     return () => {
       root.removeEventListener("animationend", onEnd);
       clearTimeout(fallback);
