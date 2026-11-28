@@ -9,6 +9,7 @@ import SectionStepper from "@/components/SectionStepper";
 /* Secciones debajo del fold: cada una en su propio chunk de JS.
    Siguen renderizándose en el servidor (SEO intacto), pero su
    código se hidrata aparte y no bloquea el primer paint del Hero. */
+const Services = dynamic(() => import("@/components/Services"));
 const Projects = dynamic(() => import("@/components/Projects"));
 const Experience = dynamic(() => import("@/components/Experience"));
 const Bio = dynamic(() => import("@/components/Bio"));
@@ -26,10 +27,11 @@ export default function Home() {
       <div className="fixed inset-0 z-0 grid-bg pointer-events-none" aria-hidden="true" />
       {/* Capa 3 (arriba de todo): contenido */}
       <Header />
-      {/* Orden: Inicio → Proyectos → Experiencia → Habilidades → Contacto
+      {/* Orden: Inicio → Servicios → Proyectos → Experiencia → Habilidades → Contacto
           (Bio.tsx es la sección de Habilidades; el nav de Header.tsx sigue este mismo orden) */}
       <div className="relative z-10">
         <Hero />
+        <Services />
         <Projects />
         <Experience />
         <Bio />

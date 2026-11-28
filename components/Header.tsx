@@ -19,11 +19,12 @@ export default function Header() {
   // Flag para ignorar scroll spy mientras hacemos scroll programático (al click)
   const ignoreScrollSpy = useRef(false);
 
-  // ORDEN CORRECTO (igual que app/page.tsx): Inicio → Proyectos → Experiencia → Habilidades → Contacto
+  // ORDEN CORRECTO (igual que app/page.tsx): Inicio → Servicios → Proyectos → Experiencia → Habilidades → Contacto
   // NOTA: el id "bio" es el id real de la sección de Habilidades en el DOM
   // (components/Bio.tsx usa <Section id="bio">), aunque el label sea "Habilidades/Skills".
   const navItems = [
     { href: "#home", label: t.nav.home, id: "home" },
+    { href: "#servicios", label: t.nav.services, id: "servicios" },
     { href: "#projects", label: t.nav.projects, id: "projects" },
     { href: "#experience", label: t.nav.experience, id: "experience" },
     { href: "#bio", label: t.nav.skills, id: "bio" },
@@ -155,13 +156,15 @@ export default function Header() {
               </Link>
 
               {/* Desktop nav */}
-              <nav className="hidden md:flex items-center gap-1">
+              <nav className="hidden md:flex items-center gap-0.5 lg:gap-1">
                 {navItems.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={() => handleNavClick(item.id)}
-                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all relative ${
+                    /* px-2 entre 768 y 1023 px: con Servicios son 6 pestañas y a
+                       768 px en español no entraban en la píldora */
+                    className={`px-2 lg:px-4 py-2 rounded-full text-sm font-medium transition-all relative ${
                       activeSection === item.id
                         ? "text-cyan"
                         : "text-fg-soft hover:text-cyan"
@@ -180,7 +183,7 @@ export default function Header() {
               </nav>
 
               {/* Right side */}
-              <div className="flex items-center gap-2">
+              <div className="flex shrink-0 items-center gap-2">
                 <button
                   onClick={handleLangToggle}
                   className="flex min-h-[44px] items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-cyan/10 transition-colors touch-manipulation"

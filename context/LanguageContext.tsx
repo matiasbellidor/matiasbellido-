@@ -620,6 +620,7 @@ type HubDict = {
 type Dict = {
   nav: {
     home: string;
+    services: string;
     skills: string;
     experience: string;
     projects: string;
@@ -635,6 +636,15 @@ type Dict = {
     desc: string;
     ctaProjects: string;
     ctaAbout: string;
+  };
+  /** Sección Servicios del inicio (components/Services.tsx): 4 tarjetas con
+      ícono por posición (Compass, BarChart3, Code2, Mic). Viñetas de la más
+      larga a la más corta. */
+  services: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: { title: string; desc: string; bullets: string[] }[];
   };
   bio: {
     eyebrow: string;
@@ -721,6 +731,7 @@ export const translations: Record<Lang, Dict> = {
   es: {
     nav: {
       home: "Inicio",
+      services: "Servicios",
       skills: "Habilidades",
       projects: "Proyectos",
       experience: "Experiencia",
@@ -738,6 +749,33 @@ export const translations: Record<Lang, Dict> = {
       desc: "Estudiante de **Actuario** (FCE-⁠UBA), con foco en **Data Analysis** e IA aplicada. Construyo soluciones que convierten datos complejos en decisiones claras.",
       ctaProjects: "Ver Proyectos",
       ctaAbout: "Sobre mí",
+    },
+    services: {
+      eyebrow: "Services",
+      title: "Servicios",
+      subtitle: "Mirada de fundador, formación actuarial y datos para construir productos que se usan.",
+      items: [
+        {
+          title: "Producto & Marketing",
+          desc: "Producto y marketing con mirada de fundador y actuario: requisitos claros, clientes bien definidos y decisiones medidas.",
+          bullets: ["Experimentos de crecimiento", "Criterios de aceptación", "Gestión de stakeholders", "Historias de usuario", "Análisis de ROI", "ICP y funnel", "UX/UI"],
+        },
+        {
+          title: "Data Science & Analytics",
+          desc: "Dashboards, limpieza y análisis de datos, modelos estadísticos e insights con enfoque actuarial.",
+          bullets: ["Power BI / Looker Studio", "Regresión estadística", "Insights estratégicos", "Limpieza de datos", "Dashboards", "Python", "SQL"],
+        },
+        {
+          title: "AI Automations",
+          desc: "Automatización de procesos con IA, agentes inteligentes y prototipos de producto para clientes reales.",
+          bullets: ["Prototipado de productos", "Workflows (n8n / Make)", "Integraciones", "Git / GitHub", "Agentes IA", "Deployment", "LLM APIs", "RAG"],
+        },
+        {
+          title: "Speaker / Divulgación Tecnológica",
+          desc: "Charlas, storytelling y comunicación efectiva de conceptos complejos de IA, datos y tecnología.",
+          bullets: ["Presentaciones técnicas", "Storytelling", "IA aplicada", "Contenido", "Charlas", "Pitch"],
+        },
+      ],
     },
     bio: {
       eyebrow: "Matías Rodrigo Bellido",
@@ -1883,6 +1921,7 @@ export const translations: Record<Lang, Dict> = {
   en: {
     nav: {
       home: "Home",
+      services: "Services",
       skills: "Skills",
       projects: "Projects",
       experience: "Experience",
@@ -1897,6 +1936,33 @@ export const translations: Record<Lang, Dict> = {
       desc: "**Actuarial Science** student (FCE-⁠UBA), focused on **Data Analysis** and applied AI. I build solutions that turn complex data into clear decisions.",
       ctaProjects: "View Projects",
       ctaAbout: "About me",
+    },
+    services: {
+      eyebrow: "Services",
+      title: "Services",
+      subtitle: "A founder's mindset, actuarial training and data to build products people actually use.",
+      items: [
+        {
+          title: "Product & Marketing",
+          desc: "Product and marketing through a founder's and actuary's lens: clear requirements, well-defined customers and measured decisions.",
+          bullets: ["Growth experiments", "Acceptance criteria", "Stakeholder management", "User stories", "ROI analysis", "ICP and funnel", "UX/UI"],
+        },
+        {
+          title: "Data Science & Analytics",
+          desc: "Dashboards, data cleaning and analysis, statistical models and insights with an actuarial approach.",
+          bullets: ["Power BI / Looker Studio", "Statistical regression", "Strategic insights", "Data cleaning", "Dashboards", "Python", "SQL"],
+        },
+        {
+          title: "AI Automations",
+          desc: "AI-driven process automation, intelligent agents and product prototypes for real clients.",
+          bullets: ["Product prototyping", "Workflows (n8n / Make)", "Integrations", "Git / GitHub", "AI agents", "Deployment", "LLM APIs", "RAG"],
+        },
+        {
+          title: "Speaker / Tech Outreach",
+          desc: "Talks, storytelling and clear communication of complex AI, data and technology concepts.",
+          bullets: ["Technical presentations", "Storytelling", "Applied AI", "Content", "Talks", "Pitch"],
+        },
+      ],
     },
     bio: {
       eyebrow: "Matías Rodrigo Bellido",
