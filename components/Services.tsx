@@ -51,7 +51,14 @@ export default function Services() {
                en todas las tarjetas de una fila, así las listas arrancan a la misma
                altura aunque un título o una descripción sean más largos. El espacio
                entre tarjetas apiladas lo da el margen (la grilla no tiene gap vertical). */
-            <motion.li key={item.title} variants={fadeUp} data-step-row="" className="row-span-4 grid grid-rows-subgrid mb-6 xl:mb-0">
+            /* key = posición, no el título: el título cambia con el idioma. Con
+               key={item.title}, las tarjetas cuyo nombre es distinto en ES y EN
+               (Producto & Marketing / Product & Marketing, Speaker…) se
+               desmontaban al cambiar de idioma, nacían con el estado "hidden"
+               del padre y, como la entrada es de una sola vez (once), nunca
+               pasaban a "show": quedaban invisibles. Con la key fija solo
+               cambia el texto. */
+            <motion.li key={i} variants={fadeUp} data-step-row="" className="row-span-4 grid grid-rows-subgrid mb-6 xl:mb-0">
               <motion.article
                 whileHover={reduced ? undefined : { y: -4 }}
                 transition={{ duration: 0.25, ease: "easeOut" }}
@@ -65,8 +72,8 @@ export default function Services() {
                 {/* Viñetas alineadas al principio, no centradas: es un punteo
                     (pedido de Matías, 2026-11-28, regla para todos los punteos) */}
                 <ul className="mt-5 pt-5 w-full self-start border-t border-white/5 flex flex-col items-start gap-2.5 text-left">
-                  {item.bullets.map((bullet) => (
-                    <li key={bullet} className="group/item inline-flex items-center gap-2.5 text-sm text-fg-soft">
+                  {item.bullets.map((bullet, j) => (
+                    <li key={j} className="group/item inline-flex items-center gap-2.5 text-sm text-fg-soft">
                       <span
                         aria-hidden="true"
                         className="h-1.5 w-1.5 shrink-0 rounded-full bg-cyan/70 transition-transform duration-300 ease-out motion-reduce:transition-none can-hover:group-hover/item:scale-125"

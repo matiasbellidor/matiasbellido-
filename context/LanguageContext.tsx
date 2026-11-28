@@ -753,17 +753,17 @@ export const translations: Record<Lang, Dict> = {
     services: {
       eyebrow: "Services",
       title: "Servicios",
-      subtitle: "Mirada de fundador, formación actuarial y datos para construir productos que se usan.",
+      subtitle: "Cuatro áreas de trabajo en producto, datos, inteligencia artificial y divulgación tecnológica.",
       items: [
         {
           title: "Producto & Marketing",
           desc: "Producto y marketing con mirada de fundador y actuario: requisitos claros, clientes bien definidos y decisiones medidas.",
-          bullets: ["Experimentos de crecimiento", "Criterios de aceptación", "Gestión de stakeholders", "Historias de usuario", "Análisis de ROI", "ICP y funnel", "UX/UI"],
+          bullets: ["Gestión de stakeholders", "Go-to-market", "Análisis de ROI", "Storytelling", "ICP y funnel", "Discovery", "UX/UI"],
         },
         {
           title: "Data Science & Analytics",
           desc: "Dashboards, limpieza y análisis de datos, modelos estadísticos e insights con enfoque actuarial.",
-          bullets: ["Power BI / Looker Studio", "Regresión estadística", "Insights estratégicos", "Limpieza de datos", "Dashboards", "Python", "SQL"],
+          bullets: ["Power BI / Looker Studio", "Insights estratégicos", "Limpieza de datos", "Dashboards", "Python", "SQL"],
         },
         {
           title: "AI Automations",
@@ -1940,17 +1940,17 @@ export const translations: Record<Lang, Dict> = {
     services: {
       eyebrow: "Services",
       title: "Services",
-      subtitle: "A founder's mindset, actuarial training and data to build products people actually use.",
+      subtitle: "Four areas of work across product, data, artificial intelligence and tech outreach.",
       items: [
         {
           title: "Product & Marketing",
           desc: "Product and marketing through a founder's and actuary's lens: clear requirements, well-defined customers and measured decisions.",
-          bullets: ["Growth experiments", "Acceptance criteria", "Stakeholder management", "User stories", "ROI analysis", "ICP and funnel", "UX/UI"],
+          bullets: ["Stakeholder management", "ICP and funnel", "Go-to-market", "ROI analysis", "Storytelling", "Discovery", "UX/UI"],
         },
         {
           title: "Data Science & Analytics",
           desc: "Dashboards, data cleaning and analysis, statistical models and insights with an actuarial approach.",
-          bullets: ["Power BI / Looker Studio", "Statistical regression", "Strategic insights", "Data cleaning", "Dashboards", "Python", "SQL"],
+          bullets: ["Power BI / Looker Studio", "Strategic insights", "Data cleaning", "Dashboards", "Python", "SQL"],
         },
         {
           title: "AI Automations",
