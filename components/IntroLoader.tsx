@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
                           un destello central que se asienta
      150 – 250    Orbit   aparece el anillo de partículas que orbita la B
      250 – 400    Shift   la B (con su órbita) se desliza a la izquierda y a la
-                          derecha entra "BELLIDO / MATIAS"
+                          derecha entra "BELLIDO / MATÍAS"
      400 – 500    Settle  el conjunto queda con su resplandor cian y la intro
                           entera se desvanece; a los 500 ms ya es visibilidad:
                           hidden y pointer-events: none
@@ -155,7 +155,7 @@ export default function IntroLoader() {
         </div>
         <div className="intro-name">
           <p className="intro-name__top">{word("BELLIDO")}</p>
-          <p className="intro-name__sub">{word("MATIAS")}</p>
+          <p className="intro-name__sub">{word("MATÍAS")}</p>
         </div>
       </div>
     </div>
