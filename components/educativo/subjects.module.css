@@ -1,22 +1,26 @@
-/* Carrusel de materias de /educativo (mismo patrón que la cinta del hub
-   anterior). La lista va dos veces: al llegar a -50 % está donde empezó.
-   Se pausa con el botón y fuera de pantalla (data-playing="false"). Con
-   "reducir movimiento" es una lista quieta, en varias líneas. */
+/* Carrusel de materias de /educativo. La lista va dos veces: al llegar al ancho de una
+   está donde empezó. Lo mueve useMarquee (transform): siempre, más lento con el mouse
+   encima, y se desliza con el dedo, el mouse o la rueda horizontal; el botón de al lado lo
+   pausa. Con "reducir movimiento" es una lista quieta, en varias líneas. */
 .marquee {
   overflow: hidden;
+  /* el gesto vertical sigue moviendo la página; el horizontal lo toma el carrusel */
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marquee[data-dragging="true"] {
+  cursor: grabbing;
 }
 
 .track {
   display: flex;
   width: max-content;
-  animation: subjects-marquee 40s linear infinite;
   will-change: transform;
-}
-
-.marquee[data-playing="false"] .track {
-  animation-play-state: paused;
 }
 
 .row {
@@ -26,21 +30,17 @@
   padding: 4px 0;
 }
 
-@keyframes subjects-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .marquee {
     -webkit-mask-image: none;
     mask-image: none;
+    cursor: default;
+    touch-action: auto;
   }
 
   .track {
     width: auto;
-    animation: none;
+    transform: none !important;
   }
 
   .row {
@@ -53,18 +53,16 @@
   }
 }
 
-/* Universidades de los alumnos: 2 filas de fichas claras iguales que se mueven
-   en sentidos opuestos, con los bordes desvanecidos. Se frenan con el mouse
-   encima (solo puntero fino: en el celular el :hover queda pegado), con el foco
-   del teclado, con un toque o Enter y fuera de pantalla (data-paused). Con
-   "reducir movimiento": fichas quietas, en varias líneas. */
+/* Universidades de los alumnos: 3 filas de fichas claras iguales (248 × 92). Las mueve un
+   script (transform, en EducativoSections.tsx) en sentidos alternos: con el mouse encima
+   van más lento sin frenarse, y se pueden deslizar con el dedo, el mouse o la rueda
+   horizontal. Con "reducir movimiento": fichas quietas, en varias líneas. */
 .unis {
   margin-top: 20px;
   display: grid;
   gap: 12px;
   border-radius: 14px;
   outline: none;
-  cursor: pointer;
 }
 
 .unis:focus-visible {
@@ -74,20 +72,23 @@
 
 .uniRow {
   overflow: hidden;
+  /* el gesto vertical sigue moviendo la página; el horizontal lo toma el carrusel */
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.uniRow[data-dragging="true"] {
+  cursor: grabbing;
 }
 
 .uniTrack {
   display: flex;
   width: max-content;
-  animation: unis-marquee 38s linear infinite;
   will-change: transform;
-}
-
-.reverse {
-  animation-direction: reverse;
-  animation-duration: 44s;
 }
 
 .uniList {
@@ -102,39 +103,36 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 148px;
-  height: 64px;
-  padding: 0 12px;
+  gap: 14px;
+  width: 248px;
+  height: 92px;
+  padding: 0 16px;
   border-radius: 12px;
   background: #fff;
 }
 
-.unis:focus-visible .uniTrack,
-.unis[data-paused="true"] .uniTrack {
-  animation-play-state: paused;
+.uniTile img {
+  pointer-events: none;
+  -webkit-user-drag: none;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .unis:hover .uniTrack {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes unis-marquee {
-  to {
-    transform: translateX(-50%);
-  }
+/* Logo ancho (.UBA, UTN): el nombre va debajo */
+.uniTile[data-layout="stack"] {
+  flex-direction: column;
+  gap: 8px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .uniRow {
     -webkit-mask-image: none;
     mask-image: none;
+    cursor: default;
+    touch-action: auto;
   }
 
   .uniTrack {
     width: auto;
-    animation: none;
+    transform: none !important;
   }
 
   .uniList {
@@ -142,12 +140,8 @@
     padding-right: 0;
   }
 
-  /* .uniList (más abajo que .dup) le ganaba al display: none de la copia */
+  /* .uniList (declarada después de .dup) le ganaba al display: none de la copia */
   .uniList.dup {
     display: none;
-  }
-
-  .unis {
-    cursor: default;
   }
 }

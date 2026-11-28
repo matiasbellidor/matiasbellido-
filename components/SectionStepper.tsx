@@ -16,9 +16,10 @@ import { useModal } from "@/context/ModalContext";
    Con "reducir movimiento", el salto es instantáneo. */
 
 /* Lo que NO es fondo: controles, tarjetas (portfolio y /fitness), imágenes,
-   listas y formularios */
+   listas, formularios y carruseles ([data-carousel]: el hueco entre filas o el clic que
+   cierra un arrastre no son un clic en el fondo, y no deben llevar a la sección de abajo) */
 const NOT_BACKGROUND =
-  "a,button,input,textarea,select,label,summary,form,[role=button],[role=link],[role=tab],[role=slider],[role=dialog],[contenteditable=true],article,.glass,.fit-surface,.liquid-glass,.liquid-cta,figure,li,ul,ol,dl,table,img,svg,video,canvas,iframe";
+  "a,button,input,textarea,select,label,summary,form,[role=button],[role=link],[role=tab],[role=slider],[role=dialog],[contenteditable=true],[data-carousel],article,.glass,.fit-surface,.liquid-glass,.liquid-cta,figure,li,ul,ol,dl,table,img,svg,video,canvas,iframe";
 /* Si el foco está en algo de esto, las flechas mantienen su función normal */
 const KEEPS_ARROWS = `${NOT_BACKGROUND},[tabindex]`;
 /* Cada parada queda a esta distancia del borde de arriba (la misma que el
@@ -117,7 +118,10 @@ export default function SectionStepper({ mode = "subsections" }: { mode?: "subse
       const dir = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
       if (!dir) return;
       const active = document.activeElement;
-      if (active && active !== document.body && active !== document.documentElement && active.closest(KEEPS_ARROWS)) return;
+      /* Un carrusel enfocado (se queda enfocado después de tocarlo) usa ← → para deslizarse;
+         ↑ ↓ siguen llevando a la sección anterior o siguiente */
+      const onCarousel = !!active?.matches("[data-carousel]") && (dir === 1 ? e.key === "ArrowDown" : e.key === "ArrowUp");
+      if (active && active !== document.body && active !== document.documentElement && active.closest(KEEPS_ARROWS) && !onCarousel) return;
       if (go(dir)) e.preventDefault();
     };
 

@@ -162,8 +162,8 @@ async function scrollThrough(page) {
     ok("8 preguntas en acordeón", faqCount === 8, String(faqCount));
     const portfolioLink = page.locator("#sobre-mi a[href='/']");
     ok("Quién soy: botón al portfolio profesional (misma pestaña)", (await portfolioLink.count()) === 1 && !(await portfolioLink.getAttribute("target")) && /portfolio profesional/i.test(await portfolioLink.innerText()));
-    ok("lista las materias y dice Actuario", ["Matemática", "Estadística", "Contabilidad", "Macroeconomía", "Inglés", "Excel", "Python", "SQL", "HTML", "Inteligencia Artificial", "Pensamiento Científico", "Historia Argentina", "CBC Derecho", "CBC Ingeniería", "CBC Económicas"].every((m) => bodyText.includes(m)) && /Estudio Actuario en la UBA/.test(bodyText) && /primario, secundario y universitario/.test(bodyText));
-    ok("aclara que muchas clases las da alguien del equipo", /me reparto las clases con otros profes/.test(await page.$eval("#sobre-mi", (s) => s.innerText)));
+    ok("lista las materias y dice Actuario", ["Matemática", "Estadística", "Contabilidad", "Macroeconomía", "Inglés", "Excel", "Python", "SQL", "HTML", "Inteligencia Artificial", "Pensamiento Científico", "Historia Argentina", "CBC Derecho", "CBC Ingeniería", "CBC Económicas"].every((m) => bodyText.includes(m)) && /estudiante de Actuario en la UBA/.test(bodyText) && /primario, secundario y universitario/.test(bodyText));
+    ok("aclara que muchas clases las da alguien del equipo", /coordina el equipo docente/.test(await page.$eval("#sobre-mi", (s) => s.innerText)) && /un profesor asignado según la materia/.test(await page.$eval("#sobre-mi", (s) => s.innerText)));
     // Materias: carrusel (dos copias, la segunda aria-hidden) con pausa, lista completa desplegable y consulta por WhatsApp
     const carousel = await page.$$eval("#sobre-mi ul", (uls) => uls.map((u) => ({ hidden: u.getAttribute("aria-hidden"), n: u.children.length })));
     ok("carrusel de materias: 18 materias, copia aria-hidden y lista completa", carousel.length >= 3 && carousel[0].n === 18 && carousel[1].hidden === "true", JSON.stringify(carousel));
@@ -202,7 +202,10 @@ async function scrollThrough(page) {
     const body = await page.evaluate(() => document.querySelector("main").innerText);
     ok("sin proyectos del portfolio en la página", !/ZIRA|NexStock|OneiricAi|NutriOps|Symbiosis|AgroCow/.test(body));
     ok("sin texto genérico sobre la foto", !/Diagnosticar|Completar|Avanzar/i.test(await page.$eval("#inicio", (s) => s.innerText)));
-    ok("21 años (no 20)", /21 años/.test(body) && !/20 años/.test(body));
+    ok("Quién soy: sin la edad y en voz de empresa", !/\b(20|21) años/.test(body) && /Equipo docente coordinado por Matías Rodrigo Bellido/.test(body));
+    const unisRows = await page.$$eval("#sobre-mi [role=group] [data-marquee-row]", (r) => r.length);
+    const unisNote = await page.evaluate(() => { const n = [...document.querySelectorAll("#sobre-mi p")].find((p) => /convenio/.test(p.textContent)); const g = document.querySelector("#sobre-mi [role=group]"); return !!n && !!g && n.getBoundingClientRect().top >= g.getBoundingClientRect().bottom - 1; });
+    ok("universidades: 3 filas que se mueven y el aviso va debajo", unisRows === 3 && unisNote, `${unisRows} filas`);
     ok("titular nuevo, sin 'no te entra'",!/no te entra/i.test(body) && /no te cierra/.test(body));
     const words = body.split(/\s+/).filter(Boolean).length;
     ok("palabras visibles en la página (FAQ cerrada)", true, String(words));

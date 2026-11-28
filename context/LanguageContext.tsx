@@ -396,6 +396,8 @@ type EducativoDict = {
     /** Carrusel de 2 filas con logos de universidades: título y aclaración (sin convenio ni relación institucional) */
     unisTitle: string;
     unisNote: string;
+    /** Lo que se oye al enfocar el carrusel de universidades (lector de pantalla) */
+    unisHint: string;
     /** Niveles a los que adapta las clases */
     levels: string;
     /** Invitación al portfolio profesional (link a /) */
@@ -1559,8 +1561,8 @@ export const translations: Record<Lang, Dict> = {
       },
       about: {
         eyebrow: "Quién soy",
-        title: "Matías, 21 años. Estudio Actuario en la UBA.",
-        text: "Doy clases desde 2023 y me reparto las clases con otros profes de mi equipo: algunas las doy yo y otras un profe asignado según tu materia, siempre con el mismo método. Superviso que todo funcione. Trabajo con estadística, datos y programación en mis propios proyectos, así que no te explico solo la cuenta: te explico para qué sirve y cuándo usarla.",
+        title: "Equipo docente coordinado por Matías Rodrigo Bellido.",
+        text: "Bellido Asesoramientos da clases particulares desde 2023. Matías Rodrigo Bellido, estudiante de Actuario en la UBA, coordina el equipo docente y supervisa que todo funcione. Algunas clases las dicta él y otras un profesor asignado según la materia, siempre con el mismo método.",
         subjectsTitle: "Materias",
         subjects: ["Matemática", "Álgebra", "Estadística", "Economía", "Contabilidad", "Microeconomía", "Macroeconomía", "Inglés", "Excel", "Python", "SQL", "Inteligencia Artificial", "HTML", "Pensamiento Científico", "Historia Argentina", "CBC Derecho", "CBC Ingeniería", "CBC Económicas", "Y más: consultame la tuya"],
         subjectsAll: "Ver lista completa de materias",
@@ -1571,6 +1573,7 @@ export const translations: Record<Lang, Dict> = {
         subjectsPlay: "Reanudar el carrusel de materias",
         unisTitle: "Acompañamos a alumnos de",
         unisNote: "No tenemos convenio ni relación con estas universidades: acompañamos a alumnos que cursan en ellas.",
+        unisHint: "Deslizá para ver todas las universidades. Con el teclado, usá las flechas.",
         levels: "Adaptadas a nivel primario, secundario y universitario.",
         portfolioIntro: "¿Querés conocerme mejor?",
         portfolioCta: "Ver mi portfolio profesional",
@@ -2714,8 +2717,8 @@ export const translations: Record<Lang, Dict> = {
       },
       about: {
         eyebrow: "About me",
-        title: "Matías, 21. I study Actuarial Science at UBA.",
-        text: "I've been tutoring since 2023 and I share the classes with other tutors on my team: I teach some myself and others are taught by a tutor assigned to your subject, always with the same method. I make sure everything runs right. I work with statistics, data and programming in my own projects, so I don't just explain the math: I explain what it's for and when to use it.",
+        title: "A teaching team coordinated by Matías Rodrigo Bellido.",
+        text: "Bellido Asesoramientos has offered private lessons since 2023. Matías Rodrigo Bellido, an Actuarial Science student at UBA, coordinates the teaching team and makes sure everything runs smoothly. He teaches some classes himself and a tutor assigned to the subject teaches the rest, always with the same method.",
         subjectsTitle: "Subjects",
         subjects: ["Mathematics", "Algebra", "Statistics", "Economics", "Accounting", "Microeconomics", "Macroeconomics", "English", "Excel", "Python", "SQL", "Artificial Intelligence", "HTML", "Scientific Thinking", "Argentine History", "CBC Law", "CBC Engineering", "CBC Economics", "And more: ask about yours"],
         subjectsAll: "See the full list of subjects",
@@ -2726,6 +2729,7 @@ export const translations: Record<Lang, Dict> = {
         subjectsPlay: "Resume the subjects carousel",
         unisTitle: "We support students from",
         unisNote: "We have no agreement or affiliation with these universities: we support students who attend them.",
+        unisHint: "Swipe to see all the universities. With a keyboard, use the arrow keys.",
         levels: "Adapted to primary, secondary and university levels.",
         portfolioIntro: "Want to get to know me better?",
         portfolioCta: "See my professional portfolio",
