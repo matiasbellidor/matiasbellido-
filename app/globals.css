@@ -430,70 +430,341 @@ section[id] {
   }
 }
 
-/* ── Intro loader (primera visita de la sesión) ──
-   Solo transform/opacity → corre en el compositor (GPU).
-   El fade es CSS puro: arranca con el primer paint y termina a los
-   0.9s (0.6s visible + 0.3s de fade) aunque el JS tarde en cargar.
-   La entrada del Hero (.hero-reveal) espera 0.75s = 0.6 + 0.3 / 2. */
+/* ── Intro "Galaxy B" (primera visita de la sesión, 500 ms) ──
+   Fases (ms): 0–150 las partículas forman la B · 150–250 aparece la órbita ·
+   250–400 la B se desliza a la izquierda y entra el nombre · 400–500 resplandor
+   y fade-out. Todo con transform y opacity (compositor, sin layout) y con las
+   mismas curvas; arranca con el primer paint y termina a los 500 ms aunque el
+   JS tarde en cargar. Marcado y tiempos en components/IntroLoader.tsx.
+   La entrada del Hero (.hero-reveal) espera 0.4 s (la intro ya se está yendo). */
 .intro-loader {
   position: fixed;
   inset: 0;
   z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--bg);
-  animation: intro-out 0.3s ease 0.6s forwards;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  /* siempre el azul profundo del portfolio, también con el tema claro */
+  background: #030512;
+  animation: intro-life 500ms linear forwards;
 }
 
-@keyframes intro-out {
-  to {
+/* Un velo azul muy tenue detrás, como el de la referencia */
+.intro-loader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(45% 38% at 50% 50%, rgb(24 70 130 / 0.32), transparent 70%);
+}
+
+/* Ya vista en esta sesión → oculta desde el primer paint */
+html.intro-seen .intro-loader {
+  display: none;
+}
+
+/* Lo que sigue es todo en las mismas unidades: --fs es el tamaño de letra del nombre,
+   la B mide 2,3 --fs de alto y el nombre un ancho fijo de 4,6 --fs. Así el corrimiento
+   de la fase 3 (--shift) se conoce sin medir nada en el DOM. */
+.intro-lockup {
+  --fs: clamp(28px, 9.8vw, 92px);
+  --bh: calc(var(--fs) * 2.3);
+  --u: calc(var(--bh) / 158);
+  --tw: calc(var(--fs) * 4.6);
+  --gap: calc(var(--fs) * 0.55);
+  --shift: calc((var(--tw) + var(--gap)) / 2);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+}
+
+/* La B con su órbita y sus partículas: empieza centrada y se desliza a su lugar */
+.intro-b {
+  position: relative;
+  flex: none;
+  width: calc(var(--bh) * 108 / 158);
+  height: var(--bh);
+  animation: intro-shift 500ms both;
+}
+
+.intro-b > * {
+  position: absolute;
+}
+
+.intro-mark {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: intro-mark 500ms var(--ease) both;
+}
+
+/* Destello central que se asienta y queda como resplandor cian */
+.intro-glow {
+  left: 50%;
+  top: 50%;
+  width: calc(var(--bh) * 2.8);
+  height: calc(var(--bh) * 2.8);
+  margin: calc(var(--bh) * -1.4) 0 0 calc(var(--bh) * -1.4);
+  background: radial-gradient(circle, rgb(0 229 255 / 0.5), rgb(0 140 200 / 0.18) 38%, transparent 66%);
+  animation: intro-glow 500ms var(--ease) both;
+}
+
+/* Fase 1: partículas que convergen en su lugar de la B */
+.intro-dust {
+  inset: 0;
+}
+
+.intro-dust i {
+  --k: 1;
+  position: absolute;
+  width: calc(var(--u) * 2.6 * var(--k));
+  height: calc(var(--u) * 2.6 * var(--k));
+  margin: calc(var(--u) * -1.3 * var(--k)) 0 0 calc(var(--u) * -1.3 * var(--k));
+  border-radius: 50%;
+  background: #4ff0ff;
+  box-shadow: 0 0 calc(var(--u) * 5) rgb(0 229 255 / 0.9);
+  animation: intro-dust 200ms both;
+  animation-delay: calc(var(--d) * 1ms);
+}
+
+.intro-dust i.intro-dust__white {
+  background: #fff;
+  box-shadow: 0 0 calc(var(--u) * 4) rgb(190 245 255 / 0.9);
+}
+
+/* Fase 2: anillo de partículas en órbita (un plano inclinado donde gira un anillo de
+   puntos) y un aro fino con un arco brillante */
+.intro-orbit {
+  left: 50%;
+  top: 50%;
+  width: calc(var(--bh) * 3.1);
+  height: calc(var(--bh) * 3.1);
+  margin: calc(var(--bh) * -1.55) 0 0 calc(var(--bh) * -1.55);
+  transform: rotate(-14deg) scaleY(0.36);
+  animation: intro-appear 500ms var(--ease) both;
+}
+
+/* En pantallas angostas la B ya ocupa casi todo el ancho: la órbita se achica para no
+   recortarse contra el borde */
+@media (max-width: 600px) {
+  .intro-orbit {
+    width: calc(var(--bh) * 2.4);
+    height: calc(var(--bh) * 2.4);
+    margin: calc(var(--bh) * -1.2) 0 0 calc(var(--bh) * -1.2);
+  }
+}
+
+.intro-orbit svg,
+.intro-ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: intro-spin 500ms var(--ease) both;
+}
+
+.intro-orbit__dots {
+  fill: none;
+  stroke: #5cf1ff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 5.2;
+}
+
+.intro-orbit__dots--inner {
+  stroke: #d7fbff;
+  stroke-width: 1.4;
+  stroke-dasharray: 0.1 8.5;
+}
+
+.intro-ring {
+  left: 50%;
+  top: 50%;
+  width: calc(var(--bh) * 1.7);
+  height: calc(var(--bh) * 1.7);
+  margin: calc(var(--bh) * -0.85) 0 0 calc(var(--bh) * -0.85);
+  animation: intro-appear 500ms var(--ease) both;
+}
+
+.intro-ring svg {
+  animation-name: intro-spin-ring;
+}
+
+.intro-ring__base,
+.intro-ring__arc {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.intro-ring__base {
+  stroke: rgb(0 229 255 / 0.28);
+  stroke-width: 0.9;
+}
+
+.intro-ring__arc {
+  stroke: #4ff0ff;
+  stroke-width: 1.8;
+  stroke-dasharray: 120 500;
+}
+
+/* Fase 3: el nombre, a la derecha de la B. Dos renglones del mismo ancho; las letras se
+   reparten parejo (space-between) y no hace falta medir nada. */
+.intro-name {
+  width: var(--tw);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  animation: intro-name 500ms var(--ease) both;
+}
+
+.intro-name p {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+}
+
+.intro-name__top {
+  font-size: var(--fs);
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(180deg, #ffffff 20%, #9dc3d3);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.intro-name__sub {
+  margin-top: calc(var(--fs) * 0.34) !important;
+  font-size: calc(var(--fs) * 0.66);
+  font-weight: 300;
+  line-height: 1;
+  color: #19e0f5;
+}
+
+/* La intro entera: opaca hasta los 430 ms y, en los últimos 70, se desvanece; a los 500 ya
+   no se ve ni recibe clics */
+@keyframes intro-life {
+  0%,
+  86% {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  100% {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
   }
 }
 
-/* Ya vista en esta sesión → oculto desde el primer paint */
-html.intro-seen .intro-loader {
-  display: none;
+/* Fase 3 (250–400 ms): la B se desliza a su lugar */
+@keyframes intro-shift {
+  0%,
+  50% {
+    transform: translate3d(var(--shift), 0, 0);
+    animation-timing-function: var(--ease);
+  }
+  80%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
-.intro-loader__logo {
-  position: relative;
-  width: 88px;
-  height: 88px;
-  object-fit: contain;
-  will-change: transform;
-  animation: intro-spin 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+/* Fase 1 (80–160 ms): la B sólida se asienta cuando las partículas llegan */
+@keyframes intro-mark {
+  0%,
+  16% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  32%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
-.intro-loader__ring {
-  position: absolute;
-  width: 148px;
-  height: 148px;
-  border-radius: 50%;
-  border: 2px solid rgb(var(--accent-cyan) / 0.15);
-  border-top-color: rgb(var(--accent-cyan) / 0.9);
-  will-change: transform;
-  animation: intro-ring 1s linear infinite;
+@keyframes intro-glow {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  30% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  80%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes intro-dust {
+  0% {
+    opacity: 0;
+    transform: translate3d(calc(var(--dx) * var(--u)), calc(var(--dy) * var(--u)), 0) scale(0.5);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  18% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1.7);
+  }
+}
+
+/* Fase 2 (150–250 ms): aparece la órbita */
+@keyframes intro-appear {
+  0%,
+  28% {
+    opacity: 0;
+  }
+  42%,
+  100% {
+    opacity: 1;
+  }
 }
 
 @keyframes intro-spin {
-  0% {
-    transform: rotate(0deg) scale(0.92);
+  from {
+    transform: rotate(-20deg);
   }
-  50% {
-    transform: rotate(180deg) scale(1.06);
-  }
-  100% {
-    transform: rotate(360deg) scale(0.92);
+  to {
+    transform: rotate(75deg);
   }
 }
 
-@keyframes intro-ring {
+@keyframes intro-spin-ring {
+  from {
+    transform: rotate(0deg);
+  }
   to {
-    transform: rotate(360deg);
+    transform: rotate(150deg);
+  }
+}
+
+@keyframes intro-name {
+  0%,
+  50% {
+    opacity: 0;
+    transform: translate3d(calc(var(--fs) * -0.7), 0, 0);
+    animation-timing-function: var(--ease);
+  }
+  80%,
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -504,7 +775,7 @@ html.intro-seen .intro-loader {
    navegador, solo con opacity/transform → GPU, mismo movimiento. */
 
 /* Hero: corre apenas se pinta el HTML. --d = retraso de cada bloque.
-   Primera visita (sin .intro-seen): espera 0.75s a que se vaya la intro. */
+   Primera visita (sin .intro-seen): espera 0.4s, cuando la intro de 0.5s ya se está yendo. */
 .hero-photo-in {
   animation: hero-photo-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -515,11 +786,11 @@ html.intro-seen .intro-loader {
 }
 
 html:not(.intro-seen) .hero-photo-in {
-  animation-delay: 0.75s;
+  animation-delay: 0.4s;
 }
 
 html:not(.intro-seen) .hero-reveal {
-  animation-delay: calc(var(--d, 0s) + 0.75s);
+  animation-delay: calc(var(--d, 0s) + 0.4s);
 }
 
 /* Solo transform (2026-11-28): con opacity 0 la foto, que es el LCP del
@@ -560,13 +831,13 @@ html:not(.intro-seen) .hero-reveal {
 @media (prefers-reduced-motion: reduce) {
   .aurora-blob,
   .gradient-text,
-  .gradient-text-animated,
-  .intro-loader__ring {
+  .gradient-text-animated {
     animation: none;
   }
 
-  .intro-loader__logo {
-    animation: intro-pulse 1.6s ease-in-out infinite;
+  /* La intro no se muestra */
+  .intro-loader {
+    display: none;
   }
 
   /* Entradas: el contenido aparece directo, sin desplazamiento */
@@ -621,16 +892,6 @@ html:not(.intro-seen) .hero-reveal {
 
   /* Aparece cuando el mouse se mueve y se apaga cuando sale de la ventana */
   .cursor-glow[data-active] {
-    opacity: 1;
-  }
-}
-
-@keyframes intro-pulse {
-  0%,
-  100% {
-    opacity: 0.6;
-  }
-  50% {
     opacity: 1;
   }
 }
