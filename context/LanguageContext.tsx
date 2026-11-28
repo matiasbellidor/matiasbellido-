@@ -1797,7 +1797,7 @@ export const translations: Record<Lang, Dict> = {
         rights: "© 2026 Matías Rodrigo Bellido · Bellido Asesoramientos",
         withdrawal: "Botón de arrepentimiento",
         withdrawalMessage: "Hola Matías, quiero arrepentirme de mi compra de clases (botón de arrepentimiento). Mi nombre es: ",
-        notes: "No es un servicio oficial de la UBA. Menores de 18, con autorización de un adulto responsable. Los logos de universidades son marcas de sus titulares y solo indican dónde cursan nuestros alumnos; logo de la Universidad de San Andrés: Wikimedia Commons, CC BY-SA 4.0.",
+        notes: "No es un servicio oficial de la UBA. Menores de 18, con autorización de un adulto responsable. Los logos de universidades son marcas de sus titulares y solo indican dónde cursan nuestros alumnos; logos de la Universidad de San Andrés y de la UCA: Wikimedia Commons, CC BY-SA 4.0.",
       },
     },
     hub: {
@@ -2952,7 +2952,7 @@ export const translations: Record<Lang, Dict> = {
         rights: "© 2026 Matías Rodrigo Bellido · Bellido Asesoramientos",
         withdrawal: "Cancel my purchase",
         withdrawalMessage: "Hi Matías, I want to cancel my classes purchase (botón de arrepentimiento). My name is: ",
-        notes: "Not an official UBA service. Under 18: with permission from a parent or guardian. University logos are trademarks of their owners and only show where our students study; Universidad de San Andrés logo: Wikimedia Commons, CC BY-SA 4.0.",
+        notes: "Not an official UBA service. Under 18: with permission from a parent or guardian. University logos are trademarks of their owners and only show where our students study; Universidad de San Andrés and UCA logos: Wikimedia Commons, CC BY-SA 4.0.",
       },
     },
     hub: {

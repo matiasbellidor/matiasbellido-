@@ -9,7 +9,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { EASE, FitnessSection, Reveal, SectionHeading, WhatsAppButton } from "@/components/fitness/shared";
 import { Emoji, type EmojiName } from "./emoji";
 import subjectStyles from "./subjects.module.css";
-/* Logos de universidades: tinta clara uniforme, 96 px de alto (receta en el vault) */
+/* Logos de universidades a color (oficiales), recortados al contenido, 96 px de alto (receta en el vault) */
 import uniUBA from "@/public/educativo/universidades/uba.png";
 import uniUB from "@/public/educativo/universidades/ub.png";
 import uniITBA from "@/public/educativo/universidades/itba.png";
@@ -74,16 +74,16 @@ export function EducativoAbout() {
 
   return (
     <FitnessSection id="sobre-mi">
-      {/* En escritorio, el bloque de universidades ocupa el espacio libre a la derecha de las
-          materias; en el celular va debajo */}
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] gap-10 lg:gap-14 items-center">
-      <Reveal className="max-w-3xl min-w-0">
+      {/* Dos columnas iguales y centradas en vertical en escritorio; en el celular y la
+          tablet, apiladas a todo el ancho del contenedor (centrado, mismos márgenes) */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <Reveal className="min-w-0">
         <p className={EYEBROW}>{a.eyebrow}</p>
         <h2 className={H2}>{a.title}</h2>
         <p className="mt-6 text-base md:text-lg text-fg-soft leading-relaxed">{a.text}</p>
         <h3 className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-fg-muted">{a.subjectsTitle}</h3>
         <SubjectsCarousel />
-        <p className="mt-3 text-sm text-fg-soft">{a.levels}</p>
+        <p className="mt-4 text-sm text-fg-soft">{a.levels}</p>
         {/* Para quien quiere saber más de Matías: al portfolio profesional, discreto */}
         <p className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-fg-soft">
           {a.portfolioIntro}
@@ -104,13 +104,15 @@ export function EducativoAbout() {
   );
 }
 
-/* ── Universidades de los alumnos: 2 filas compactas (pedido de Matías,
-   2026-11-28). Logos de Wikimedia Commons (dominio público; UdeSA, CC BY-SA
-   4.0) pasados a una misma tinta clara; UCEMA y UCA no tienen logo libre y van
-   con su nombre. La aclaración dice que no hay convenio ni relación: solo se
-   acompaña a alumnos que cursan ahí. Sin botón de pausa: se frena con el mouse
-   encima, con el foco del teclado o con un toque (WCAG 2.2.2). Solo la primera
-   copia de cada fila es accesible. ── */
+/* ── Universidades de los alumnos (pedido de Matías, 2026-11-28): carrusel de 2
+   filas que se mueven en sentidos opuestos, con fichas claras iguales y cada logo
+   a color (los oficiales: el nuevo "di tella", el águila de UCEMA y el sello de
+   la UCA, entre otros). Fuentes: Wikimedia Commons (dominio público; UdeSA y UCA,
+   CC BY-SA 4.0) y los sitios de UTDT y UCEMA. La aclaración dice que no hay
+   convenio ni relación: solo se acompaña a alumnos que cursan ahí.
+   Se frena con el mouse encima (solo puntero fino), con el foco del teclado, con
+   un toque o con Enter, y fuera de pantalla; con "reducir movimiento" queda
+   quieto en varias líneas. Solo la primera copia de cada fila es accesible. ── */
 const UNIS_ROWS: { logo: StaticImageData; name: string }[][] = [
   [
     { logo: uniUBA, name: "Universidad de Buenos Aires" },
@@ -127,33 +129,51 @@ const UNIS_ROWS: { logo: StaticImageData; name: string }[][] = [
     { logo: uniUSAL, name: "Universidad del Salvador" },
   ],
 ];
-/* Alto en pantalla: 34 px (los PNG tienen 96 px: nítidos en pantallas 2x) */
-const UNI_H = 34;
+/* Mismo peso visual para todos: cada logo ocupa el mismo área (2700 px²) con un
+   tope de 44 px de alto, así un logo ancho (UTN, UdeSA) no le gana a un sello
+   o un cuadrado (UCA, UP). Las fichas miden todas 148 × 64 px. */
+const UNI_AREA = 2700;
+const UNI_MAX_H = 44;
+const uniSize = (logo: StaticImageData) => {
+  const aspect = logo.width / logo.height;
+  const h = Math.min(UNI_MAX_H, Math.sqrt(UNI_AREA / aspect));
+  return { w: Math.round(h * aspect), h: Math.round(h) };
+};
 
 function UniversitiesPanel() {
   const { t } = useLanguage();
   const a = t.educativo.about;
   const titleId = useId();
   const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  /* Quieto fuera de pantalla */
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const row = (items: (typeof UNIS_ROWS)[number], dup: boolean) => (
     <ul className={`${subjectStyles.uniList} ${dup ? subjectStyles.dup : ""}`} aria-hidden={dup || undefined}>
       {items.map(({ logo, name }) => {
-        const width = Math.round((logo.width / logo.height) * UNI_H);
+        const { w, h } = uniSize(logo);
         return (
-          <li key={name} className="shrink-0">
+          <li key={name} className={subjectStyles.uniTile}>
             <Image
               src={logo}
               alt={dup ? "" : name}
-              width={width}
-              height={UNI_H}
-              sizes={`${width}px`}
-              /* Sin lazy: los que esperan fuera de la franja (overflow
-                 hidden) no cuentan como visibles y aparecerían en blanco
-                 al entrar. Son 10 archivos de 2-5 KB. */
+              width={w}
+              height={h}
+              sizes={`${w}px`}
+              /* Sin lazy: las fichas que esperan fuera de la franja (overflow
+                 hidden) no cuentan como visibles y entrarían en blanco */
               loading="eager"
-              className="opacity-80 transition-opacity duration-200 hover:opacity-100"
-              style={{ width, height: UNI_H }}
+              className="object-contain"
+              style={{ width: w, maxWidth: "100%", height: "auto" }}
             />
           </li>
         );
@@ -168,10 +188,11 @@ function UniversitiesPanel() {
       </h3>
       <p className="mt-2 text-sm text-fg-soft leading-snug">{a.unisNote}</p>
       <div
+        ref={wrapRef}
         role="group"
         aria-labelledby={titleId}
         tabIndex={0}
-        data-paused={paused ? "true" : "false"}
+        data-paused={paused || !visible ? "true" : "false"}
         onClick={() => setPaused((p) => !p)}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
@@ -260,13 +281,15 @@ function SubjectsCarousel() {
         </button>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-3">
+      {/* Los dos botones en columna y del mismo ancho (el del más largo); en el
+          celular, a todo el ancho */}
+      <div className="mt-4 flex w-full flex-col gap-3 sm:inline-flex sm:w-auto">
         <button
           type="button"
           aria-expanded={open}
           aria-controls={listId}
           onClick={() => setOpen((o) => !o)}
-          className="fit-surface fit-focus inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold text-fg transition-colors hover:border-cyan/40 touch-manipulation"
+          className="fit-surface fit-focus inline-flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold text-fg transition-colors hover:border-cyan/40 touch-manipulation"
         >
           <List aria-hidden="true" className="h-4 w-4 text-cyan" />
           {open ? a.subjectsHide : a.subjectsAll}
@@ -275,7 +298,7 @@ function SubjectsCarousel() {
             className={`h-4 w-4 text-cyan transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
           />
         </button>
-        <WhatsAppButton message={a.subjectsAskMessage} label={a.subjectsAsk} size="sm" variant="quiet" />
+        <WhatsAppButton message={a.subjectsAskMessage} label={a.subjectsAsk} size="sm" variant="quiet" className="w-full" />
       </div>
 
       {/* Lista completa: se despliega con grid-template-rows (sin medir en JS) */}
