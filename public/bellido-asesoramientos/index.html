@@ -187,18 +187,17 @@ main:focus,[tabindex="-1"]:focus{outline:none}
 .logos-label,.logos .logo,.cta-open .eyebrow,.cta-open p{text-shadow:0 0 6px rgba(4,6,15,.95),0 0 14px rgba(4,6,15,.85),0 1px 24px rgba(0,0,0,.6)}
 .btn-gold{color:var(--edu-ink);background:linear-gradient(180deg,var(--edu),var(--edu-2));box-shadow:0 10px 30px -8px rgba(255,210,122,.45),inset 0 1px 0 rgba(255,255,255,.45)}
 .btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 38px -8px rgba(255,210,122,.6)}
-/* Cinta con las áreas en las que ayudamos. Sin botón (pedido de Matías): se frena con el
-   mouse encima o con el foco del teclado, un toque la pausa o la reanuda y con "reducir
-   movimiento" queda quieta (WCAG 2.2.2). El título va solo, centrado debajo de la B. */
+/* Cinta con las áreas en las que ayudamos. Sin botón (pedido de Matías): se mueve siempre (la
+   animación CSS corre en el compositor), con el mouse encima va más lenta sin frenarse, y se
+   desliza con el dedo, el mouse o la rueda horizontal (script de más abajo). Quieta con el foco
+   del teclado y con "reducir movimiento". El título va solo, centrado debajo de la B. */
 .logos-head{display:flex;justify-content:center}
-.marquee{max-width:var(--maxw);margin:16px auto 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee{max-width:var(--maxw);margin:16px auto 0;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .marquee-inner{display:flex;width:max-content;animation:marquee 48s linear infinite}
 .marquee .logos-row{margin-top:0;flex-wrap:nowrap;justify-content:flex-start;padding-right:clamp(24px,5vw,56px)}
 .marquee .logo{white-space:nowrap}
-.marquee{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.marquee:focus-visible .marquee-inner,.marquee.paused .marquee-inner{animation-play-state:paused}
-/* solo con mouse: en el celular el :hover queda pegado después de un toque */
-@media (hover:hover) and (pointer:fine){.marquee:hover .marquee-inner{animation-play-state:paused}}
+.marquee{-webkit-tap-highlight-color:transparent}
+.marquee[data-dragging="true"]{cursor:grabbing}
 /* el anillo de foco va en el bloque entero: la máscara de la cinta lo recortaría */
 .marquee:focus-visible{outline:2px solid rgba(93,240,168,.75);outline-offset:-2px}
 @supports selector(:has(*)){.marquee:focus-visible{outline:none}.logos:has(.marquee:focus-visible){outline:2px solid rgba(93,240,168,.75);outline-offset:8px;border-radius:14px}}
@@ -271,7 +270,7 @@ html.no-webgl .cta-stage-logo{display:block}
 /* en el celular las flechas quedan abajo a la derecha: el final de la página sube para que no tapen el candado */
 @media (max-width:720px){.section.cta{padding-bottom:140px}}
 @media (max-width:560px){.panel{padding:24px 20px}.panel-cta{align-self:stretch;justify-content:center}}
-@media (prefers-reduced-motion:reduce){.marquee{-webkit-mask-image:none;mask-image:none}.marquee-inner{animation:none;width:auto}.marquee .logos-row{flex-wrap:wrap;justify-content:center;padding-right:0}.marquee .logos-row[aria-hidden="true"]{display:none}.marquee{cursor:default}}
+@media (prefers-reduced-motion:reduce){.marquee{-webkit-mask-image:none;mask-image:none}.marquee-inner{animation:none;width:auto;transform:none!important}.marquee .logos-row{flex-wrap:wrap;justify-content:center;padding-right:0}.marquee .logos-row[aria-hidden="true"]{display:none}.marquee{cursor:default}}
 /* Si no hay WebGL o falla la escena: fondo estático con los mismos tonos */
 html.no-webgl .planet-canvas{display:none}
 html.no-webgl body{background:radial-gradient(90% 55% at 50% 108%, rgba(58,108,255,.32), transparent 62%),radial-gradient(55% 35% at 50% 100%, rgba(193,250,255,.12), transparent 60%),radial-gradient(70% 50% at 100% 0%, rgba(93,240,168,.06), transparent 60%),var(--bg);background-attachment:fixed}
@@ -406,7 +405,7 @@ html.no-webgl body{background:radial-gradient(90% 55% at 50% 108%, rgba(58,108,2
       <div class="logos-head">
         <p class="logos-label" data-i18n="logosLabel">Te ayudamos en</p>
       </div>
-      <div class="marquee" id="areas-marquee" role="group" tabindex="0" aria-label="Áreas en las que ayudamos. Tocá para pausar o reanudar.">
+      <div class="marquee" id="areas-marquee" role="group" tabindex="0" aria-label="Áreas en las que ayudamos. Deslizá para ver más.">
         <div class="marquee-inner">
           <ul class="logos-row" data-areas><li class="logo">Entrenamiento</li><li class="logo">Alimentación</li><li class="logo">Matemática</li><li class="logo">Álgebra</li><li class="logo">Estadística</li><li class="logo">Economía</li><li class="logo">Contabilidad</li><li class="logo">Microeconomía</li><li class="logo">Macroeconomía</li><li class="logo">Inglés</li><li class="logo">Excel</li><li class="logo">Python</li><li class="logo">SQL</li><li class="logo">Inteligencia Artificial</li><li class="logo">HTML</li><li class="logo">Pensamiento Científico</li><li class="logo">Historia Argentina</li><li class="logo">CBC Derecho</li><li class="logo">CBC Ingeniería</li><li class="logo">CBC Económicas</li></ul>
           <ul class="logos-row" data-areas aria-hidden="true"><li class="logo">Entrenamiento</li><li class="logo">Alimentación</li><li class="logo">Matemática</li><li class="logo">Álgebra</li><li class="logo">Estadística</li><li class="logo">Economía</li><li class="logo">Contabilidad</li><li class="logo">Microeconomía</li><li class="logo">Macroeconomía</li><li class="logo">Inglés</li><li class="logo">Excel</li><li class="logo">Python</li><li class="logo">SQL</li><li class="logo">Inteligencia Artificial</li><li class="logo">HTML</li><li class="logo">Pensamiento Científico</li><li class="logo">Historia Argentina</li><li class="logo">CBC Derecho</li><li class="logo">CBC Ingeniería</li><li class="logo">CBC Económicas</li></ul>
@@ -612,7 +611,7 @@ html.no-webgl body{background:radial-gradient(90% 55% at 50% 108%, rgba(58,108,2
       logosLabel: "Te ayudamos en",
       /* Fitness y las materias de /educativo (t.educativo.about.subjects) */
       areas: ["Entrenamiento", "Alimentación", "Matemática", "Álgebra", "Estadística", "Economía", "Contabilidad", "Microeconomía", "Macroeconomía", "Inglés", "Excel", "Python", "SQL", "Inteligencia Artificial", "HTML", "Pensamiento Científico", "Historia Argentina", "CBC Derecho", "CBC Ingeniería", "CBC Económicas"],
-      marqueeLabel: "Áreas en las que ayudamos. Tocá para pausar o reanudar.",
+      marqueeLabel: "Áreas en las que ayudamos. Deslizá para ver más.",
       featEyebrow: "Dos áreas, un mismo método",
       featTitle: "Un equipo, dos formas de hacerte avanzar",
       featText: "Ya sea que quieras entrenar mejor o estudiar con bases sólidas, el enfoque es el mismo: medir dónde estás, corregir lo que falla y seguir el progreso real.",
@@ -686,7 +685,7 @@ html.no-webgl body{background:radial-gradient(90% 55% at 50% 108%, rgba(58,108,2
       heroCtaEducativo: "Explore Education",
       logosLabel: "We help you with",
       areas: ["Training", "Nutrition", "Mathematics", "Algebra", "Statistics", "Economics", "Accounting", "Microeconomics", "Macroeconomics", "English", "Excel", "Python", "SQL", "Artificial Intelligence", "HTML", "Scientific Thinking", "Argentine History", "CBC Law", "CBC Engineering", "CBC Economics"],
-      marqueeLabel: "Areas we help with. Tap to pause or resume.",
+      marqueeLabel: "Areas we help with. Swipe to see more.",
       featEyebrow: "Two areas, one method",
       featTitle: "One team, two ways to help you move forward",
       featText: "Whether you want to train better or study on solid foundations, the approach is the same: measure where you are, fix what isn't working and track real progress.",
@@ -849,14 +848,86 @@ html.no-webgl body{background:radial-gradient(90% 55% at 50% 108%, rgba(58,108,2
     el.addEventListener("blur", function () { send(""); });
   });
 
-  /* ── Cinta de áreas: un toque (o Enter / espacio con el foco) la pausa y otro la
-     reanuda; con el mouse encima o el foco del teclado también se frena (WCAG 2.2.2) ── */
+  /* ── Cinta de áreas: se mueve siempre ──
+     Regla de Matías (2026-11-28) para todos los carruseles: se mueven siempre; con el mouse
+     encima van más lentos, sin frenarse; y se pueden deslizar para llevarlos más rápido o
+     adonde uno quiera. El movimiento base es la animación CSS (en el compositor, no la frena
+     la escena WebGL); acá solo se le cambia la velocidad (updatePlaybackRate) y la posición
+     (currentTime). Arrastrar con el dedo o el mouse, la rueda horizontal y las flechas ← →
+     con el foco desplazan la cinta; al soltar sigue con el envión y vuelve sola a su ritmo.
+     Quieta con el foco del teclado y con "reducir movimiento" (la animación no existe). */
   var marquee = document.getElementById("areas-marquee");
-  if (marquee) {
-    var toggleMarquee = function () { marquee.classList.toggle("paused"); };
-    marquee.addEventListener("click", toggleMarquee);
-    marquee.addEventListener("keydown", function (ev) {
-      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggleMarquee(); }
+  var mqTrack = marquee && marquee.querySelector(".marquee-inner");
+  var mqAnim = mqTrack && !reduce && mqTrack.getAnimations ? mqTrack.getAnimations()[0] : null;
+  if (mqAnim) {
+    var MQ_HOVER = 0.35, MQ_FRICTION = 3.5;
+    var mqDur = mqAnim.effect.getTiming().duration;                 // ms por vuelta (48 s)
+    var mq = { hover: false, focus: false, inertia: 0, rate: 1, drag: null, swallow: false, raf: 0, last: 0 };
+    var mqLen = function () { return mqTrack.firstElementChild.getBoundingClientRect().width; };   // px de una vuelta
+    var mqBase = function () { return mqLen() / (mqDur / 1000); };                                // px/s a velocidad 1
+    var mqSeek = function (px) {                                                                  // mueve la cinta px hacia la izquierda
+      var len = mqLen(); if (!len) return;
+      var t = (mqAnim.currentTime || 0) + (px / len) * mqDur;
+      mqAnim.currentTime = ((t % mqDur) + mqDur) % mqDur;
+    };
+    var mqTarget = function () { return mq.focus ? 0 : mq.hover ? MQ_HOVER : 1; };
+    var mqFrame = function (now) {
+      /* tiempo real (hasta 0,5 s) y no un tope por cuadro: en un celular lento, con la escena
+         WebGL ocupando el hilo, el cambio de velocidad igual llega a tiempo */
+      var dt = Math.min(0.5, Math.max(0, (now - mq.last) / 1000)); mq.last = now;
+      if (!mq.drag) {
+        mq.rate += (mqTarget() - mq.rate) * Math.min(1, dt * 6);
+        mq.inertia *= Math.exp(-dt * MQ_FRICTION);
+        if (Math.abs(mq.inertia) < 1) mq.inertia = 0;
+        mqAnim.updatePlaybackRate(mq.rate + mq.inertia / (mqBase() || 1));
+      }
+      var settled = !mq.drag && mq.inertia === 0 && Math.abs(mqTarget() - mq.rate) < 0.01;
+      if (settled) { mq.rate = mqTarget(); mqAnim.updatePlaybackRate(mq.rate); mq.raf = 0; }
+      else mq.raf = requestAnimationFrame(mqFrame);
+    };
+    var mqKick = function () { if (!mq.raf) { mq.last = performance.now(); mq.raf = requestAnimationFrame(mqFrame); } };
+
+    marquee.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { mq.hover = true; mqKick(); } });
+    marquee.addEventListener("pointerleave", function () { mq.hover = false; mqKick(); });
+    marquee.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      mq.drag = { id: e.pointerId, lastX: e.clientX, lastT: e.timeStamp, moved: 0, vx: 0 };
+      mq.inertia = 0;
+      mqAnim.pause();
+      if (e.pointerType === "mouse") { marquee.setPointerCapture(e.pointerId); marquee.setAttribute("data-dragging", "true"); }
+    });
+    marquee.addEventListener("pointermove", function (e) {
+      var d = mq.drag; if (!d || e.pointerId !== d.id) return;
+      var dx = d.lastX - e.clientX, dt = (e.timeStamp - d.lastT) / 1000;
+      mqSeek(dx);
+      d.moved += Math.abs(dx);
+      if (dt > 0) d.vx = d.vx * 0.6 + (dx / dt) * 0.4;
+      d.lastX = e.clientX; d.lastT = e.timeStamp;
+    });
+    var mqRelease = function (e) {
+      var d = mq.drag; if (!d || e.pointerId !== d.id) return;
+      mq.drag = null;
+      marquee.removeAttribute("data-dragging");
+      if (d.moved >= 6) {
+        // el clic que cierra un arrastre no es un clic de verdad: no llega a nadie
+        mq.swallow = true; setTimeout(function () { mq.swallow = false; }, 0);
+        if (e.timeStamp - d.lastT < 80) mq.inertia = Math.max(-1600, Math.min(1600, d.vx));
+      }
+      mqAnim.play(); mqKick();
+    };
+    marquee.addEventListener("pointerup", mqRelease);
+    marquee.addEventListener("pointercancel", mqRelease);
+    marquee.addEventListener("click", function (e) { if (mq.swallow) { mq.swallow = false; e.stopPropagation(); e.preventDefault(); } }, true);
+    marquee.addEventListener("wheel", function (e) {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;     // la rueda vertical sigue moviendo la página
+      e.preventDefault(); mqSeek(e.deltaX);
+    }, { passive: false });
+    marquee.addEventListener("focus", function () { mq.focus = marquee.matches(":focus-visible"); mqKick(); });
+    marquee.addEventListener("blur", function () { mq.focus = false; mqKick(); });
+    marquee.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();                                          // ← → desplazan la cinta, no cambian de sección
+      mq.inertia += (e.key === "ArrowRight" ? 1 : -1) * 700; mqKick();
     });
   }
 
