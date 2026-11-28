@@ -32,6 +32,9 @@ type ProjectItem = {
 };
 
 type ExperienceItem = {
+  /** Logo de la tarjeta (mapa en components/Experience.tsx). Atado al ítem, no a la posición:
+      sacar o reordenar una experiencia no corre los logos de las demás */
+  logo: "bellido" | "arcos" | "someclub" | "fiat" | "apolo";
   period: string;
   role: string;
   company: string;
@@ -755,6 +758,7 @@ export const translations: Record<Lang, Dict> = {
       items: [
         {
           period: "Abr 2024 - Actualidad",
+          logo: "bellido",
           role: "Tutor Académico Particular",
           company: "Freelance - Autónomo",
           type: "Matemática & Estadística",
@@ -762,15 +766,8 @@ export const translations: Record<Lang, Dict> = {
           tags: ["Liderazgo", "Docencia", "Gestión de equipo"],
         },
         {
-          period: "Jun 2023 - Actualidad",
-          role: "Personal Trainer & Wellness Coach",
-          company: "Freelance - Autónomo",
-          type: "Híbrido",
-          desc: "Gestión integral de cartera de clientes con planificación basada en datos. Diseño mesociclos ajustando volumen e intensidad según KPIs físicos semanales. Establezco métricas claras y monitoreo evolución para garantizar adherencia y resultados.",
-          tags: ["KPIs", "Planificación estratégica", "Retención"],
-        },
-        {
           period: "Dic 2024 - Nov 2025",
+          logo: "arcos",
           role: "Customer Experience",
           company: "Arcos Dorados",
           type: "Jornada parcial - Presencial",
@@ -779,6 +776,7 @@ export const translations: Record<Lang, Dict> = {
         },
         {
           period: "Ago 2024 - Dic 2024",
+          logo: "someclub",
           role: "Gerente de Desarrollo de Negocio",
           company: "SomeClub",
           type: "Jornada parcial - Híbrido",
@@ -787,6 +785,7 @@ export const translations: Record<Lang, Dict> = {
         },
         {
           period: "Feb 2024 - Ago 2024",
+          logo: "fiat",
           role: "Consultor Comercial",
           company: "FIAT Argentina",
           type: "Jornada completa - Presencial",
@@ -795,6 +794,7 @@ export const translations: Record<Lang, Dict> = {
         },
         {
           period: "Ago 2023 - Dic 2023",
+          logo: "apolo",
           role: "Asistente de Investigación (Pasante)",
           company: "Fundación Apolo",
           type: "Contrato de prácticas - Presencial",
@@ -1915,6 +1915,7 @@ export const translations: Record<Lang, Dict> = {
       items: [
         {
           period: "Apr 2024 - Present",
+          logo: "bellido",
           role: "Private Academic Tutor",
           company: "Freelance - Autónomo",
           type: "Math & Statistics",
@@ -1922,15 +1923,8 @@ export const translations: Record<Lang, Dict> = {
           tags: ["Leadership", "Teaching", "Team Management"],
         },
         {
-          period: "Jun 2023 - Present",
-          role: "Personal Trainer & Wellness Coach",
-          company: "Freelance - Autónomo",
-          type: "Hybrid",
-          desc: "End-to-end management of client portfolio with data-driven planning. I design mesocycles adjusting volume and intensity according to weekly physical KPIs. I set clear metrics and monitor progress to guarantee adherence and results.",
-          tags: ["KPIs", "Strategic Planning", "Retention"],
-        },
-        {
           period: "Dec 2024 - Nov 2025",
+          logo: "arcos",
           role: "Customer Experience",
           company: "Arcos Dorados",
           type: "Part-time - On-site",
@@ -1939,6 +1933,7 @@ export const translations: Record<Lang, Dict> = {
         },
         {
           period: "Aug 2024 - Dec 2024",
+          logo: "someclub",
           role: "Business Development Manager",
           company: "SomeClub",
           type: "Part-time - Hybrid",
@@ -1947,6 +1942,7 @@ export const translations: Record<Lang, Dict> = {
         },
         {
           period: "Feb 2024 - Aug 2024",
+          logo: "fiat",
           role: "Sales Consultant",
           company: "FIAT Argentina",
           type: "Full-time - On-site",
@@ -1955,6 +1951,7 @@ export const translations: Record<Lang, Dict> = {
         },
         {
           period: "Aug 2023 - Dec 2023",
+          logo: "apolo",
           role: "Research Assistant (Intern)",
           company: "Fundación Apolo",
           type: "Internship - On-site",

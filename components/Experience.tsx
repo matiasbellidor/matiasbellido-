@@ -8,16 +8,20 @@ import { Briefcase, GraduationCap, Award, X, Languages, ChevronLeft, ChevronRigh
 import { useLanguage } from "@/context/LanguageContext";
 import { useModal } from "@/context/ModalContext";
 
-// Logos en el mismo orden que experience.items y experience.education (LanguageContext)
-const experienceLogos = [
-  "/projects/Imagenes/asesoramientoslogo.webp",
-  "/projects/Imagenes/asesoramientoslogo.webp",
-  "/projects/Imagenes/arcosdorados.png",
-  "/projects/Imagenes/SOMECLUB.webp",
-  "/projects/Imagenes/fiat.png",
-  "/projects/Imagenes/fundacionapolo.png",
-];
+/* Logo de cada experiencia según su campo `logo` (LanguageContext): no va por
+   posición, así sacar o reordenar una tarjeta no corre los logos de las demás.
+   Tutor Académico: el ícono actual de Bellido Asesoramientos (la B blanca sobre
+   el cuadrado negro), que se lee a 56 px; el anterior tenía el nombre en letra
+   fina y no se leía a ese tamaño. */
+const EXPERIENCE_LOGOS: Record<"bellido" | "arcos" | "someclub" | "fiat" | "apolo", string> = {
+  bellido: "/logo-icon.png",
+  arcos: "/projects/Imagenes/arcosdorados.png",
+  someclub: "/projects/Imagenes/SOMECLUB.webp",
+  fiat: "/projects/Imagenes/fiat.png",
+  apolo: "/projects/Imagenes/fundacionapolo.png",
+};
 
+// Logos en el mismo orden que experience.education (LanguageContext)
 const educationLogos = [
   "/projects/Imagenes/UBA.jpg",
   "/projects/Imagenes/STJ.png",
@@ -202,7 +206,7 @@ export default function Experience() {
                 <div className="flex items-start gap-4 mb-4">
                   <div className="shrink-0 relative w-14 h-14 rounded-xl overflow-hidden">
                     <Image
-                      src={experienceLogos[i]}
+                      src={EXPERIENCE_LOGOS[item.logo]}
                       alt={item.company}
                       fill
                       sizes="56px"
@@ -238,7 +242,7 @@ export default function Experience() {
               // Zona táctil mínima de 24×24 px (WCAG 2.5.8)
               className="touch-manipulation p-1.5 group inline-flex min-h-6 min-w-6 items-center justify-center"
             >
-              {/* w-8 en mobile: con las 6 llenas, la fila entra en 335 px */}
+              {/* Un punto por tarjeta (sale de items.length). w-8 en mobile: llenas, entran en 335 px */}
               <div
                 className={`h-2 rounded-full transition-all duration-300 ${
                   i <= view.last
