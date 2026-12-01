@@ -75,16 +75,19 @@ export default function Bio() {
               </h3>
             </div>
 
-            <div className="flex flex-wrap gap-2.5">
+            {/* Lista con un punto (no píldoras): una píldora redonda con un texto largo
+                ("Metodologías Ágiles (Kanban, Scrum)") pasaba a dos líneas y se veía como
+                un bulto enorme al lado de píldoras de una palabra ("SQL", "Oratoria"). En
+                una lista, cualquier largo se acomoda igual, prolijo y parejo entre las 4
+                categorías (mismo punto + texto que ya usan Experiencia y Servicios). */}
+            <ul className="space-y-2.5">
               {category.skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="text-sm sm:text-base px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-cyan/[0.08] text-cyan border border-cyan/40 hover:border-cyan/70 hover:bg-cyan/[0.15] hover:scale-105 transition-all duration-300 cursor-default font-medium"
-                >
-                  {skill}
-                </span>
+                <li key={skill} className="flex items-start gap-3 text-sm md:text-base text-fg-soft leading-relaxed">
+                  <div className="w-1.5 h-1.5 rounded-full bg-cyan shrink-0 mt-2" />
+                  <span>{skill}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </motion.div>
         ))}
       </motion.div>
