@@ -764,7 +764,7 @@ export const translations: Record<Lang, Dict> = {
         {
           title: "Producto & Marketing",
           desc: "Producto y marketing con mirada de fundador y actuario: requisitos claros, clientes bien definidos y decisiones medidas.",
-          bullets: ["Gestión de stakeholders", "Go-to-market", "Análisis de ROI", "Storytelling", "ICP y funnel", "Discovery", "UX/UI"],
+          bullets: ["Análisis de ROI y viabilidad", "Definición de producto y alcance", "Análisis de funnel y métricas", "UX / UI funcional", "Go-to-market y posicionamiento", "Definición de ICP"],
         },
         {
           title: "Data Science & Analytics",
@@ -774,12 +774,12 @@ export const translations: Record<Lang, Dict> = {
         {
           title: "AI Automations",
           desc: "Automatización de procesos con IA, agentes inteligentes y prototipos de producto para clientes reales.",
-          bullets: ["Prototipado de productos", "Workflows (n8n / Make)", "Integraciones", "Git / GitHub", "Agentes IA", "Deployment", "LLM APIs", "RAG"],
+          bullets: ["Pipelines de visión por computadora", "Workflows (n8n / Make)", "Prototipado de productos", "Git / GitHub", "Deployment y monitoreo", "Agentes IA", "LLM APIs", "Integraciones", "RAG"],
         },
         {
           title: "Speaker / Divulgación Tecnológica",
           desc: "Charlas, storytelling y comunicación efectiva de conceptos complejos de IA, datos y tecnología.",
-          bullets: ["Presentaciones técnicas", "Storytelling", "IA aplicada", "Contenido", "Charlas", "Pitch"],
+          bullets: ["Workshops y charlas aplicadas", "Presentaciones técnicas", "Storytelling", "Contenido", "Charlas", "Pitch"],
         },
       ],
     },
@@ -1989,7 +1989,7 @@ export const translations: Record<Lang, Dict> = {
         {
           title: "Product & Marketing",
           desc: "Product and marketing through a founder's and actuary's lens: clear requirements, well-defined customers and measured decisions.",
-          bullets: ["Stakeholder management", "ICP and funnel", "Go-to-market", "ROI analysis", "Storytelling", "Discovery", "UX/UI"],
+          bullets: ["ROI and viability analysis", "Product and scope definition", "Funnel and metrics analysis", "Functional UX/UI", "Go-to-market and positioning", "ICP definition"],
         },
         {
           title: "Data Science & Analytics",
@@ -1999,12 +1999,12 @@ export const translations: Record<Lang, Dict> = {
         {
           title: "AI Automations",
           desc: "AI-driven process automation, intelligent agents and product prototypes for real clients.",
-          bullets: ["Product prototyping", "Workflows (n8n / Make)", "Integrations", "Git / GitHub", "AI agents", "Deployment", "LLM APIs", "RAG"],
+          bullets: ["Computer vision pipelines", "Workflows (n8n / Make)", "Product prototyping", "Git / GitHub", "Deployment and monitoring", "AI agents", "LLM APIs", "Integrations", "RAG"],
         },
         {
           title: "Speaker / Tech Outreach",
           desc: "Talks, storytelling and clear communication of complex AI, data and technology concepts.",
-          bullets: ["Technical presentations", "Storytelling", "Applied AI", "Content", "Talks", "Pitch"],
+          bullets: ["Applied workshops and talks", "Technical presentations", "Storytelling", "Content", "Talks", "Pitch"],
         },
       ],
     },
