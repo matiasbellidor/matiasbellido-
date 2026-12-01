@@ -82,9 +82,13 @@ export default function Bio() {
                 categorías (mismo punto + texto que ya usan Experiencia y Servicios). */}
             <ul className="space-y-2.5">
               {category.skills.map((skill) => (
-                <li key={skill} className="flex items-start gap-3 text-sm md:text-base text-fg-soft leading-relaxed">
-                  <div className="w-1.5 h-1.5 rounded-full bg-cyan shrink-0 mt-2" />
-                  <span>{skill}</span>
+                <li key={skill} className="group/item flex items-start gap-3 text-sm md:text-base text-fg-soft leading-relaxed">
+                  <div className="w-1.5 h-1.5 rounded-full bg-cyan shrink-0 mt-2 transition-transform duration-300 ease-out motion-reduce:transition-none can-hover:group-hover/item:scale-125" />
+                  {/* Mismo subrayado que las viñetas de Servicios: crece de izquierda a
+                      derecha solo debajo del texto (can-hover: no queda pegado en el celular) */}
+                  <span className="relative transition-colors duration-300 ease-out can-hover:group-hover/item:text-fg after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-cyan after:transition-transform after:duration-300 after:ease-out motion-reduce:after:transition-none can-hover:group-hover/item:after:scale-x-100">
+                    {skill}
+                  </span>
                 </li>
               ))}
             </ul>
