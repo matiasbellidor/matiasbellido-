@@ -595,6 +595,27 @@ export default function Experience() {
                             </div>
                           );
                         })}
+                        {/* Proyectos destacados de la UBA, con el mismo botón "Ver Proyecto" de la
+                            tarjeta resumida (antes solo estaba ahí; se había quedado afuera del modal) */}
+                        {expandedEdu.projects?.map((proj, idx) => (
+                          <div key={idx} className="mb-5 last:mb-0">
+                            <p className="text-base md:text-lg text-cyan font-semibold mb-3">{proj.title}</p>
+                            {proj.bullets.map((bullet, bulletIdx) => (
+                              <p key={bulletIdx} className="text-sm md:text-base text-fg-soft leading-relaxed pl-4 mb-1">• {bullet}</p>
+                            ))}
+                            {proj.url && (
+                              <a
+                                href={proj.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className="mt-2 ml-4 inline-block rounded text-xs uppercase tracking-wider text-cyan/80 hover:text-cyan transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
+                              >
+                                {lang === "es" ? "Ver Proyecto →" : "View Project →"}
+                              </a>
+                            )}
+                          </div>
+                        ))}
                       </div>
                     </motion.div>
                   </AnimatePresence>

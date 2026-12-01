@@ -53,6 +53,9 @@ type EducationItem = {
   /** Texto del enlace de la tarjeta; si falta, "Click para leer más →" */
   clickHint?: string;
   longDesc: string;
+  /** Secciones "Proyecto Destacado" de la vista ampliada (modal); con url llevan el
+      botón "Ver Proyecto" (las mismas 3 de descBullets, con su narrativa completa) */
+  projects?: { title: string; bullets: string[]; url?: string }[];
 };
 
 /* ── Landing de /fitness (Bellido Asesoramientos) ──
@@ -867,7 +870,34 @@ export const translations: Record<Lang, Dict> = {
             },
           ],
           longDesc:
-            "Foco académico en Métodos Cuantitativos, Estadística Matemática y Macroeconomía. Investigación independiente en Data Science y aplicación de algoritmos (Python/R) a modelos actuariales. Enfoque en la integración de modelos matemáticos con herramientas computacionales y análisis de procesos de negocio.\n\nProyecto Destacado: Matemática Aplicada I (Modelado Computacional)\n• Desarrollo de algoritmo en Python utilizando la librería NumPy para el cálculo automatizado de autovalores y autovectores.\n• Implementación práctica de conceptos de Álgebra Lineal para optimizar el análisis de matrices y sistemas de ecuaciones.\n\nProyecto Destacado: Sistemas Administrativos (Caso Real: Dar Sentido S.R.L.)\n• Consultoría de Procesos: Diagnóstico y rediseño del circuito de Abastecimiento/Compras en una Empresa B certificada, utilizando diagramas de interdependencia sectorial.\n• Gestión de Riesgos y Control Interno: Detección de falencias en la segregación de funciones y diseño de un nuevo marco de control preventivo y documental.\n• Análisis Organizacional: Evaluación de la estructura y mecanismos de coordinación para optimizar la toma de decisiones estratégicas.",
+            "Foco académico en Métodos Cuantitativos, Estadística Matemática y Macroeconomía. Investigación independiente en Data Science y aplicación de algoritmos (Python/R) a modelos actuariales. Enfoque en la integración de modelos matemáticos con herramientas computacionales y análisis de procesos de negocio.",
+          projects: [
+            {
+              title: "Proyecto Destacado: Análisis Estadístico II (PBI real y bono AL30D)",
+              bullets: [
+                "Contraste de la asociación entre la variación del PBI real argentino y la del bono AL30D, con regresión simple y múltiple, ANOVA e intervalos de confianza.",
+                "Trabajo práctico expuesto en clase (cátedra de Análisis Estadístico II, FCE-UBA); no se encontró evidencia de asociación entre las dos series.",
+              ],
+              url: "https://matiasbellidor.github.io/trabajo_practico_AE2/",
+            },
+            {
+              title: "Proyecto Destacado: Matemática Aplicada I (Modelado Computacional)",
+              bullets: [
+                "Desarrollo de algoritmo en Python utilizando la librería NumPy para el cálculo automatizado de autovalores y autovectores.",
+                "Implementación práctica de conceptos de Álgebra Lineal para optimizar el análisis de matrices y sistemas de ecuaciones.",
+              ],
+              url: "https://github.com/matiasbellidor/constrained-utility-optimizer",
+            },
+            {
+              title: "Proyecto Destacado: Sistemas Administrativos (Caso Real: Dar Sentido S.R.L.)",
+              bullets: [
+                "Consultoría de Procesos: Diagnóstico y rediseño del circuito de Abastecimiento/Compras en una Empresa B certificada, utilizando diagramas de interdependencia sectorial.",
+                "Gestión de Riesgos y Control Interno: Detección de falencias en la segregación de funciones y diseño de un nuevo marco de control preventivo y documental.",
+                "Análisis Organizacional: Evaluación de la estructura y mecanismos de coordinación para optimizar la toma de decisiones estratégicas.",
+              ],
+              url: "https://docs.google.com/document/d/1ygmGIM6s-Y1OfcX8QJi6d50Hh4LEFxeFHqm2awqNAVY/edit?usp=sharing",
+            },
+          ],
         },
         {
           period: "Mar 2018 - Nov 2023",
@@ -2065,7 +2095,34 @@ export const translations: Record<Lang, Dict> = {
             },
           ],
           longDesc:
-            "Academic focus on Quantitative Methods, Mathematical Statistics, and Macroeconomics. Independent research in Data Science and the application of algorithms (Python/R) to actuarial models. Focus on the integration of mathematical models with computational tools and business process analysis.\n\nFeatured Project: Applied Mathematics I (Computational Modeling)\n• Development of a Python algorithm using the NumPy library for the automated calculation of eigenvalues and eigenvectors.\n• Practical implementation of Linear Algebra concepts to optimize matrix and equation system analysis.\n\nFeatured Project: Administrative Systems (Real Case: Dar Sentido S.R.L.)\n• Process Consulting: Diagnosis and redesign of the Procurement circuit at a certified B Corp, using sectoral interdependence diagrams.\n• Risk Management and Internal Control: Detection of weaknesses in segregation of duties and design of a new preventive and documentary control framework.\n• Organizational Analysis: Evaluation of structure and coordination mechanisms to optimize strategic decision-making.",
+            "Academic focus on Quantitative Methods, Mathematical Statistics, and Macroeconomics. Independent research in Data Science and the application of algorithms (Python/R) to actuarial models. Focus on the integration of mathematical models with computational tools and business process analysis.",
+          projects: [
+            {
+              title: "Featured Project: Statistical Analysis II (Real GDP and the AL30D bond)",
+              bullets: [
+                "Tested the association between Argentina's real GDP and the AL30D bond with simple and multiple regression, ANOVA, and confidence intervals.",
+                "Practical work presented in class (Statistical Analysis II, FCE-UBA); no evidence of association was found between the two series.",
+              ],
+              url: "https://matiasbellidor.github.io/trabajo_practico_AE2/",
+            },
+            {
+              title: "Featured Project: Applied Mathematics I (Computational Modeling)",
+              bullets: [
+                "Development of a Python algorithm using the NumPy library for the automated calculation of eigenvalues and eigenvectors.",
+                "Practical implementation of Linear Algebra concepts to optimize matrix and equation system analysis.",
+              ],
+              url: "https://github.com/matiasbellidor/constrained-utility-optimizer",
+            },
+            {
+              title: "Featured Project: Administrative Systems (Real Case: Dar Sentido S.R.L.)",
+              bullets: [
+                "Process Consulting: Diagnosis and redesign of the Procurement circuit at a certified B Corp, using sectoral interdependence diagrams.",
+                "Risk Management and Internal Control: Detection of weaknesses in segregation of duties and design of a new preventive and documentary control framework.",
+                "Organizational Analysis: Evaluation of structure and coordination mechanisms to optimize strategic decision-making.",
+              ],
+              url: "https://docs.google.com/document/d/1ygmGIM6s-Y1OfcX8QJi6d50Hh4LEFxeFHqm2awqNAVY/edit?usp=sharing",
+            },
+          ],
         },
         {
           period: "Mar 2018 - Nov 2023",
