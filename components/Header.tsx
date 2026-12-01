@@ -155,16 +155,20 @@ export default function Header() {
                 cerca del logo que del borde derecho. Con columnas 1fr/auto/1fr las dos
                 columnas de los costados reparten el espacio sobrante en partes iguales
                 y el nav queda centrado en la píldora entera, sin importar cuánto pese
-                cada lado. En mobile la columna del medio queda vacía (nav oculto) y el
-                grid se comporta igual que el justify-between de antes. */}
+                cada lado.
+                col-start-{1,2,3} fijo en cada hijo: en mobile el <nav> del medio es
+                display:none, y sin esto el acomodo automático de la grilla (que solo
+                sabe seguir el orden del documento, no las columnas pensadas para cada
+                uno) corría los controles de la derecha a la columna del medio en vez de
+                la 3.ª, dejando un hueco vacío en el borde derecho de la píldora. */}
             <div className="glass-nav rounded-full px-3 sm:px-4 md:px-6 py-2.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
               {/* Logo */}
-              <Link href="#home" onClick={() => handleNavClick("home")} className="shrink-0 flex items-center justify-self-start">
+              <Link href="#home" onClick={() => handleNavClick("home")} className="col-start-1 shrink-0 flex items-center justify-self-start">
                 <Image src={logo} alt="Matías Bellido" width={32} height={32} priority className="w-8 h-8 object-contain" />
               </Link>
 
               {/* Desktop nav */}
-              <nav className="hidden md:flex items-center gap-0.5 lg:gap-1 justify-self-center">
+              <nav className="col-start-2 hidden md:flex items-center gap-0.5 lg:gap-1 justify-self-center">
                 {navItems.map((item) => (
                   <Link
                     key={item.href}
@@ -191,7 +195,7 @@ export default function Header() {
               </nav>
 
               {/* Right side */}
-              <div className="flex shrink-0 items-center gap-2 justify-self-end">
+              <div className="col-start-3 flex shrink-0 items-center gap-2 justify-self-end">
                 <button
                   onClick={handleLangToggle}
                   className="flex min-h-[44px] items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-cyan/10 transition-colors touch-manipulation"
