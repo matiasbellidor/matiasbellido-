@@ -662,6 +662,9 @@ type Dict = {
       prof: string;
     };
     englishSkill: string;
+    /** Metodologías Ágiles (Kanban, Scrum): el ejemplo entre paréntesis queda igual en los dos idiomas */
+    agileSkill: string;
+    publicSpeakingSkill: string;
     manifesto: string;
   };
   experience: {
@@ -793,6 +796,8 @@ export const translations: Record<Lang, Dict> = {
         prof: "Professional",
       },
       englishSkill: "Inglés C1",
+      agileSkill: "Metodologías Ágiles (Kanban, Scrum)",
+      publicSpeakingSkill: "Oratoria",
       manifesto:
         "Decidí estudiar Actuario por varias razones. Una es el desafío de cursar una carrera exigente como Ciencias Actuariales; otra, la posibilidad de aprender a usar y comprender herramientas estadísticas que me sirvan para cualquier proyecto que emprenda. La mirada analítica que me aporta la carrera es algo que agradezco.",
     },
@@ -2018,6 +2023,8 @@ export const translations: Record<Lang, Dict> = {
         prof: "Professional",
       },
       englishSkill: "C1 English",
+      agileSkill: "Agile Methodologies (Kanban, Scrum)",
+      publicSpeakingSkill: "Public Speaking",
       manifesto:
         "I decided to study Actuarial Science for several reasons. One is the challenge of taking on a degree as demanding as this one; another is the chance to learn how to use and understand statistical tools that will help me in any project I take on. I'm grateful for the analytical mindset the degree gives me.",
     },

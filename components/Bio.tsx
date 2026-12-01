@@ -32,7 +32,7 @@ export default function Bio() {
     {
       number: "04",
       title: t.bio.categories.prof,
-      skills: [t.bio.englishSkill, "Data Storytelling"],
+      skills: [t.bio.englishSkill, "Data Storytelling", "Design Thinking", t.bio.agileSkill, t.bio.publicSpeakingSkill],
     },
   ];
 
