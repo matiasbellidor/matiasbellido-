@@ -48,7 +48,8 @@ type EducationItem = {
   institution: string;
   degree: string;
   desc: string;
-  descBullets?: string[];
+  /** Punteo con un link opcional (botón "Ver Proyecto"): solo los de la UBA lo llevan */
+  descBullets?: { text: string; url?: string }[];
   /** Texto del enlace de la tarjeta; si falta, "Click para leer más →" */
   clickHint?: string;
   longDesc: string;
@@ -852,8 +853,18 @@ export const translations: Record<Lang, Dict> = {
           degree: "Actuario - Actuarial Science",
           desc: "Foco académico en Métodos Cuantitativos, Estadística Matemática y Macroeconomía. Investigación independiente en Data Science y aplicación de algoritmos (Python/R) a modelos actuariales.",
           descBullets: [
-            "Matemática Aplicada I: Desarrollo de algoritmo en Python (NumPy) para el cálculo automatizado de autovalores y autovectores.",
-            "Sistemas Administrativos: Consultoría de procesos, rediseño de circuitos de abastecimiento y gestión de riesgos en Empresa B certificada.",
+            {
+              text: "Análisis Estadístico II: Contraste de la asociación entre el PBI real argentino y el bono AL30D con regresión, ANOVA e intervalos de confianza, en Python.",
+              url: "https://matiasbellidor.github.io/trabajo_practico_AE2/",
+            },
+            {
+              text: "Matemática Aplicada I: Desarrollo de algoritmo en Python (NumPy) para el cálculo automatizado de autovalores y autovectores.",
+              url: "https://github.com/matiasbellidor/constrained-utility-optimizer",
+            },
+            {
+              text: "Sistemas Administrativos: Consultoría de procesos, rediseño de circuitos de abastecimiento y gestión de riesgos en Empresa B certificada.",
+              url: "https://docs.google.com/document/d/1ygmGIM6s-Y1OfcX8QJi6d50Hh4LEFxeFHqm2awqNAVY/edit?usp=sharing",
+            },
           ],
           longDesc:
             "Foco académico en Métodos Cuantitativos, Estadística Matemática y Macroeconomía. Investigación independiente en Data Science y aplicación de algoritmos (Python/R) a modelos actuariales. Enfoque en la integración de modelos matemáticos con herramientas computacionales y análisis de procesos de negocio.\n\nProyecto Destacado: Matemática Aplicada I (Modelado Computacional)\n• Desarrollo de algoritmo en Python utilizando la librería NumPy para el cálculo automatizado de autovalores y autovectores.\n• Implementación práctica de conceptos de Álgebra Lineal para optimizar el análisis de matrices y sistemas de ecuaciones.\n\nProyecto Destacado: Sistemas Administrativos (Caso Real: Dar Sentido S.R.L.)\n• Consultoría de Procesos: Diagnóstico y rediseño del circuito de Abastecimiento/Compras en una Empresa B certificada, utilizando diagramas de interdependencia sectorial.\n• Gestión de Riesgos y Control Interno: Detección de falencias en la segregación de funciones y diseño de un nuevo marco de control preventivo y documental.\n• Análisis Organizacional: Evaluación de la estructura y mecanismos de coordinación para optimizar la toma de decisiones estratégicas.",
@@ -864,9 +875,9 @@ export const translations: Record<Lang, Dict> = {
           degree: "Bachiller en Ciencias Sociales y Humanidades",
           desc: "Formación humanista centrada en el pensamiento crítico y la conciencia social. Desarrollo de habilidades fundamentales que complementan mi formación técnica.",
           descBullets: [
-            "Iniciativa y Ventas: Gestión y liderazgo en ventas para financiamiento colectivo, asegurando el cumplimiento de objetivos grupales.",
-            "Voluntariado y Liderazgo: Participación activa en proyectos sociales (TECHO), desarrollando adaptabilidad, trabajo en equipo y gestión de recursos bajo presión.",
-            "Habilidades Blandas: Comunicación efectiva y empatía como bases que hoy complemento con la formación técnica.",
+            { text: "Iniciativa y Ventas: Gestión y liderazgo en ventas para financiamiento colectivo, asegurando el cumplimiento de objetivos grupales." },
+            { text: "Voluntariado y Liderazgo: Participación activa en proyectos sociales (TECHO), desarrollando adaptabilidad, trabajo en equipo y gestión de recursos bajo presión." },
+            { text: "Habilidades Blandas: Comunicación efectiva y empatía como bases que hoy complemento con la formación técnica." },
           ],
           // La tarjeta ya muestra todo el contenido: el click abre la vista ampliada
           clickHint: "Ver en pantalla completa →",
@@ -2040,8 +2051,18 @@ export const translations: Record<Lang, Dict> = {
           degree: "Actuarial Science",
           desc: "Academic focus on Quantitative Methods, Mathematical Statistics, and Macroeconomics. Independent research in Data Science and the application of algorithms (Python/R) to actuarial models.",
           descBullets: [
-            "Applied Mathematics I: Developed a Python algorithm (NumPy) for the automated calculation of eigenvalues and eigenvectors.",
-            "Administrative Systems: Process consulting, redesign of supply chain circuits, and risk management at a certified B Corp.",
+            {
+              text: "Statistical Analysis II: Tested the association between Argentina's real GDP and the AL30D bond with regression, ANOVA, and confidence intervals, in Python.",
+              url: "https://matiasbellidor.github.io/trabajo_practico_AE2/",
+            },
+            {
+              text: "Applied Mathematics I: Developed a Python algorithm (NumPy) for the automated calculation of eigenvalues and eigenvectors.",
+              url: "https://github.com/matiasbellidor/constrained-utility-optimizer",
+            },
+            {
+              text: "Administrative Systems: Process consulting, redesign of supply chain circuits, and risk management at a certified B Corp.",
+              url: "https://docs.google.com/document/d/1ygmGIM6s-Y1OfcX8QJi6d50Hh4LEFxeFHqm2awqNAVY/edit?usp=sharing",
+            },
           ],
           longDesc:
             "Academic focus on Quantitative Methods, Mathematical Statistics, and Macroeconomics. Independent research in Data Science and the application of algorithms (Python/R) to actuarial models. Focus on the integration of mathematical models with computational tools and business process analysis.\n\nFeatured Project: Applied Mathematics I (Computational Modeling)\n• Development of a Python algorithm using the NumPy library for the automated calculation of eigenvalues and eigenvectors.\n• Practical implementation of Linear Algebra concepts to optimize matrix and equation system analysis.\n\nFeatured Project: Administrative Systems (Real Case: Dar Sentido S.R.L.)\n• Process Consulting: Diagnosis and redesign of the Procurement circuit at a certified B Corp, using sectoral interdependence diagrams.\n• Risk Management and Internal Control: Detection of weaknesses in segregation of duties and design of a new preventive and documentary control framework.\n• Organizational Analysis: Evaluation of structure and coordination mechanisms to optimize strategic decision-making.",
@@ -2052,9 +2073,9 @@ export const translations: Record<Lang, Dict> = {
           degree: "High School Diploma in Social Sciences and Humanities",
           desc: "Humanist education centered on critical thinking and social awareness. Development of foundational skills that complement my technical training.",
           descBullets: [
-            "Initiative and Sales: Management and leadership in sales for collective fundraising, ensuring group goals were met.",
-            "Volunteering and Leadership: Active participation in social projects (TECHO), developing adaptability, teamwork, and resource management under pressure.",
-            "Soft Skills: Effective communication and empathy as foundations that I now complement with technical training.",
+            { text: "Initiative and Sales: Management and leadership in sales for collective fundraising, ensuring group goals were met." },
+            { text: "Volunteering and Leadership: Active participation in social projects (TECHO), developing adaptability, teamwork, and resource management under pressure." },
+            { text: "Soft Skills: Effective communication and empathy as foundations that I now complement with technical training." },
           ],
           clickHint: "View full screen →",
           longDesc:

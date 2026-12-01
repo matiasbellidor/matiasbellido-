@@ -418,9 +418,24 @@ export default function Experience() {
                   {item.descBullets && (
                     <ul className="mt-4 space-y-2.5">
                       {item.descBullets.map((bullet) => (
-                        <li key={bullet} className="flex items-start gap-3 text-sm md:text-base text-fg-soft leading-relaxed">
-                          <div className="w-1.5 h-1.5 rounded-full bg-cyan shrink-0 mt-2" />
-                          <span>{bullet}</span>
+                        <li key={bullet.text} className="text-sm md:text-base text-fg-soft leading-relaxed">
+                          <div className="flex items-start gap-3">
+                            <div className="w-1.5 h-1.5 rounded-full bg-cyan shrink-0 mt-2" />
+                            <span>{bullet.text}</span>
+                          </div>
+                          {/* Botón discreto a cada proyecto de la UBA; stopPropagation: si no, el click abriría
+                              la tarjeta en vez de (o además de) el link en una pestaña nueva */}
+                          {bullet.url && (
+                            <a
+                              href={bullet.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="mt-1.5 ml-[18px] inline-block rounded text-xs uppercase tracking-wider text-cyan/80 hover:text-cyan transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
+                            >
+                              {lang === "es" ? "Ver Proyecto →" : "View Project →"}
+                            </a>
+                          )}
                         </li>
                       ))}
                     </ul>
