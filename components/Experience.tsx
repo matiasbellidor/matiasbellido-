@@ -431,7 +431,7 @@ export default function Experience() {
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={(e) => e.stopPropagation()}
-                              className="mt-1.5 ml-[18px] inline-block rounded text-xs uppercase tracking-wider text-cyan/80 hover:text-cyan transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
+                              className="py-1.5 -mb-1.5 ml-[18px] inline-block rounded text-xs uppercase tracking-wider text-cyan/80 hover:text-cyan transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
                             >
                               {lang === "es" ? "Ver Proyecto →" : "View Project →"}
                             </a>
@@ -609,7 +609,7 @@ export default function Experience() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={(e) => e.stopPropagation()}
-                                className="mt-2 ml-4 inline-block rounded text-xs uppercase tracking-wider text-cyan/80 hover:text-cyan transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
+                                className="py-1.5 mt-0.5 -mb-1.5 ml-4 inline-block rounded text-xs uppercase tracking-wider text-cyan/80 hover:text-cyan transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
                               >
                                 {lang === "es" ? "Ver Proyecto →" : "View Project →"}
                               </a>

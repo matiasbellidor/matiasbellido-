@@ -17,9 +17,11 @@ import { useModal } from "@/context/ModalContext";
 
 /* Lo que NO es fondo: controles, tarjetas (portfolio y /fitness), imágenes,
    listas, formularios y carruseles ([data-carousel]: el hueco entre filas o el clic que
-   cierra un arrastre no son un clic en el fondo, y no deben llevar a la sección de abajo) */
+   cierra un arrastre no son un clic en el fondo, y no deben llevar a la sección de abajo).
+   [data-no-step]: lo que se arrastra con el mouse (la B 3D del pie): al soltar, el navegador
+   manda un clic al elemento y no debe contar como clic en el fondo. */
 const NOT_BACKGROUND =
-  "a,button,input,textarea,select,label,summary,form,[role=button],[role=link],[role=tab],[role=slider],[role=dialog],[contenteditable=true],[data-carousel],article,.glass,.fit-surface,.liquid-glass,.liquid-cta,figure,li,ul,ol,dl,table,img,svg,video,canvas,iframe";
+  "a,button,input,textarea,select,label,summary,form,[role=button],[role=link],[role=tab],[role=slider],[role=dialog],[contenteditable=true],[data-carousel],[data-no-step],article,.glass,.fit-surface,.liquid-glass,.liquid-cta,figure,li,ul,ol,dl,table,img,svg,video,canvas,iframe";
 /* Si el foco está en algo de esto, las flechas mantienen su función normal */
 const KEEPS_ARROWS = `${NOT_BACKGROUND},[tabindex]`;
 /* Cada parada queda a esta distancia del borde de arriba (la misma que el

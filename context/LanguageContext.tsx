@@ -708,6 +708,12 @@ type Dict = {
     role: string;
     tagline: string;
     rights: string;
+    /* Pie nuevo: columnas ÍNDICE y CONTACTO, enlaces de la marca, 3D y barra inferior */
+    indexTitle: string;
+    contactTitle: string;
+    bottomBrand: string;
+    brand: { title: string; home: string; areas: string; story: string; contact: string; fitness: string; education: string };
+    bMark: { label: string; hint: string; pause: string; play: string };
     form: {
       providerLabel: string;
       nameLabel: string;
@@ -1084,6 +1090,17 @@ export const translations: Record<Lang, Dict> = {
       role: "Actuario & Data Analyst",
       tagline: "IA, Automatización y Estrategia de Negocios",
       rights: "© 2026 Matías Rodrigo Bellido. Todos los derechos reservados.",
+      indexTitle: "Índice",
+      contactTitle: "Contacto",
+      bottomBrand: "Data, IA & Estrategia",
+      // Secciones de /bellido-asesoramientos (página estática): "Áreas" = #features, "Historia" = #solutions
+      brand: { title: "Bellido Asesoramientos", home: "Inicio", areas: "Áreas", story: "Historia", contact: "Contacto", fitness: "Fitness", education: "Educativo" },
+      bMark: {
+        label: "Logo B de Bellido Asesoramientos en 3D. Arrastralo, o usá las flechas izquierda y derecha, para girarlo.",
+        hint: "Arrastrá para girar",
+        pause: "Pausar rotación",
+        play: "Reanudar rotación",
+      },
       // Formulario de contacto. {provider} se reemplaza por "Gmail" u "Outlook".
       form: {
         providerLabel: "Enviar con",
@@ -2303,6 +2320,16 @@ export const translations: Record<Lang, Dict> = {
       role: "Actuary & Data Analyst",
       tagline: "AI, Automation, and Business Strategy",
       rights: "© 2026 Matías Rodrigo Bellido. All rights reserved.",
+      indexTitle: "Index",
+      contactTitle: "Contact",
+      bottomBrand: "Data, AI & Strategy",
+      brand: { title: "Bellido Asesoramientos", home: "Home", areas: "Areas", story: "Story", contact: "Contact", fitness: "Fitness", education: "Education" },
+      bMark: {
+        label: "Bellido Asesoramientos B logo in 3D. Drag it, or use the left and right arrow keys, to rotate it.",
+        hint: "Drag to rotate",
+        pause: "Pause rotation",
+        play: "Resume rotation",
+      },
       form: {
         providerLabel: "Send with",
         nameLabel: "Name (optional)",

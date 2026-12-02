@@ -345,6 +345,13 @@ button:active {
   background-size: 100% 100%, 40px 40px, 40px 40px;
 }
 
+/* "B" 3D del pie (components/footer/FooterBMark.tsx): sin fondo ni marco, solo la
+   B sobre la página. Una sombra suave la despega en tema claro y un halo cyan
+   la acompaña en oscuro. */
+.b-mark {
+  filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.35)) drop-shadow(0 0 26px rgb(0 229 255 / 0.2));
+}
+
 ::selection {
   background: rgb(var(--accent-cyan) / 0.3);
   color: var(--fg);
