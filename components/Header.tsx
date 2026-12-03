@@ -177,13 +177,16 @@ export default function Header() {
                     /* px-2 entre 768 y 1023 px: con Servicios son 6 pestañas y a
                        768 px en español no entraban en la píldora */
                     className={`px-2 lg:px-4 py-2 rounded-full text-sm font-medium transition-all relative ${
-                      activeSection === item.id
-                        ? "text-cyan"
-                        : "text-fg-soft hover:text-cyan"
+                      item.id === "contact"
+                        ? /* Contacto destacado: píldora cyan con borde y halo suave */
+                          `ml-1 border border-cyan/45 bg-cyan/10 font-semibold text-cyan shadow-[0_0_18px_rgb(0_229_255/0.18)] hover:bg-cyan/20 hover:shadow-[0_0_26px_rgb(0_229_255/0.32)] ${activeSection === item.id ? "bg-cyan/20" : ""}`
+                        : activeSection === item.id
+                          ? "text-cyan"
+                          : "text-fg-soft hover:text-cyan"
                     }`}
                   >
                     {item.label}
-                    {activeSection === item.id && (
+                    {activeSection === item.id && item.id !== "contact" && (
                       <motion.div
                         layoutId="activeSection"
                         className="absolute bottom-0 left-2 right-2 h-0.5 bg-cyan rounded-full"
@@ -261,7 +264,9 @@ export default function Header() {
                       href={item.href}
                       onClick={() => { setMobileMenuOpen(false); handleNavClick(item.id); }}
                       className={`px-4 py-3 rounded-full text-sm font-medium transition-all ${
-                        activeSection === item.id ? "bg-cyan/10 text-cyan" : "text-fg-soft hover:bg-white/5"
+                        item.id === "contact"
+                          ? "mt-1 border border-cyan/45 bg-cyan/10 font-semibold text-cyan shadow-[0_0_18px_rgb(0_229_255/0.18)]"
+                          : activeSection === item.id ? "bg-cyan/10 text-cyan" : "text-fg-soft hover:bg-white/5"
                       }`}
                     >
                       {item.label}
