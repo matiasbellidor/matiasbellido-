@@ -125,7 +125,7 @@ export default function Footer() {
   };
 
   return (
-    <footer id="contact" tabIndex={-1} className="px-5 sm:px-6 md:px-16 py-16 border-t border-white/5 outline-none">
+    <footer id="contact" tabIndex={-1} className="scroll-mt-9 px-5 sm:px-6 md:px-16 py-16 border-t border-white/5 outline-none">
       <motion.div
         variants={container}
         initial="hidden"

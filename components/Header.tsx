@@ -134,6 +134,18 @@ export default function Header() {
     setActiveSection(id);
     ignoreScrollSpy.current = true;
     setTimeout(() => { ignoreScrollSpy.current = false; }, 800);
+    /* Las secciones de abajo cargan aparte y cambian el alto de la página mientras
+       dura el scroll suave: se llegaba pasado (Contacto quedaba 200 px más abajo).
+       Cuando el scroll termina se mide de nuevo y se corrige hasta el margen exacto. */
+    const settle = (tries: number) => {
+      const el = document.getElementById(id);
+      if (!el || tries === 0) return;
+      const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+      const delta = el.getBoundingClientRect().top - margin;
+      if (Math.abs(delta) > 6) window.scrollBy({ top: delta, behavior: "smooth" });
+      setTimeout(() => settle(tries - 1), 700);
+    };
+    setTimeout(() => settle(3), 900);
   };
 
   const handleLangToggle = () => setLang(lang === "es" ? "en" : "es");
