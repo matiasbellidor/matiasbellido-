@@ -352,6 +352,31 @@ button:active {
   filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.35)) drop-shadow(0 0 26px rgb(0 229 255 / 0.2));
 }
 
+/* Aviso lateral de LinkedIn (components/ContactNotice.tsx), como el de Palacio
+   Macro: el emoji entra con un rebote y después se sacude como un apretón de
+   manos. Una vez cada vez que el aviso sale; nada con "reducir movimiento". */
+@media (prefers-reduced-motion: no-preference) {
+  .notice[data-on="true"] .notice-emoji {
+    animation:
+      notice-pop 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) 0.15s both,
+      notice-shake 1.1s ease-in-out 1s both;
+  }
+  @keyframes notice-pop {
+    from { opacity: 0; transform: scale(0.4) rotate(-14deg); }
+    55% { opacity: 1; transform: scale(1.12) rotate(5deg); }
+    78% { transform: scale(0.96) rotate(-2deg); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes notice-shake {
+    from { transform: none; }
+    20% { transform: translateY(-3px) rotate(-10deg); }
+    40% { transform: translateY(2px) rotate(8deg); }
+    60% { transform: translateY(-2px) rotate(-6deg); }
+    80% { transform: translateY(1px) rotate(3deg); }
+    to { transform: none; }
+  }
+}
+
 ::selection {
   background: rgb(var(--accent-cyan) / 0.3);
   color: var(--fg);

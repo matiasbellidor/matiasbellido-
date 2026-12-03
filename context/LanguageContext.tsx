@@ -712,6 +712,10 @@ type Dict = {
     indexTitle: string;
     contactTitle: string;
     bottomBrand: string;
+    contactNote: string;
+    contactLabels: { email: string; cv: string };
+    /* Aviso lateral al llegar al contacto (como el de Palacio Macro): también por LinkedIn */
+    notice: { label: string; title: string; text: string; cta: string; close: string };
     brand: { title: string; home: string; areas: string; story: string; contact: string; fitness: string; education: string };
     bMark: { label: string; hint: string; pause: string; play: string };
     form: {
@@ -943,6 +947,7 @@ export const translations: Record<Lang, Dict> = {
             "Data Science Tools - IBM",
             "Data Science Intro - Santander Open Academy",
             "Power BI - Santander Open Academy",
+            "Business Intelligence - Talento Tech (Gobierno de la Ciudad de Buenos Aires)",
           ],
         },
         {
@@ -1093,6 +1098,15 @@ export const translations: Record<Lang, Dict> = {
       indexTitle: "Índice",
       contactTitle: "Contacto",
       bottomBrand: "Data, IA & Estrategia",
+      contactNote: "Todos mis canales de contacto",
+      contactLabels: { email: "Correo electrónico", cv: "Curriculum Vitae" },
+      notice: {
+        label: "Otra forma de contactarme",
+        title: "¿Preferís LinkedIn?",
+        text: "También podés contactarme por este medio.",
+        cta: "Ir a LinkedIn",
+        close: "Cerrar aviso",
+      },
       // Secciones de /bellido-asesoramientos (página estática): "Áreas" = #features, "Historia" = #solutions
       brand: { title: "Bellido Asesoramientos", home: "Inicio", areas: "Áreas", story: "Historia", contact: "Contacto", fitness: "Fitness", education: "Educativo" },
       bMark: {
@@ -2180,6 +2194,7 @@ export const translations: Record<Lang, Dict> = {
             "Data Science Tools - IBM",
             "Data Science Intro - Santander Open Academy",
             "Power BI - Santander Open Academy",
+            "Business Intelligence - Talento Tech (Government of the City of Buenos Aires)",
           ],
         },
         {
@@ -2323,6 +2338,15 @@ export const translations: Record<Lang, Dict> = {
       indexTitle: "Index",
       contactTitle: "Contact",
       bottomBrand: "Data, AI & Strategy",
+      contactNote: "All my contact channels",
+      contactLabels: { email: "Email", cv: "Curriculum Vitae" },
+      notice: {
+        label: "Another way to reach me",
+        title: "Prefer LinkedIn?",
+        text: "You can also contact me through this channel.",
+        cta: "Go to LinkedIn",
+        close: "Close notice",
+      },
       brand: { title: "Bellido Asesoramientos", home: "Home", areas: "Areas", story: "Story", contact: "Contact", fitness: "Fitness", education: "Education" },
       bMark: {
         label: "Bellido Asesoramientos B logo in 3D. Drag it, or use the left and right arrow keys, to rotate it.",

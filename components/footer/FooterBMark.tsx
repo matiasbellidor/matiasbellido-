@@ -75,6 +75,9 @@ export default function FooterBMark() {
       try {
         const { createBScene } = await import("./bScene");
         if (cancelled) return;
+        /* la inicialización de WebGL es pesada en el celular: que espere a un hueco del hilo principal */
+        await new Promise<void>((r) => ((window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => void }).requestIdleCallback ? (window as Window & { requestIdleCallback: (cb: () => void, o?: { timeout: number }) => void }).requestIdleCallback(() => r(), { timeout: 1200 }) : setTimeout(r, 200)));
+        if (cancelled) return;
         scene = await createBScene({
           host,
           canvas,
@@ -107,7 +110,7 @@ export default function FooterBMark() {
           void start();
         }
       },
-      { rootMargin: "400px" },
+      { rootMargin: "900px" },
     );
     io.observe(host);
 

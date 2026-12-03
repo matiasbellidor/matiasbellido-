@@ -81,14 +81,21 @@ export async function createBScene(opts: BSceneOptions): Promise<BScene> {
 
   /* ── Luces: reflejos de estudio (RoomEnvironment) + luz principal blanca y
      dos contraluces cyan/azul, los colores de acento del sitio ── */
+  /* En táctil se omite el mapa de reflejos (generarlo es lo más caro de arrancar): la luz directa alcanza */
+  const coarse = window.matchMedia("(pointer: coarse)").matches;
   const pmrem = new PMREMGenerator(renderer);
-  const room = new RoomEnvironment();
-  const envTarget = pmrem.fromScene(room, 0.04);
-  room.dispose();
-  scene.environment = envTarget.texture;
-  scene.environmentIntensity = 0.4;
+  const envTarget = coarse ? null : (() => {
+    const room = new RoomEnvironment();
+    const t = pmrem.fromScene(room, 0.04);
+    room.dispose();
+    return t;
+  })();
+  if (envTarget) {
+    scene.environment = envTarget.texture;
+    scene.environmentIntensity = 0.4;
+  }
 
-  const key = new DirectionalLight(0xffffff, 0.9);
+  const key = new DirectionalLight(0xffffff, envTarget ? 0.9 : 1.6);
   key.position.set(2.2, 3, 4);
   const rimCyan = new DirectionalLight(0x00e5ff, 3.2);
   rimCyan.position.set(-3.5, 1.2, -2.5);
@@ -219,7 +226,7 @@ export async function createBScene(opts: BSceneOptions): Promise<BScene> {
   const resize = () => {
     const w = Math.max(1, host.clientWidth);
     const h = Math.max(1, host.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, coarse ? 1.75 : 2));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     const vHalf = Math.tan((FOV * Math.PI) / 360);
@@ -356,7 +363,7 @@ export async function createBScene(opts: BSceneOptions): Promise<BScene> {
       faceMaterial.dispose();
       sideMaterial.dispose();
       texture.dispose();
-      envTarget.dispose();
+      envTarget?.dispose();
       pmrem.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
