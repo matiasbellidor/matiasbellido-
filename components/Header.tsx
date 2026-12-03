@@ -136,16 +136,31 @@ export default function Header() {
     setTimeout(() => { ignoreScrollSpy.current = false; }, 800);
     /* Las secciones de abajo cargan aparte y cambian el alto de la página mientras
        dura el scroll suave: se llegaba pasado (Contacto quedaba 200 px más abajo).
-       Cuando el scroll termina se mide de nuevo y se corrige hasta el margen exacto. */
+       Al terminar el scroll se mide de nuevo y se corrige una vez, SOLO si la persona
+       no tocó nada: cualquier rueda, toque, tecla o arrastre cancela la corrección
+       (si no, al bajar a mirar el pie la página volvía sola hacia arriba). */
+    let cancelled = false;
+    const events = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+    const stop = () => {
+      cancelled = true;
+      events.forEach((e) => window.removeEventListener(e, stop));
+    };
+    events.forEach((e) => window.addEventListener(e, stop, { passive: true, once: true }));
+    let lastY = -1;
     const settle = (tries: number) => {
+      if (cancelled) return;
       const el = document.getElementById(id);
-      if (!el || tries === 0) return;
+      if (!el || tries === 0) return stop();
+      if (Math.abs(window.scrollY - lastY) > 1) {
+        lastY = window.scrollY; // todavía se está moviendo: esperar
+        return void setTimeout(() => settle(tries - 1), 400);
+      }
       const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
       const delta = el.getBoundingClientRect().top - margin;
       if (Math.abs(delta) > 6) window.scrollBy({ top: delta, behavior: "smooth" });
-      setTimeout(() => settle(tries - 1), 700);
+      stop();
     };
-    setTimeout(() => settle(3), 900);
+    setTimeout(() => settle(14), 700);
   };
 
   const handleLangToggle = () => setLang(lang === "es" ? "en" : "es");
