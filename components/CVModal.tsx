@@ -6,14 +6,19 @@ import { Download, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useModal } from "@/context/ModalContext";
 
-/* Vista previa y descarga del CV en la misma página. El PDF va en /public con
-   este nombre; `download` fija el nombre del archivo guardado. */
-const CV_PATH = "/Matias_Bellido_Data_Analytics_CV.pdf";
-const CV_FILENAME = "Matias_Bellido_Data_Analytics_CV.pdf";
+/* Vista previa y descarga del CV en la misma página, en el idioma elegido. Son dos
+   PDF en /public (el mismo CV en cada idioma): para actualizarlo se reemplaza el
+   archivo con el mismo nombre. `download` fija el nombre del archivo guardado. */
+const CV_FILES = {
+  es: "Matias_Bellido_Data_Analytics_CV.ES.pdf",
+  en: "Matias_Bellido_Data_Analytics_CV.EN.pdf",
+} as const;
 
 export default function CVModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t, lang } = useLanguage();
   const { setModalOpen: setGlobalModalOpen } = useModal();
+  const CV_FILENAME = CV_FILES[lang === "en" ? "en" : "es"];
+  const CV_PATH = `/${CV_FILENAME}`;
 
   /* Oculta el header, bloquea el scroll de fondo y cierra con Esc
      (mismo comportamiento que los modales de Proyectos) */
