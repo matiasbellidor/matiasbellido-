@@ -777,7 +777,7 @@ export const translations: Record<Lang, Dict> = {
         {
           title: "Producto & Marketing",
           desc: "Producto y marketing con mirada de fundador y actuario: requisitos claros, clientes bien definidos y decisiones medidas.",
-          bullets: ["Análisis de ROI y viabilidad", "Definición de producto y alcance", "Análisis de funnel y métricas", "UX / UI funcional", "Go-to-market y posicionamiento", "Definición de ICP"],
+          bullets: ["Definición de producto y alcance", "Go-to-market y posicionamiento", "Análisis de funnel y métricas", "Análisis de ROI y viabilidad", "UX / UI funcional", "Definición de ICP"],
         },
         {
           title: "Data Science & Analytics",
@@ -787,7 +787,7 @@ export const translations: Record<Lang, Dict> = {
         {
           title: "AI Automations",
           desc: "Automatización de procesos con IA, agentes inteligentes y prototipos de producto para clientes reales.",
-          bullets: ["Pipelines de visión por computadora", "Workflows (n8n / Make)", "Prototipado de productos", "Git / GitHub", "Deployment y monitoreo", "Agentes IA", "LLM APIs", "Integraciones", "RAG"],
+          bullets: ["Pipelines de visión por computadora", "Prototipado de productos", "Workflows (n8n / Make)", "Deployment y monitoreo", "Integraciones", "Git / GitHub", "Agentes IA", "LLM APIs", "RAG"],
         },
         {
           title: "Speaker / Divulgación Tecnológica",
@@ -2025,7 +2025,7 @@ export const translations: Record<Lang, Dict> = {
         {
           title: "Product & Marketing",
           desc: "Product and marketing through a founder's and actuary's lens: clear requirements, well-defined customers and measured decisions.",
-          bullets: ["ROI and viability analysis", "Product and scope definition", "Funnel and metrics analysis", "Functional UX/UI", "Go-to-market and positioning", "ICP definition"],
+          bullets: ["Product and scope definition", "Go-to-market and positioning", "Funnel and metrics analysis", "ROI and viability analysis", "Functional UX/UI", "ICP definition"],
         },
         {
           title: "Data Science & Analytics",
@@ -2035,7 +2035,7 @@ export const translations: Record<Lang, Dict> = {
         {
           title: "AI Automations",
           desc: "AI-driven process automation, intelligent agents and product prototypes for real clients.",
-          bullets: ["Computer vision pipelines", "Workflows (n8n / Make)", "Product prototyping", "Git / GitHub", "Deployment and monitoring", "AI agents", "LLM APIs", "Integrations", "RAG"],
+          bullets: ["Computer vision pipelines", "Deployment and monitoring", "Workflows (n8n / Make)", "Product prototyping", "Git / GitHub", "Integrations", "AI agents", "LLM APIs", "RAG"],
         },
         {
           title: "Speaker / Tech Outreach",
