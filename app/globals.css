@@ -64,6 +64,10 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  /* El lugar de la barra de scroll queda siempre reservado: la intro de la raíz bloquea el scroll
+     mientras se ve y, sin esto, al devolverlo el ancho cambiaba y el contenido se corría (CLS). En
+     esta página larga la barra está siempre, así que no cambia nada a la vista. */
+  scrollbar-gutter: stable;
 }
 
 html,
@@ -225,7 +229,6 @@ button:active {
   -webkit-text-fill-color: transparent;
   background-clip: text;
   color: transparent;
-  animation: name-gradient-flow 9s ease-in-out infinite;
 }
 
 /* ── Gradiente animado del nombre (Hero) ──
@@ -246,10 +249,13 @@ button:active {
   -webkit-text-fill-color: transparent;
   background-clip: text;
   color: transparent;
-  animation: name-gradient-flow 9s ease-in-out infinite;
 }
 
-/* Fuera de pantalla se pausa (components/PauseOffscreenGradients) */
+/* Rendimiento (2026-12-10): background-position no lo puede animar la GPU, así que cada cuadro
+   repinta el texto. Medido con la página quieta: en escritorio cuesta ~3 % del hilo principal,
+   pero en celular (CPU 4×) era el 75–100 %, y bajarlo a ~12 repintados por segundo todavía dejaba
+   43–76 %. Por eso el degradé solo fluye con mouse (hover + puntero fino); en pantallas táctiles
+   queda quieto, con los mismos colores. Fuera de pantalla se pausa (PauseOffscreenGradients). */
 @keyframes name-gradient-flow {
   0% {
     background-position: 0% 50%;
@@ -261,6 +267,15 @@ button:active {
     background-position: 0% 50%;
   }
 }
+
+@media (hover: hover) and (pointer: fine) {
+  .gradient-text,
+  .gradient-text-animated {
+    animation: name-gradient-flow 9s ease-in-out infinite;
+  }
+}
+
+
 
 /* ── Aurora animada detrás de la foto (Hero) ──
    Tres manchas de luz desenfocadas que derivan en loop lento.
@@ -803,6 +818,444 @@ html.intro-seen .intro-loader {
   }
 }
 
+/* B plana del pie (sin WebGL): balanceo de ±22° en 7 s, solo transform (compositor) */
+@keyframes b-flat-sway {
+  0%,
+  100% {
+    transform: rotateY(-22deg);
+  }
+  50% {
+    transform: rotateY(22deg);
+  }
+}
+
+.b-flat-sway {
+  animation: b-flat-sway 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .b-flat-sway {
+    animation: none;
+  }
+}
+
+/* Chevron del botón "Ver más sobre mí" de Experiencia: rebota 3 px en el sentido de --dir
+   (1 = abajo, -1 = arriba cuando la tarjeta está abierta). Solo transform: corre en el
+   compositor. Con "reducir movimiento" queda quieto. */
+@keyframes chevron-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(calc(var(--dir, 1) * 3px));
+  }
+}
+
+.chevron-bounce {
+  animation: chevron-bounce 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron-bounce {
+    animation: none;
+  }
+}
+
+/* ── Intro de la raíz: el logo del diseño v5 en capas, solo CSS (2,2 s) ──
+   Marcado en components/BellidoIntro.tsx: viene entero en el HTML del servidor, así que tapa la
+   página desde el primer cuadro. El script del <head> (app/layout.tsx) pone html.bi ANTES del
+   primer paint, solo en "/", una vez por sesión y sin "reducir movimiento"; sin esa clase el overlay
+   es display: none y no se descarga nada.
+   Arranque sin cuadros muertos: todas las animaciones están declaradas en pausa
+   (animation-play-state) y el script pone html.bi-r en el primer requestAnimationFrame, el del
+   primer cuadro: todas arrancan juntas en el primer paint. La espera de la B y Montserrat es el
+   tiempo hasta ese cuadro (el script corre cuando ya llegó el CSS); si no llegaron, aparecen después
+   con su propio fundido (html.bi-nb / bi-nf → bi-b / bi-f) sin frenar la secuencia.
+   Algo se mueve desde el primer cuadro, sin retrasos ni pausas en el medio:
+     0 – 0,7 s      el logo entra ya al 40 % (desde el segundo cuadro) y la B y el nombre suben
+     0 – 1,4 s      un reflejo en diagonal cruza toda la pantalla (arranca ya dentro de ella)
+     0 – 1,7 s      el destello (media luna, partículas y satélite) da una vuelta entera al aro y
+                    queda en su lugar del diseño
+     siempre        los puntos de la órbita corren por la elipse, en bucle continuo
+     1,7 – 1,8 s    reposo
+     1,8 – 2,2 s    el overlay se desvanece y se quita del DOM
+   Un clic, una tecla, un toque o la rueda saltan directo al fade de salida (html.bi-x).
+   Animan transform (translate3d / rotate) y opacity en capas propias (compositor: siguen aunque el
+   hilo principal esté ocupado hidratando la página), salvo el stroke-dashoffset de la órbita, que
+   repinta solo esas capas finitas (es la única que se frena si el hilo principal está ocupado).
+   Nada anima propiedades de layout. Los blur y las sombras son fijos. will-change dura lo que dura
+   la intro: soltarlo en el medio re-armaba las capas (un raster extra mientras todo se mueve), y a
+   los 2,2 s el overlay sale del DOM.
+   Montserrat del nombre (OFL) es un recorte: solo las letras de BELLIDO y MATÍAS, pesos 500–600
+   (public/fonts/montserrat-intro.woff2, 2 KB en vez de 35 KB). La declara el script del <head> con
+   FontFace: solo existe y se descarga si la intro se ve. No va con next/font porque next/font le
+   sumaba a la raíz una hoja de estilos aparte que bloqueaba el primer dibujo. La B es un WebP de
+   8 KB (public/bellido-b.webp). */
+
+.bintro {
+  display: none;
+}
+
+/* Sin scroll mientras se ve (el ancho no cambia: html reserva siempre el lugar de la barra). Ese
+   lugar queda fuera del overlay (fixed): el <html> lleva el mismo fondo, así no se ve una franja */
+html.bi {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 90% at 46% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%) fixed,
+    linear-gradient(180deg, #041229 0%, #030a1c 100%) fixed;
+}
+
+/* El fondo lo pinta el overlay: el azul de v5 y la viñeta, de borde a borde */
+html.bi .bintro {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: block;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 90% at 46% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%),
+    linear-gradient(180deg, #041229 0%, #030a1c 100%);
+  will-change: opacity;
+  animation: bi-life 2.2s cubic-bezier(0.3, 0.3, 0.2, 1) forwards paused;
+}
+
+/* La señal de arranque: todo pasa a correr en el mismo cuadro */
+html.bi.bi-r .bintro,
+html.bi.bi-r .bintro::after,
+html.bi.bi-r .bintro__b,
+html.bi.bi-r .bintro__word,
+html.bi.bi-r .bintro__ob,
+html.bi.bi-r .bintro__of,
+html.bi.bi-r .bintro__of2,
+html.bi.bi-r .bintro__glow {
+  animation-play-state: running;
+}
+
+html.bi.bi-x .bintro {
+  animation: bi-x 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Reflejo: banda diagonal ancha que cruza toda la pantalla (pseudo-elemento del tamaño del viewport).
+   Arranca ya adentro, del lado izquierdo, y termina afuera a la derecha. Invisible mientras espera,
+   pero pintado en su capa (will-change) para no pintar nada al arrancar */
+html.bi .bintro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 32%, rgba(103, 232, 249, 0.22) 50%, transparent 68%);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: bi-sw 1.4s cubic-bezier(0.3, 0.2, 0.2, 1) both paused;
+}
+
+html.bi.bi-r .bintro::after {
+  opacity: 1;
+}
+
+/* El escenario de 1200 × 560: ocupa la pantalla (hasta 1920 px; en el celular 1,2 × el ancho) y
+   todo adentro se mide en cqw (1cqw = 12 px del diseño), así el texto y los trazos salen nítidos en
+   cualquier tamaño. El arte del diseño está corrido a la izquierda y apenas arriba: se corre para
+   quedar centrado (el fondo es del overlay, así que el corrimiento no deja bordes). */
+.bintro__stage {
+  /* centrado con posición absoluta: con grid, un escenario más ancho que la pantalla (celular) se
+     alineaba a la izquierda y se cortaba */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100vw, calc(100vh * 15 / 7), 1920px);
+  aspect-ratio: 15 / 7;
+  container-type: inline-size;
+  /* el centro del arte cae en (523, 268) del escenario: se corre 77 px y 12 px para centrarlo */
+  transform: translate(-50%, -50%) translate(var(--bi-shift-x, 6.42%), var(--bi-shift-y, 2.14%));
+}
+
+@media (max-width: 639px) {
+  .bintro__stage {
+    width: 120vw;
+  }
+}
+
+/* Resplandor cian detrás de la B (el de v5: elipse de 38 % × 58 % del escenario en 29 % / 50 %). La
+   capa es el doble del escenario y el degradé se apaga mucho antes de sus bordes */
+.bintro__stage::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  background: radial-gradient(ellipse 19% 29% at 39.5% 50%, rgba(14, 116, 144, 0.55) 0%, rgba(6, 38, 66, 0.35) 45%, transparent 75%);
+}
+
+/* Grilla de 56 px del diseño, alineada al escenario y apagada en elipse (60 % × 75 % en 38 % / 50 %) */
+.bintro__grid {
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.07) 1px, transparent 1px);
+  background-size: 4.6667cqw 4.6667cqw;
+  background-position: 50cqw calc(50cqw * 7 / 15);
+  -webkit-mask-image: radial-gradient(ellipse 30% 37.5% at 44% 50%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 30% 37.5% at 44% 50%, #000 0%, transparent 78%);
+}
+
+.bintro__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Todo lo de adelante (aros, órbita, B, destello y nombre). Mientras espera está en opacity 0 pero
+   pintado en su capa (will-change: opacity), así el primer cuadro animado no pinta nada */
+.bintro__fg {
+  position: absolute;
+  inset: 0;
+}
+
+html.bi .bintro__fg {
+  opacity: 0;
+  will-change: opacity;
+}
+
+html.bi.bi-r .bintro__fg {
+  animation: bi-fg 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* La B en (339,5; 155), 161,5 × 230 del escenario, con las dos sombras de v5 (fijas: se rasterizan
+   una vez). La imagen va como fondo y solo con html.bi: sin intro no se descarga */
+.bintro__b {
+  position: absolute;
+  left: 28.29167%;
+  top: 27.67857%;
+  width: 13.45833%;
+  height: 41.07143%;
+  filter: drop-shadow(0 0 1.8333cqw rgba(34, 211, 238, 0.38)) drop-shadow(0 0.5cqw 0.8333cqw rgba(0, 0, 0, 0.55));
+}
+
+html.bi .bintro__b {
+  background: url("/bellido-b.webp") 0 0 / 100% 100% no-repeat;
+}
+
+/* El nombre en Montserrat, en las coordenadas de v5 (612, 190) */
+.bintro__word {
+  position: absolute;
+  left: 51%;
+  top: 33.9286%;
+  font-family: "Bellido Montserrat", sans-serif;
+  /* el interlineado de v5 (normal, sobre 16 px) escalado con el escenario: el sitio usa 1.5 y
+     corría MATÍAS hacia abajo */
+  font-size: 1.3333cqw;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.bintro__name {
+  display: inline-block;
+  font-weight: 600;
+  font-size: 5.8333cqw;
+  letter-spacing: 0.2em;
+  margin-right: -0.2em;
+  line-height: 1;
+  background: linear-gradient(180deg, #fff 15%, #9ccbe3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 1.5cqw rgba(34, 211, 238, 0.22));
+}
+
+.bintro__rule {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  margin: 1.8333cqw 0 1.6667cqw;
+}
+
+.bintro__rule span:first-child {
+  flex: 1;
+  height: max(1px, 0.0833cqw);
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.95), rgba(34, 211, 238, 0));
+}
+
+.bintro__rule span:last-child {
+  width: max(3px, 0.4167cqw);
+  height: max(3px, 0.4167cqw);
+  border-radius: 50%;
+  background: #67e8f9;
+  box-shadow: 0 0 0.8333cqw #22d3ee;
+}
+
+.bintro__sub {
+  display: inline-block;
+  font-weight: 500;
+  font-size: 2.1667cqw;
+  letter-spacing: 0.78em;
+  color: #22d3ee;
+  margin-left: 0.25cqw;
+}
+
+/* 1) La B y el nombre suben un poco mientras el logo entra (la opacidad la lleva .bintro__fg) */
+html.bi .bintro__b,
+html.bi .bintro__word {
+  will-change: transform;
+  animation: bi-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both paused;
+}
+
+/* Si la B o Montserrat no llegaron en los 300 ms, la secuencia arranca igual sin ellas y aparecen
+   con un fundido cuando llegan (nunca la letra de reemplazo ni un salto) */
+html.bi-nb .bintro__b,
+html.bi-nf .bintro__word {
+  opacity: 0;
+}
+
+html.bi-nf .bintro__word {
+  visibility: hidden;
+}
+
+html.bi-nb.bi-b .bintro__b,
+html.bi-nf.bi-f .bintro__word {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 2) Los puntos corren por la órbita: arriba hacia la derecha y abajo hacia la izquierda (el giro del
+   destello). Bucle continuo: cada vuelta recorre un número entero de períodos del punteado, así el
+   final es idéntico al comienzo, y a velocidad pareja (linear: con una curva los puntos frenarían y
+   arrancarían en cada vuelta) */
+html.bi .bintro__ob {
+  animation: bi-ob 2.2s linear infinite paused;
+}
+
+html.bi .bintro__of {
+  animation: bi-of 2.2s linear infinite paused;
+}
+
+html.bi .bintro__of2 {
+  animation: bi-of2 2.2s linear infinite paused;
+}
+
+/* 3) El destello da una vuelta entera alrededor del centro del aro (420, 270) */
+.bintro__glow {
+  transform-origin: 35% 48.2143%;
+}
+
+html.bi .bintro__glow {
+  will-change: transform;
+  animation: bi-lap 1.7s ease-in-out both paused;
+}
+
+/* Celular: el escenario se agranda 1.2 (ver arriba) y el arte sigue centrado */
+
+/* El logo aparece ya al 40 % desde el segundo cuadro (a los 14 ms). En el primero (el primer paint)
+   va en 0, así ese cuadro no espera a que la GPU rasterice el blur, las máscaras y las sombras: en
+   un Chrome sin esos shaders compilados, el primer paint se atrasaba hasta 4 s (pantalla blanca) */
+@keyframes bi-fg {
+  0% {
+    opacity: 0;
+  }
+  2% {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bi-in {
+  from {
+    transform: translate3d(0, 0.8cqw, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 16 períodos de 9,5 (1,5 + 8) */
+@keyframes bi-ob {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -152;
+  }
+}
+
+/* 17 períodos de 8,5 (1,5 + 7) */
+@keyframes bi-of {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 144.5;
+  }
+}
+
+/* 12 períodos de 12 (1 + 11) */
+@keyframes bi-of2 {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 144;
+  }
+}
+
+@keyframes bi-lap {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bi-sw {
+  from {
+    transform: translate3d(-58%, 0, 0);
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+/* Vida del overlay: entero hasta 1,8 s y fade de 0,4 s (81,82 % de 2,2 s) */
+@keyframes bi-life {
+  0%,
+  81.818% {
+    opacity: 1;
+    /* arranca ya en movimiento y frena al final: sin cuadros iguales entre el reposo y el fundido */
+    animation-timing-function: cubic-bezier(0.3, 0.3, 0.2, 1);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Solo opacity, sin visibility: con visibility en los keyframes el fade dejaba de ir por el
+   compositor y se congelaba cuando el hilo principal estaba ocupado. Al terminar, el script saca
+   html.bi y el overlay pasa a display: none */
+@keyframes bi-x {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Por si "reducir movimiento" se activa con la página abierta */
+@media (prefers-reduced-motion: reduce) {
+  html.bi {
+    overflow: visible;
+  }
+
+  html.bi .bintro {
+    display: none;
+  }
+}
+
 /* ── Animaciones de entrada en CSS (rendimiento) ──
    Antes las hacía Framer Motion: el Hero arrancaba invisible hasta que
    cargaba el JS, y la cita y la descripción de Proyectos eran cientos
@@ -810,7 +1263,9 @@ html.intro-seen .intro-loader {
    navegador, solo con opacity/transform → GPU, mismo movimiento. */
 
 /* Hero: corre apenas se pinta el HTML. --d = retraso de cada bloque.
-   Primera visita (sin .intro-seen): espera 0.85s, cuando la intro de 1s ya se está yendo. */
+   Primera visita (sin .intro-seen) en las páginas con la intro "Galaxy B" (/fitness,
+   /educativo; :has(.intro-loader)): espera 0.85s, cuando la intro de 1s ya se está yendo.
+   En la raíz el Hero no espera: la intro de imagen (.bintro) lo tapa mientras se dibuja. */
 .hero-photo-in {
   animation: hero-photo-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -820,11 +1275,11 @@ html.intro-seen .intro-loader {
   animation-delay: var(--d, 0s);
 }
 
-html:not(.intro-seen) .hero-photo-in {
+html:not(.intro-seen):has(.intro-loader) .hero-photo-in {
   animation-delay: 0.85s;
 }
 
-html:not(.intro-seen) .hero-reveal {
+html:not(.intro-seen):has(.intro-loader) .hero-reveal {
   animation-delay: calc(var(--d, 0s) + 0.85s);
 }
 

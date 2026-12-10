@@ -190,7 +190,7 @@ export default function Header() {
                 la 3.ª, dejando un hueco vacío en el borde derecho de la píldora. */}
             <div className="glass-nav rounded-full px-3 sm:px-4 md:px-6 py-2.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
               {/* Logo */}
-              <Link href="#home" onClick={() => handleNavClick("home")} className="col-start-1 shrink-0 flex items-center justify-self-start">
+              <Link href="#home" onClick={() => handleNavClick("home")} aria-label="Bellido Matías" className="col-start-1 shrink-0 flex items-center justify-self-start">
                 <Image src={logo} alt="Matías Bellido" width={32} height={32} priority className="w-8 h-8 object-contain" />
               </Link>
 

@@ -34,7 +34,9 @@ export default function DropInText({
       el.style.opacity = "1";
       el.style.transform = "none";
     };
-    if (typeof chars[0]?.animate !== "function") {
+    /* Con "reducir movimiento" las letras ya se ven quietas por CSS (.drop-char en globals.css):
+       solo se fija el estado final, sin animar */
+    if (reduced || typeof chars[0]?.animate !== "function") {
       chars.forEach(settle);
       return;
     }
@@ -56,10 +58,11 @@ export default function DropInText({
       // Si se desmonta o cambia el texto a mitad de camino, nada queda escondido
       for (let i = next; i < chars.length; i++) settle(chars[i]);
     };
-  }, [shown, text]);
+  }, [shown, text, reduced]);
 
   if (typeof text !== "string" || !text) return null;
-  if (reduced) return <p className={className}>{text}</p>;
+  /* Siempre la misma estructura (también con "reducir movimiento"): useReducedMotion da false en el
+     servidor y true en el cliente, y un <p> distinto rompía la hidratación de Habilidades (#425) */
 
   return (
     <p ref={ref} className={className}>

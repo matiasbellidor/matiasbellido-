@@ -30,9 +30,13 @@ export default function Services() {
     hidden: {},
     show: { transition: { staggerChildren: reduced ? 0 : 0.08 } },
   };
+  /* El estado inicial es el mismo en el servidor y en el cliente (y: 24): useReducedMotion da
+     false en el servidor y true en el cliente con "reducir movimiento", y si el `hidden` dependía
+     de eso React no podía hidratar la sección y la volvía a dibujar entera. Con "reducir
+     movimiento" solo cambia la transición: el corrimiento es instantáneo y queda el fundido. */
   const fadeUp = {
-    hidden: { opacity: 0, y: reduced ? 0 : 24 },
-    show: { opacity: 1, y: 0, transition: { duration: reduced ? 0.3 : 0.6, ease: EASE } },
+    hidden: { opacity: 0, y: 24 },
+    show: { opacity: 1, y: 0, transition: { duration: reduced ? 0.3 : 0.6, ease: EASE, ...(reduced ? { y: { duration: 0 } } : null) } },
   };
 
   return (

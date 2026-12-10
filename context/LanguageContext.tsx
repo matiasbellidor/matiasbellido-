@@ -41,6 +41,24 @@ type ExperienceItem = {
   type: string;
   desc: string;
   tags: string[];
+  /** Tarjeta agrupada (una empresa, varios puestos, como en LinkedIn): se dibuja como línea de
+      tiempo con estos puestos, del más nuevo al más viejo. `type` pasa a ser la línea de la
+      empresa (duración · país · modalidad) y `period`/`role`/`desc`/`tags` quedan como resumen
+      de respaldo (no se muestran) */
+  roles?: ExperienceRole[];
+};
+
+type ExperienceRole = {
+  period: string;
+  /** Puesto vigente: lleva el distintivo "Actualidad". Un puesto con fecha de fin no lo lleva */
+  current?: boolean;
+  title: string;
+  /** Tipo de empleo y ubicación, ej. "Autónomo · Argentina · En remoto" */
+  meta?: string;
+  desc?: string;
+  bullets?: string[];
+  /** Aptitudes (píldoras); si el puesto no tiene, no se dibuja nada */
+  tags?: string[];
 };
 
 type EducationItem = {
@@ -673,6 +691,10 @@ type Dict = {
     experienceTitle: string;
     educationTitle: string;
     coursesTitle: string;
+    /** Distintivo de un puesto vigente y botones de "Ver más" de las tarjetas agrupadas (celular) */
+    current: string;
+    showMore: string;
+    showLess: string;
     courses: { category: string; items: string[] }[];
     items: ExperienceItem[];
     education: EducationItem[];
@@ -817,15 +839,52 @@ export const translations: Record<Lang, Dict> = {
       experienceTitle: "Experiencia",
       educationTitle: "Educación",
       coursesTitle: "Formación Complementaria",
+      current: "Actualidad",
+      showMore: "Ver más sobre mí",
+      showLess: "Ver menos",
       items: [
         {
-          period: "Abr 2024 - Actualidad",
+          period: "Jun 2023 - Actualidad",
           logo: "bellido",
-          role: "Tutor Académico Particular",
+          role: "Founder",
           company: "Bellido Asesoramientos",
-          type: "Matemática & Estadística",
-          desc: "Coordino un staff de docentes que cubre demanda en niveles primario, secundario y universitario. Dicto clases avanzadas de Análisis Matemático, Álgebra Lineal y Estadística Descriptiva (UBA CBC y Primer Año), traduciendo conceptos abstractos al ritmo de cada alumno.",
-          tags: ["Liderazgo", "Docencia", "Gestión de equipo"],
+          type: "3 años 7 meses · Argentina · Híbrido",
+          desc: "Uso los datos del negocio y de cada persona para decidir.",
+          tags: [],
+          roles: [
+            {
+              period: "Jun 2023 - Actualidad",
+              current: true,
+              title: "Founder",
+              meta: "Autónomo · Argentina · Híbrido",
+              desc: "Fundé Bellido Asesoramientos en 2023 y la dirijo de punta a punta: coaching fitness y clases particulares 1 a 1, con un equipo de profes y entrenadores, un método propio y venta online propia. Más de 70 personas acompañadas...",
+            },
+            {
+              period: "Dic 2025 - Actualidad",
+              current: true,
+              title: "Data Analyst",
+              meta: "Autónomo · Argentina · En remoto",
+              desc: "Uso los datos del negocio y de cada persona para decidir.",
+              bullets: [
+                "NutriOps: modelo de programación lineal (Excel Solver) que, con precios de supermercados de CABA obtenidos por web scraping, arma la compra al menor costo para cada plan de alimentación.",
+                "KPIs semanales: de avance y adherencia, que marcan cuándo y cómo ajustar cada plan.",
+              ],
+            },
+            {
+              period: "Abr 2024 - Nov 2026",
+              title: "Tutor Académico Particular (Matemática & Estadística)",
+              meta: "Autónomo · Provincia de Buenos Aires, Argentina · En remoto",
+              desc: "Gestión integral de servicios educativos y coordinación de equipo docente, combinando la enseñanza directa con la administración de recursos humanos...",
+              tags: ["Docencia", "Oratoria"],
+            },
+            {
+              period: "Jun 2023 - Nov 2026",
+              title: "Personal Trainer & Wellness Coach",
+              meta: "Profesional independiente · Provincia de Buenos Aires, Argentina · Híbrido",
+              desc: "Gestión integral de cartera de clientes con foco en planificación estratégica y cumplimiento de objetivos a corto/mediano/largo plazo...",
+              tags: ["Planificación estratégica", "Análisis de KPI"],
+            },
+          ],
         },
         {
           period: "Dic 2024 - Nov 2025",
@@ -839,11 +898,35 @@ export const translations: Record<Lang, Dict> = {
         {
           period: "Ago 2024 - Dic 2024",
           logo: "someclub",
-          role: "Gerente de Desarrollo de Negocio",
+          role: "Gerente de desarrollo de negocio",
           company: "SomeClub",
-          type: "Jornada parcial - Híbrido",
-          desc: "Rol enfocado en prospección estratégica y calificación de leads para el equipo de ventas. Administración y actualización de bases de datos en CRM, análisis de funnels (tasa de respuesta, agendamiento) y comunicación B2B/B2C identificando puntos de dolor en clientes potenciales.",
-          tags: ["CRM", "Análisis de funnels", "B2B/B2C"],
+          type: "5 meses · Argentina · Híbrido",
+          desc: "Gestión de CRM, análisis de funnels y estrategia de prospección.",
+          tags: [],
+          roles: [
+            {
+              period: "Sep 2024 - Dic 2024",
+              title: "Gerente de desarrollo de negocio",
+              meta: "Jornada completa",
+              bullets: [
+                "Gestión de CRM: administración y actualización de bases de datos de clientes, asegurando la integridad de la información para el seguimiento comercial.",
+                "Análisis de funnels: seguimiento de KPIs de conversión (tasa de respuesta, tasa de agendamiento) para optimizar las campañas de outbound marketing.",
+                "Estrategia de prospección: definición de criterios para identificar y priorizar leads según el ICP.",
+              ],
+              tags: ["Comunicación", "Generación de leads en línea"],
+            },
+            {
+              period: "Ago 2024 - Dic 2024",
+              title: "Appointment Setter & Closer",
+              meta: "Jornada completa",
+              bullets: [
+                "Prospección: inicio de conversaciones con prospectos mediante Instagram.",
+                "Calificación B2B y B2C: detección de puntos de dolor e interés según el perfil de cliente ideal (ICP).",
+                "Agendamiento: coordinación, confirmación y seguimiento de reuniones con leads calificados.",
+                "Cierre de ventas: presentación de la oferta, manejo de objeciones y concreción de la venta.",
+              ],
+            },
+          ],
         },
         {
           period: "Feb 2024 - Ago 2024",
@@ -2065,15 +2148,52 @@ export const translations: Record<Lang, Dict> = {
       experienceTitle: "Experience",
       educationTitle: "Education",
       coursesTitle: "Complementary Training",
+      current: "Current",
+      showMore: "See more about me",
+      showLess: "Show less",
       items: [
         {
-          period: "Apr 2024 - Present",
+          period: "Jun 2023 - Present",
           logo: "bellido",
-          role: "Private Academic Tutor",
+          role: "Founder",
           company: "Bellido Asesoramientos",
-          type: "Math & Statistics",
-          desc: "I coordinate a staff of teachers covering demand at primary, secondary, and university levels. I teach advanced classes in Mathematical Analysis, Linear Algebra, and Descriptive Statistics (UBA CBC and First Year), translating abstract concepts to each student's pace.",
-          tags: ["Leadership", "Teaching", "Team Management"],
+          type: "3 yrs 7 mos · Argentina · Hybrid",
+          desc: "I use business and individual data to make decisions.",
+          tags: [],
+          roles: [
+            {
+              period: "Jun 2023 - Present",
+              current: true,
+              title: "Founder",
+              meta: "Self-employed · Argentina · Hybrid",
+              desc: "I founded Bellido Asesoramientos in 2023 and run it end to end: fitness coaching and 1-on-1 private classes, with a team of teachers and trainers, my own method and my own online sales. More than 70 people supported...",
+            },
+            {
+              period: "Dec 2025 - Present",
+              current: true,
+              title: "Data Analyst",
+              meta: "Self-employed · Argentina · Remote",
+              desc: "I use business and individual data to make decisions.",
+              bullets: [
+                "NutriOps: a linear programming model (Excel Solver) that, using supermarket prices from Buenos Aires City obtained through web scraping, builds the lowest-cost shopping list for each meal plan.",
+                "Weekly KPIs: progress and adherence, which signal when and how to adjust each plan.",
+              ],
+            },
+            {
+              period: "Apr 2024 - Nov 2026",
+              title: "Private Academic Tutor (Math & Statistics)",
+              meta: "Self-employed · Buenos Aires Province, Argentina · Remote",
+              desc: "End-to-end management of educational services and teaching team coordination, combining direct teaching with human resources administration...",
+              tags: ["Teaching", "Public Speaking"],
+            },
+            {
+              period: "Jun 2023 - Nov 2026",
+              title: "Personal Trainer & Wellness Coach",
+              meta: "Independent professional · Buenos Aires Province, Argentina · Hybrid",
+              desc: "End-to-end client portfolio management focused on strategic planning and achieving short, medium and long-term goals...",
+              tags: ["Strategic Planning", "KPI Analysis"],
+            },
+          ],
         },
         {
           period: "Dec 2024 - Nov 2025",
@@ -2089,9 +2209,33 @@ export const translations: Record<Lang, Dict> = {
           logo: "someclub",
           role: "Business Development Manager",
           company: "SomeClub",
-          type: "Part-time - Hybrid",
-          desc: "Role focused on strategic prospecting and lead qualification for the sales team. CRM database management and updates, funnel analysis (response rate, scheduling), and B2B/B2C communication identifying pain points in potential clients.",
-          tags: ["CRM", "Funnel Analysis", "B2B/B2C"],
+          type: "5 mos · Argentina · Hybrid",
+          desc: "CRM management, funnel analysis and prospecting strategy.",
+          tags: [],
+          roles: [
+            {
+              period: "Sep 2024 - Dec 2024",
+              title: "Business Development Manager",
+              meta: "Full-time",
+              bullets: [
+                "CRM management: administering and updating customer databases, ensuring data integrity for commercial follow-up.",
+                "Funnel analysis: tracking conversion KPIs (response rate, scheduling rate) to optimize outbound marketing campaigns.",
+                "Prospecting strategy: defining criteria to identify and prioritize leads according to the ICP.",
+              ],
+              tags: ["Communication", "Online Lead Generation"],
+            },
+            {
+              period: "Aug 2024 - Dec 2024",
+              title: "Appointment Setter & Closer",
+              meta: "Full-time",
+              bullets: [
+                "Prospecting: starting conversations with prospects through Instagram.",
+                "B2B and B2C qualification: detecting pain points and interests based on the ideal customer profile (ICP).",
+                "Scheduling: coordinating, confirming and following up on meetings with qualified leads.",
+                "Closing sales: presenting the offer, handling objections and closing the deal.",
+              ],
+            },
+          ],
         },
         {
           period: "Feb 2024 - Aug 2024",

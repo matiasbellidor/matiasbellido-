@@ -116,11 +116,11 @@ export default function Footer() {
   };
 
   const fadeUp = {
-    hidden: { opacity: 0, y: reduced ? 0 : 28 },
+    hidden: { opacity: 0, y: 28 }, // igual en servidor y cliente (hidratación); con "reducir movimiento" el corrimiento es instantáneo
     show: {
       opacity: 1,
       y: 0,
-      transition: { duration: reduced ? 0.3 : 0.7, ease: EASE },
+      transition: { duration: reduced ? 0.3 : 0.7, ease: EASE, ...(reduced ? { y: { duration: 0 } } : null) },
     },
   };
 

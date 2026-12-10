@@ -3,17 +3,22 @@
 import { useEffect } from "react";
 
 /* ═════════════════════════════════════════════════════════════
-   Los títulos con degradé animado (.gradient-text y
-   .gradient-text-animated en globals.css) animan background-position,
-   que el navegador tiene que repintar en cada frame. Medido con la
-   página quieta: eran ~96% de todo el trabajo de pintado, aunque los
-   títulos estuvieran fuera de pantalla. Acá se pausan mientras no se
-   ven y vuelven a fluir al entrar en pantalla (cero cambio visual).
+   Pausa las animaciones en bucle mientras no se ven.
 
-   Se pausa la animación CSS por la Web Animations API (no con una
-   clase): así no se toca ningún atributo que maneje React y no hay
-   diferencias de hidratación en las secciones que cargan aparte.
+   - Títulos con degradé (.gradient-text y .gradient-text-animated en
+     globals.css; solo fluyen con mouse): animan background-position, que
+     el navegador repinta en cada cuadro.
+   - Bucles de transform (.aurora-blob del Hero, .chevron-bounce de
+     Experiencia, .animate-bounce): no repintan, pero mantienen al
+     compositor dibujando cuadros aunque estén fuera de pantalla.
+
+   Se pausa por la Web Animations API (no con una clase): así no se toca
+   ningún atributo que maneje React y no hay diferencias de hidratación en
+   las secciones que cargan aparte.
    ═════════════════════════════════════════════════════════════ */
+const GRADIENTS = ".gradient-text, .gradient-text-animated";
+const LOOPS = ".aurora-blob, .chevron-bounce, .animate-bounce";
+
 export default function PauseOffscreenGradients() {
   useEffect(() => {
     const io = new IntersectionObserver((entries) => {
@@ -24,7 +29,7 @@ export default function PauseOffscreenGradients() {
         }
       }
     });
-    document.querySelectorAll(".gradient-text, .gradient-text-animated").forEach((el) => io.observe(el));
+    document.querySelectorAll(`${GRADIENTS}, ${LOOPS}`).forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
 

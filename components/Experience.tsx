@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, type RefObject } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import Section from "./Section";
-import { Briefcase, GraduationCap, Award, X, Languages, ChevronLeft, ChevronRight } from "lucide-react";
+import { Briefcase, GraduationCap, Award, X, Languages, ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useModal } from "@/context/ModalContext";
 
@@ -119,6 +119,8 @@ export default function Experience() {
   const { t, lang, setLang } = useLanguage();
   const { setModalOpen: setGlobalModalOpen } = useModal();
   const [expandedIdx, setExpandedIdx] = useState<number | null>(null);
+  /** Tarjetas agrupadas con "Ver más" abierto en el celular (por empresa) */
+  const [openCards, setOpenCards] = useState<Record<string, boolean>>({});
   const carouselRef = useRef<HTMLDivElement>(null);
   const eduRef = useRef<HTMLDivElement>(null);
   const coursesRef = useRef<HTMLDivElement>(null);
@@ -236,6 +238,48 @@ export default function Experience() {
   const scrollPrev = () => carouselRef.current?.scrollBy({ left: -cardStep(), behavior: "smooth" });
   const scrollNext = () => carouselRef.current?.scrollBy({ left: cardStep(), behavior: "smooth" });
 
+  /* Todas las tarjetas, cerradas, miden lo mismo (la más alta de ellas) y la que se abre crece
+     sola (la fila es items-start). Se mide con las tarjetas sin min-height, así que solo con todas
+     cerradas: abiertas se conserva el alto de antes. Al cerrar, se espera a que terminen las
+     transiciones CSS (el alto, 250 ms) para no medir la tarjeta a mitad de camino. Se repite al
+     cambiar el idioma, el ancho de la ventana y cuando cargan las fuentes. */
+  const anyOpen = Object.values(openCards).some(Boolean);
+  useEffect(() => {
+    const row = carouselRef.current;
+    if (!row) return;
+    let cancelled = false;
+    const equalize = () => {
+      if (cancelled || anyOpen) return;
+      const cards = Array.from(row.querySelectorAll<HTMLElement>("[data-card-box]"));
+      cards.forEach((c) => { c.style.minHeight = ""; });
+      const h = Math.max(0, ...cards.map((c) => c.offsetHeight));
+      cards.forEach((c) => { c.style.minHeight = `${h}px`; });
+    };
+    /* Espera solo a las transiciones CSS (las de Framer Motion no son CSSTransition ni hay
+       infinitas entre ellas), con un tope de 600 ms por si alguna no termina */
+    const settle = () =>
+      Promise.race([
+        Promise.allSettled(
+          row.getAnimations({ subtree: true }).filter((a) => "transitionProperty" in a).map((a) => a.finished)
+        ),
+        new Promise((resolve) => setTimeout(resolve, 600)),
+      ]);
+    const run = () => { settle().then(equalize); };
+    let raf = 0;
+    const onResize = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(run);
+    };
+    run();
+    document.fonts?.ready.then(run);
+    window.addEventListener("resize", onResize);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [anyOpen, lang]);
+
   const handleModalLangToggle = () => setLang(lang === "es" ? "en" : "es");
 
   const expandedEdu = expandedIdx !== null ? t.experience.education[expandedIdx] : null;
@@ -279,7 +323,7 @@ export default function Experience() {
           tabIndex={0}
           role="region"
           aria-label={t.experience.experienceTitle}
-          className="flex gap-6 overflow-x-auto overflow-y-hidden snap-x snap-proximity no-scrollbar pb-6 -mb-4 -mx-5 px-5 scroll-pl-5 sm:-mx-6 sm:px-6 sm:scroll-pl-6 md:-mx-16 md:px-16 md:scroll-pl-16"
+          className="flex items-start gap-6 overflow-x-auto overflow-y-hidden snap-x snap-proximity no-scrollbar pb-6 -mb-4 -mx-5 px-5 scroll-pl-5 sm:-mx-6 sm:px-6 sm:scroll-pl-6 md:-mx-16 md:px-16 md:scroll-pl-16"
           style={{
             touchAction: "pan-x pan-y",
             overscrollBehaviorX: "contain",
@@ -296,7 +340,109 @@ export default function Experience() {
               transition={{ duration: 0.45, delay: Math.min(i, 3) * 0.05 }}
               className="snap-start shrink-0 w-[80vw] max-w-[400px] sm:w-[400px] md:w-[440px] md:max-w-none"
             >
-              <div className="glass rounded-xl p-6 h-full flex flex-col hover:shadow-glow transition-all">
+              {/* data-card-box: el efecto de abajo le da a todas la misma altura mínima (la de la más
+                  alta cerrada). transition-shadow y no transition-all: con min-height animándose, la
+                  medición leería un valor a mitad de camino. */}
+              <div
+                data-card-box
+                data-key={item.company}
+                className="glass rounded-xl p-6 flex flex-col min-w-0 hover:shadow-glow transition-shadow"
+              >
+                {item.roles ? (
+                  /* Tarjeta agrupada y colapsable: una empresa, varios puestos (como en LinkedIn).
+                     Cerrada: una fila por puesto (fecha, distintivo y título). Abierta: la línea
+                     de tiempo completa. El alto se anima con grid-template-rows 0fr → 1fr. */
+                  <>
+                    <div className="flex items-start gap-4 mb-4 min-w-0">
+                      <div className="shrink-0 relative w-14 h-14 rounded-xl overflow-hidden">
+                        <Image
+                          src={EXPERIENCE_LOGOS[item.logo]}
+                          alt={item.company}
+                          fill
+                          sizes="56px"
+                          className="object-contain"
+                        />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <h4 className="font-display text-lg md:text-xl font-bold text-fg leading-tight break-words">{item.company}</h4>
+                        <p className="text-xs text-fg-muted uppercase tracking-wider mt-1 break-words">{item.type}</p>
+                      </div>
+                    </div>
+                    <ol id={`exp-roles-${i}`} className="flex flex-col border-l border-cyan/20 ml-1.5 min-w-0">
+                      {item.roles.map((r) => (
+                        <li key={r.title + r.period} className="relative pl-5 pb-4 last:pb-0 min-w-0">
+                          <span
+                            aria-hidden="true"
+                            className={`absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full ${r.current ? "bg-cyan shadow-[0_0_10px_rgba(0,229,255,0.5)]" : "bg-cyan/40"}`}
+                          />
+                          <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 mb-1 min-w-0">
+                            <p className="text-xs uppercase tracking-[0.1em] sm:tracking-[0.2em] text-cyan/80 font-mono">{r.period}</p>
+                            {r.current && (
+                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-gradient-to-r from-cyan/15 to-electric/10 border border-cyan/30 text-[10px] font-semibold uppercase tracking-wider text-cyan">
+                                {t.experience.current}
+                              </span>
+                            )}
+                          </div>
+                          <h5 className="text-base md:text-lg font-bold text-fg leading-tight break-words">{r.title}</h5>
+                          {/* Detalle del puesto. Cerrado: alto 0 y visibility hidden (sin leerse ni
+                              recibir foco), con la visibilidad demorada hasta que termina de cerrar. */}
+                          <div
+                            className={`grid motion-reduce:[transition:none] ${
+                              openCards[item.company]
+                                ? "grid-rows-[1fr] visible [transition:grid-template-rows_250ms_ease,visibility_0s_linear_0s]"
+                                : "grid-rows-[0fr] invisible [transition:grid-template-rows_250ms_ease,visibility_0s_linear_250ms]"
+                            }`}
+                          >
+                            <div className="overflow-hidden min-h-0 min-w-0">
+                              <div className="pt-2 min-w-0">
+                                {r.meta && <p className="text-xs text-fg-muted break-words">{r.meta}</p>}
+                                {r.desc && <p className="text-sm md:text-base text-fg-soft leading-relaxed mt-3 break-words">{r.desc}</p>}
+                                {r.bullets && (
+                                  <ul className="text-sm md:text-base text-fg-soft leading-relaxed list-disc pl-4 marker:text-cyan/60 space-y-1 mt-3 text-left break-words">
+                                    {r.bullets.map((b) => (
+                                      <li key={b}>{b}</li>
+                                    ))}
+                                  </ul>
+                                )}
+                                {r.tags && r.tags.length > 0 && (
+                                  <div className="flex flex-wrap gap-2 mt-3">
+                                    {r.tags.map((tag) => (
+                                      <span key={tag} className="text-xs px-3 py-1 rounded-full bg-electric/10 text-cyan border border-cyan/20">{tag}</span>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                    {/* "Ver más sobre mí": botón de ancho completo al pie de la tarjeta (mt-auto: todas las
+                        cerradas, que miden lo mismo, lo tienen en la misma línea). El chevron rebota
+                        (.chevron-bounce, se apaga con "reducir movimiento"); --dir da el sentido: abajo
+                        cerrada, arriba abierta. Hover solo con mouse (can-hover), como el resto del sitio. */}
+                    <div className="mt-auto pt-4">
+                      <button
+                        type="button"
+                        onClick={() => setOpenCards((s) => ({ ...s, [item.company]: !s[item.company] }))}
+                        aria-expanded={!!openCards[item.company]}
+                        aria-controls={`exp-roles-${i}`}
+                        style={{ ["--dir" as string]: openCards[item.company] ? -1 : 1 }}
+                        className="group w-full min-h-11 inline-flex items-center justify-between gap-3 rounded-xl border border-cyan/40 bg-cyan/10 px-4 py-2.5 text-sm font-semibold text-cyan touch-manipulation transition-[border-color,background-color,box-shadow] duration-200 motion-reduce:transition-none can-hover:hover:border-cyan/70 can-hover:hover:bg-cyan/[0.15] can-hover:hover:shadow-glow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan"
+                      >
+                        <span className="min-w-0 text-left">{openCards[item.company] ? t.experience.showLess : t.experience.showMore}</span>
+                        <span aria-hidden="true" className="chevron-bounce inline-flex shrink-0">
+                          <span className="inline-flex transition-transform duration-200 motion-reduce:transition-none can-hover:group-hover:[transform:translateY(calc(var(--dir,1)*2px))]">
+                            <ChevronDown
+                              className={`w-4 h-4 transition-transform duration-[250ms] motion-reduce:transition-none ${openCards[item.company] ? "rotate-180" : ""}`}
+                            />
+                          </span>
+                        </span>
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                <>
                 <div className="flex items-start gap-4 mb-4">
                   <div className="shrink-0 relative w-14 h-14 rounded-xl overflow-hidden">
                     <Image
@@ -321,6 +467,8 @@ export default function Experience() {
                     <span key={tag} className="text-xs px-3 py-1 rounded-full bg-electric/10 text-cyan border border-cyan/20">{tag}</span>
                   ))}
                 </div>
+                </>
+                )}
               </div>
             </motion.div>
           ))}

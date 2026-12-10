@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { Pause, Play, Rotate3d } from "lucide-react";
 /* El mismo ícono del Header y del favicon: su PNG es la textura de la cara frontal */
 import logo from "@/app/icon.png";
@@ -20,15 +20,14 @@ import type { BScene } from "./bScene";
 /* Contorno en px del ícono, con Y hacia arriba: el SVG lo necesita hacia abajo */
 const B_PATH = `M${B_OUTLINE.map(([x, y]) => `${x} ${-y}`).join("L")}Z`;
 
+/* El balanceo es una animación CSS (.b-flat-sway en globals.css): corre en el compositor. Antes lo
+   hacía Framer Motion con rotateY, que se calcula en JS en cada cuadro: sin WebGL, con la página
+   quieta en el pie, el hilo principal quedaba al 100 % en un celular (CPU 4×). */
 function FlatB({ sway }: { sway: boolean }) {
   const gid = useId();
   return (
-    <motion.div
-      aria-hidden="true"
-      className="absolute inset-0 grid place-items-center [perspective:700px]"
-      animate={sway ? { rotateY: [-22, 22, -22] } : undefined}
-      transition={sway ? { duration: 7, ease: "easeInOut", repeat: Infinity } : undefined}
-    >
+    <div aria-hidden="true" className="absolute inset-0 grid place-items-center [perspective:700px]">
+      <div className={`grid h-full w-full place-items-center ${sway ? "b-flat-sway" : ""}`}>
       <svg viewBox="-128 -128 256 256" className="h-[78%] w-auto drop-shadow-[0_0_24px_rgb(0_229_255/0.25)]">
         <defs>
           <linearGradient id={gid} x1="0" y1="0" x2="0.35" y2="1">
@@ -38,7 +37,8 @@ function FlatB({ sway }: { sway: boolean }) {
         </defs>
         <path d={B_PATH} fill={`url(#${gid})`} />
       </svg>
-    </motion.div>
+      </div>
+    </div>
   );
 }
 

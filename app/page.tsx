@@ -2,7 +2,7 @@ import dynamic from "next/dynamic";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import ScrollBackground from "@/components/ScrollBackground";
-import IntroLoader from "@/components/IntroLoader";
+import BellidoIntro from "@/components/BellidoIntro";
 import PauseOffscreenGradients from "@/components/PauseOffscreenGradients";
 import SectionStepper from "@/components/SectionStepper";
 
@@ -18,7 +18,7 @@ const Footer = dynamic(() => import("@/components/Footer"));
 export default function Home() {
   return (
     <main id="top" className="relative min-h-screen overflow-hidden">
-      <IntroLoader />
+      <BellidoIntro />
       <PauseOffscreenGradients />
       <SectionStepper />
       {/* Capa 1 (fondo): color interpolado por scroll */}

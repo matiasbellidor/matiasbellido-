@@ -157,7 +157,12 @@ function AsesoramientosProposalButton({ label, onClick }: { label: string; onCli
   const reduced = !!useReducedMotion();
   // Escala solo con mouse: en el celular el toque la dejaba pegada
   const fine = useHasFinePointer();
-  const shimmer = !reduced;
+  /* El brillo y el halo se dibujan recién después de montar: useReducedMotion da false en el servidor
+     y true en el cliente con "reducir movimiento", y si el primer render dependía de eso React no
+     podía hidratar Proyectos y la volvía a dibujar entera (error #418). */
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const shimmer = mounted && !reduced;
   return (
       <div className="absolute top-3 right-3 z-30">
         {shimmer && (
