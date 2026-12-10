@@ -61,6 +61,10 @@ const FOV = 30;
 /* Radio de la esfera que contiene a la B girando (media diagonal de su caja ≈ 0,95) con aire */
 const FIT_RADIUS = 1.0;
 
+/* Cede el hilo principal entre las fases pesadas del arranque: cada una por separado cabe en un cuadro y el scroll
+   de la página no se traba. */
+const yieldToMain = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+
 export async function createBScene(opts: BSceneOptions): Promise<BScene> {
   const { host, canvas } = opts;
 
@@ -75,6 +79,7 @@ export async function createBScene(opts: BSceneOptions): Promise<BScene> {
      del sitio). */
   /* En táctil se omite el mapa de reflejos (generarlo es lo más caro de arrancar): la luz directa alcanza */
   const coarse = window.matchMedia("(pointer: coarse)").matches;
+  await yieldToMain();
   const pmrem = new PMREMGenerator(renderer);
   const envTarget = coarse ? null : (() => {
     const room = new RoomEnvironment();
@@ -132,6 +137,11 @@ export async function createBScene(opts: BSceneOptions): Promise<BScene> {
   const pivot = new Group();
   pivot.add(mesh);
   scene.add(pivot);
+
+  /* Los shaders se compilan en paralelo antes del primer dibujo: compilarlos dentro de render() bloquea el hilo
+     principal (en una GPU sin caché de shaders, más de medio segundo). */
+  await yieldToMain();
+  await renderer.compileAsync(scene, camera);
 
   /* Estado del movimiento */
   let yaw = HOME_YAW;

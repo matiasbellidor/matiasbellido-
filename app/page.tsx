@@ -3,7 +3,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import ScrollBackground from "@/components/ScrollBackground";
 import BellidoIntro from "@/components/BellidoIntro";
-import MotionLite from "@/components/MotionLite";
+import MotionFull from "@/components/MotionFull";
 import PauseOffscreenGradients from "@/components/PauseOffscreenGradients";
 import SectionStepper from "@/components/SectionStepper";
 
@@ -17,7 +17,7 @@ const Footer = dynamic(() => import("@/components/Footer"));
 
 export default function Home() {
   return (
-    <MotionLite>
+    <MotionFull>
       <main id="top" className="relative min-h-screen overflow-hidden">
         <BellidoIntro />
         <PauseOffscreenGradients />
@@ -39,6 +39,6 @@ export default function Home() {
           <Footer />
         </div>
       </main>
-    </MotionLite>
+    </MotionFull>
   );
 }

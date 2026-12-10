@@ -61,6 +61,80 @@
   --glow-alpha-soft: 0.04;
 }
 
+/* Fondo que cambia de color con el scroll (components/ScrollBackground.tsx): tres capas fijas, la de abajo con el
+   primer color y las otras dos con opacity. En la primera mitad del recorrido aparece .sb-b sobre .sb-a (a → b); en
+   la segunda queda .sb-b entera y aparece .sb-c encima (b → c). Con animation-timeline: scroll() lo hace el
+   compositor: sin JS y sin repintar la pantalla en cada cuadro. Los colores salen de variables por tema. */
+:root {
+  --sb-a: 248 250 252;
+  --sb-b: 205 222 240;
+  --sb-c: 214 219 226;
+}
+
+.dark {
+  --sb-a: 5 10 28;
+  --sb-b: 10 38 82;
+  --sb-c: 16 24 32;
+}
+
+.sb-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sb-a {
+  background-color: rgb(var(--sb-a));
+}
+
+.sb-b {
+  background-color: rgb(var(--sb-b));
+  opacity: 0;
+}
+
+.sb-c {
+  background-color: rgb(var(--sb-c));
+  opacity: 0;
+}
+
+@supports (animation-timeline: scroll()) {
+  .sb-b,
+  .sb-c {
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root block);
+  }
+
+  .sb-b {
+    animation-name: sb-b;
+  }
+
+  .sb-c {
+    animation-name: sb-c;
+  }
+}
+
+@keyframes sb-b {
+  from {
+    opacity: 0;
+  }
+  50%,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sb-c {
+  from,
+  50% {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
@@ -115,58 +189,14 @@ body {
   background: transparent;
 }
 
-/* Fondo y barra de scroll oscuros. color-scheme: dark en el tema oscuro y mientras dura la intro de la raíz
-   (siempre oscura, también con el tema claro): sin esto el navegador pinta de blanco el hueco que reserva
-   scrollbar-gutter cuando la intro bloquea el scroll (una franja de ~10 px en el borde derecho). Ese hueco lo
-   pinta el navegador y el overlay no puede cubrirlo; con color-scheme: dark queda gris oscuro y el layout no se
-   mueve. El tema claro no se toca. */
+/* color-scheme: dark en el tema oscuro y mientras dura la intro de la raíz (siempre oscura, también con el tema
+   claro): sin esto el navegador pinta de blanco el hueco que reserva scrollbar-gutter cuando la intro bloquea el
+   scroll (una franja de ~10 px en el borde derecho). Lo pinta el navegador y el overlay no puede cubrirlo; con
+   color-scheme: dark queda gris oscuro y el layout no se mueve. La barra en sí sigue siendo la fina y discreta de
+   más abajo (selector *). El tema claro no se toca. */
 html.dark,
 html.bi {
   color-scheme: dark;
-}
-
-/* Tema oscuro: html y body en #0F172A. La capa fija de ScrollBackground va encima, así que el color solo se ve en
-   el hueco de la barra y al estirar la página. Solo en .dark: en el tema claro siguen blancos. */
-html.dark,
-html.dark body {
-  background-color: #0f172a;
-}
-
-/* Barra de scroll de la página en el tema oscuro: 8 px, pista #0F172A, pulgar #00E5FF redondeado. Chrome, Edge y
-   Safari usan ::-webkit-scrollbar; en <html> hay que apagar el scrollbar-width y scrollbar-color que pone el
-   selector * más abajo, porque en Chrome ≥ 121 desactivan los ::-webkit-scrollbar. Firefox no los entiende y usa
-   scrollbar-color. */
-@supports selector(::-webkit-scrollbar) {
-  html.dark {
-    scrollbar-width: auto;
-    scrollbar-color: auto;
-  }
-
-  html.dark::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-
-  html.dark::-webkit-scrollbar-track {
-    background: #0f172a;
-    border-radius: 0;
-  }
-
-  html.dark::-webkit-scrollbar-thumb {
-    background: #00e5ff;
-    border: 0;
-    border-radius: 4px;
-  }
-
-  html.dark::-webkit-scrollbar-thumb:hover {
-    background: #67e8f9;
-  }
-}
-
-@supports not selector(::-webkit-scrollbar) {
-  html.dark {
-    scrollbar-color: #00e5ff #0f172a;
-  }
 }
 
 /* MOBILE: Eliminate 300ms tap delay */

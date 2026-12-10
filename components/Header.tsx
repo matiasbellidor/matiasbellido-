@@ -18,6 +18,7 @@ export default function Header() {
   const [isDark, setIsDark] = useState(true);
   // Flag para ignorar scroll spy mientras hacemos scroll programático (al click)
   const ignoreScrollSpy = useRef(false);
+  const shown = useRef("home");
 
   // Orden igual al de app/page.tsx: Inicio → Servicios → Proyectos → Experiencia → Habilidades → Contacto. El id
   // "bio" es el de la sección de Habilidades en el DOM (components/Bio.tsx usa <Section id="bio">), aunque el label
@@ -77,15 +78,22 @@ export default function Header() {
       const viewportHeight = window.innerHeight;
       const viewportCenter = scrollY + viewportHeight / 2;
 
+      // Solo se avisa a React cuando la sección cambia: en cada cuadro del scroll no hay render
+      const show = (id: string) => {
+        if (shown.current === id) return;
+        shown.current = id;
+        setActiveSection(id);
+      };
+
       // Si estamos cerca del tope absoluto, siempre Home
       if (scrollY < 100) {
-        setActiveSection("home");
+        show("home");
         return;
       }
 
       // Si estamos cerca del fondo absoluto, siempre Contact
       if (scrollY + viewportHeight >= documentHeight - 50) {
-        setActiveSection("contact");
+        show("contact");
         return;
       }
 
@@ -98,7 +106,7 @@ export default function Header() {
           bestSection = id;
         }
       }
-      setActiveSection(bestSection);
+      show(bestSection);
     };
 
     const onScroll = () => {
@@ -129,6 +137,7 @@ export default function Header() {
   // Cuando hacés click en un nav link, fijamos la sección activa inmediatamente y deshabilitamos el scroll spy por un
   // momento para evitar flicker
   const handleNavClick = (id: string) => {
+    shown.current = id;
     setActiveSection(id);
     ignoreScrollSpy.current = true;
     setTimeout(() => { ignoreScrollSpy.current = false; }, 800);

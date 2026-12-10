@@ -3,10 +3,11 @@
 import { useEffect, useRef } from "react";
 
 /* Color de fondo interpolado con el scroll: dark Midnight Blue → Deep Indigo → Charcoal Black; light blanco → Ice
-   Blue → Pearl Grey. El progreso sale de document.scrollingElement (useScroll se queda en 0 si scrollea un
-   contenedor interno). Listener passive + rAF, color escrito directo en el DOM (sin re-renders), un
-   MutationObserver repinta al cambiar de tema y el recorrido máximo se mide solo cuando cambia el tamaño (leer
-   scrollHeight en cada cuadro forzaba un layout). */
+   Blue → Pearl Grey. Son tres capas fijas (.sb-a, .sb-b, .sb-c en globals.css): la de abajo tiene el primer color y
+   las otras dos aparecen con opacity, que reproduce la misma interpolación (a → b en la primera mitad, b → c en la
+   segunda). Con animation-timeline: scroll() la hace el compositor, sin JS ni repintar la pantalla en cada cuadro
+   del scroll. Los navegadores sin scroll-driven animations (Firefox, Safari anteriores al 26) usan el respaldo de
+   abajo: listener passive + rAF que escribe el color de la capa de abajo. */
 
 type RGB = [number, number, number];
 
@@ -36,9 +37,11 @@ function colorAt(prog: number, a: RGB, b: RGB, c: RGB): RGB {
 }
 
 export default function ScrollBackground() {
-  const ref = useRef<HTMLDivElement>(null);
+  const baseRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (CSS.supports("animation-timeline: scroll()")) return;
+
     let ticking = false;
     let max = 0;
     const doc = document.scrollingElement || document.documentElement;
@@ -50,7 +53,7 @@ export default function ScrollBackground() {
 
     const paint = () => {
       ticking = false;
-      const el = ref.current;
+      const el = baseRef.current;
       if (!el) return;
 
       const prog = max > 0 ? clamp01(window.scrollY / max) : 0;
@@ -99,11 +102,10 @@ export default function ScrollBackground() {
   }, []);
 
   return (
-    <div
-      ref={ref}
-      aria-hidden="true"
-      className="fixed inset-0 z-0 pointer-events-none"
-      style={{ backgroundColor: "rgb(2, 8, 20)" }}
-    />
+    <>
+      <div ref={baseRef} aria-hidden="true" className="sb-layer sb-a" />
+      <div aria-hidden="true" className="sb-layer sb-b" />
+      <div aria-hidden="true" className="sb-layer sb-c" />
+    </>
   );
 }
