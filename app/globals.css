@@ -116,6 +116,64 @@ body {
   background: transparent;
 }
 
+/* ── Fondo y barra de scroll oscuros ──
+   color-scheme: dark en el tema oscuro y mientras dura la intro de la raíz (que es siempre oscura,
+   también con el tema claro). Sin esto el navegador pinta de blanco el hueco que reserva
+   scrollbar-gutter cuando la intro bloquea el scroll: una franja blanca (255, 255, 255) de ~10 px en
+   el borde derecho durante toda la intro. Ese hueco lo pinta el navegador, no el overlay (que no
+   puede cubrirlo): con color-scheme: dark queda gris oscuro y el layout no se mueve (scrollbar-gutter
+   sigue en stable). El tema claro no se toca. */
+html.dark,
+html.bi {
+  color-scheme: dark;
+}
+
+/* Tema oscuro: html y body en #0F172A. La capa fija de ScrollBackground va encima (z-0), así que el
+   color solo se ve en el hueco de la barra y al estirar la página. Solo en .dark: en el tema claro
+   siguen blancos. */
+html.dark,
+html.dark body {
+  background-color: #0f172a;
+}
+
+/* Barra de scroll de la página en el tema oscuro: 8 px, pista #0F172A, pulgar #00E5FF redondeado.
+   Chrome, Edge y Safari usan ::-webkit-scrollbar. En <html> hay que apagar el scrollbar-width y
+   scrollbar-color que el selector * pone abajo: en Chrome ≥ 121 esas dos propiedades desactivan los
+   ::-webkit-scrollbar y la barra perdería el ancho y el redondeo. Firefox no entiende los
+   ::-webkit-scrollbar y usa scrollbar-color. */
+@supports selector(::-webkit-scrollbar) {
+  html.dark {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+
+  html.dark::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  html.dark::-webkit-scrollbar-track {
+    background: #0f172a;
+    border-radius: 0;
+  }
+
+  html.dark::-webkit-scrollbar-thumb {
+    background: #00e5ff;
+    border: 0;
+    border-radius: 4px;
+  }
+
+  html.dark::-webkit-scrollbar-thumb:hover {
+    background: #67e8f9;
+  }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html.dark {
+    scrollbar-color: #00e5ff #0f172a;
+  }
+}
+
 /* MOBILE: Eliminate 300ms tap delay */
 .touch-manipulation {
   touch-action: manipulation;
