@@ -2,12 +2,12 @@
 
 import Image from "next/image";
 import { useRef, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
-import { motion, useMotionValue, useSpring, useMotionTemplate, useReducedMotion } from "framer-motion";
+import { m, useMotionValue, useSpring, useMotionTemplate, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useHasFinePointer } from "@/components/Magnetic";
 import { BrandName, SecondaryLink, WhatsAppButton } from "@/components/fitness/shared";
-/* La foto inicial del portfolio (la misma del Hero de /), importada: el link
-   cambia si cambia la foto. 1254 × 1254: el marco cuadrado la muestra entera. */
+/* La foto inicial del portfolio (la misma del Hero de /), importada: el link cambia si cambia la foto. 1254 ×
+   1254: el marco cuadrado la muestra entera. */
 import profilePhoto from "@/public/projects/Imagenes/profile.webp";
 
 /* Entrada en CSS (.hero-reveal / .hero-photo-in de globals.css), como en
@@ -16,10 +16,9 @@ const delay = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 
 const TILT_MAX = 9;
 
-/* Hero de /educativo: marca grande, la pregunta, una línea y el CTA. Corto a
-   propósito (pedido de Matías): sin chips ni textos sobre la foto. La foto
-   tiene inclinación 3D y brillo que siguen al cursor (solo con mouse y sin
-   "reducir movimiento"). Marco cuadrado: la foto es 1:1 y se ve entera. */
+/* Hero corto a propósito: marca grande, la pregunta, una línea y el CTA, sin chips ni textos sobre la foto. La
+   foto (1:1, se ve entera) se inclina en 3D y brilla siguiendo al cursor, solo con mouse y sin "reducir
+   movimiento". */
 export default function EducativoHero() {
   const { t } = useLanguage();
   const e = t.educativo;
@@ -84,7 +83,7 @@ export default function EducativoHero() {
               <span className="aurora-blob aurora-blob-2" />
               <span className="aurora-blob aurora-blob-3" />
             </div>
-            <motion.div
+            <m.div
               ref={photoRef}
               onMouseMove={onPhotoMove}
               onMouseLeave={onPhotoLeave}
@@ -101,12 +100,12 @@ export default function EducativoHero() {
                 sizes="(max-width: 434px) 92vw, (max-width: 767px) 400px, 480px"
                 className="object-cover"
               />
-              <motion.div
+              <m.div
                 aria-hidden="true"
                 style={{ background: glareBackground, opacity: springGlareOpacity }}
                 className="absolute inset-0 z-10 pointer-events-none"
               />
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </div>

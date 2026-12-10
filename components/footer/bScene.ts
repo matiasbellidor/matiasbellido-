@@ -16,23 +16,15 @@ import {
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { B_OUTLINE, ICON_SIZE } from "./bLogoShape";
 
-/* Escena 3D de la "B" de Bellido Asesoramientos (la usa FooterBMark).
-   Este archivo es el único que importa three: FooterBMark lo trae con
-   import() recién cuando el pie está por entrar en pantalla, así three
-   (~150 KB gzip) no pesa en la carga inicial.
-
-   - La B sale del contorno real del ícono (bLogoShape.ts), extruida con bisel.
-     La cara frontal lleva el PNG del ícono como textura, así conserva su
-     degradé y el pliegue del lomo.
-   - Reposo: la B mira al frente y se balancea despacio (automático). Se la puede
-     arrastrar libremente, con inercia; al dejar de usarla frena y vuelve sola a
-     su pose original por el camino más corto. El estado se integra por tiempo
-     (dt), no por cuadro: se siente igual a 60 y a 144 Hz.
-   - No escucha wheel ni touchmove: el scroll de la página nunca se traba.
-     En táctil el host usa touch-action: pan-y, así que el dedo gira la B en
-     horizontal y el scroll vertical sigue siendo del navegador.
-   - Solo dibuja mientras está en pantalla, la pestaña está visible y hay algo
-     que mover; si queda quieta (pausada y sin inercia), el bucle se apaga. */
+/* Escena 3D de la "B" de Bellido Asesoramientos (la usa FooterBMark). Es el único archivo que importa three:
+   FooterBMark lo trae con import() recién cuando el pie está por entrar en pantalla, así three (~150 KB gzip) no
+   pesa en la carga inicial.
+   La B sale del contorno real del ícono (bLogoShape.ts), extruida con bisel; la cara frontal lleva el PNG como
+   textura (conserva el degradé y el pliegue del lomo). Reposo: mira al frente y se balancea despacio; se puede
+   arrastrar con inercia y al soltarla vuelve sola a su pose por el camino más corto. El estado se integra por
+   tiempo (dt) y no por cuadro: se siente igual a 60 y a 144 Hz.
+   No escucha wheel ni touchmove, así que el scroll nunca se traba (en táctil el host usa touch-action: pan-y).
+   Solo dibuja en pantalla, con la pestaña visible y algo que mover; si queda quieta, el bucle se apaga. */
 
 export type BSceneOptions = {
   /** Zona que recibe puntero y teclado (arrastre, hover, flechas) */
@@ -79,8 +71,8 @@ export async function createBScene(opts: BSceneOptions): Promise<BScene> {
   const scene = new Scene();
   const camera = new PerspectiveCamera(FOV, 1, 0.1, 50);
 
-  /* ── Luces: reflejos de estudio (RoomEnvironment) + luz principal blanca y
-     dos contraluces cyan/azul, los colores de acento del sitio ── */
+  /* Luces: reflejos de estudio (RoomEnvironment), luz principal blanca y dos contraluces cyan y azul (los acentos
+     del sitio). */
   /* En táctil se omite el mapa de reflejos (generarlo es lo más caro de arrancar): la luz directa alcanza */
   const coarse = window.matchMedia("(pointer: coarse)").matches;
   const pmrem = new PMREMGenerator(renderer);
@@ -103,13 +95,12 @@ export async function createBScene(opts: BSceneOptions): Promise<BScene> {
   rimBlue.position.set(3.2, -2, -2);
   scene.add(key, rimCyan, rimBlue);
 
-  /* ── La B ── */
+  /* La B */
   const texture = await new TextureLoader().loadAsync(opts.textureUrl);
   texture.colorSpace = SRGBColorSpace;
   texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  /* Las caras de ExtrudeGeometry llevan UV = (x, y) de la forma. Como la forma
-     está en px del ícono con el origen en su centro, esta transformación deja
-     la imagen justo debajo de la B. */
+  /* Las caras de ExtrudeGeometry llevan UV = (x, y) de la forma. Como la forma está en px del ícono con el origen
+     en su centro, esta transformación deja la imagen justo debajo de la B. */
   texture.repeat.set(1 / ICON_SIZE, 1 / ICON_SIZE);
   texture.offset.set(0.5, 0.5);
 
@@ -142,7 +133,7 @@ export async function createBScene(opts: BSceneOptions): Promise<BScene> {
   pivot.add(mesh);
   scene.add(pivot);
 
-  /* ── Estado del movimiento ── */
+  /* Estado del movimiento */
   let yaw = HOME_YAW;
   let pitch = HOME_PITCH;
   let vYaw = 0;
@@ -183,8 +174,8 @@ export async function createBScene(opts: BSceneOptions): Promise<BScene> {
       return;
     }
     idle += dt;
-    /* Tras un rato sin tocarla, el resorte hacia la pose original gana fuerza de a poco (w: 0 → 1);
-       antes de eso solo corre la inercia, que se frena con fricción. */
+    /* Tras un rato sin tocarla, el resorte hacia la pose original gana fuerza de a poco (w: 0 → 1); antes de eso
+       solo corre la inercia, que se frena con fricción. */
     const x = Math.min(1, Math.max(0, (idle - RETURN_DELAY) / RETURN_RAMP));
     const w = x * x * (3 - 2 * x);
     swayAmp += ((autoOn ? 1 : 0) - swayAmp) * (1 - Math.exp(-dt * 1.5));
@@ -222,7 +213,7 @@ export async function createBScene(opts: BSceneOptions): Promise<BScene> {
     raf = requestAnimationFrame(tick);
   };
 
-  /* ── Tamaño: la B entera entra siempre, gire como gire ── */
+  /* Tamaño: la B entera entra siempre, gire como gire. */
   const resize = () => {
     const w = Math.max(1, host.clientWidth);
     const h = Math.max(1, host.clientHeight);
@@ -239,7 +230,7 @@ export async function createBScene(opts: BSceneOptions): Promise<BScene> {
   const ro = new ResizeObserver(resize);
   ro.observe(host);
 
-  /* ── Puntero ── */
+  /* Puntero */
   const onDown = (e: PointerEvent) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     dragging = true;
@@ -312,7 +303,7 @@ export async function createBScene(opts: BSceneOptions): Promise<BScene> {
   host.addEventListener("pointerleave", onLeave);
   host.addEventListener("keydown", onKey);
 
-  /* ── Visibilidad: fuera de pantalla o en otra pestaña no se dibuja ── */
+  /* Visibilidad: fuera de pantalla o en otra pestaña no se dibuja. */
   const io = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     if (visible) wake();

@@ -2,16 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, m, useScroll, useSpring } from "framer-motion";
 import { Languages, Menu, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { BrandName, WhatsAppButton } from "./shared";
 /* El mismo ícono del Header del portfolio y del favicon */
 import logo from "@/app/icon.png";
 
-/* Qué sección de la página corresponde a cada link del menú (en orden).
-   Las que no tienen link propio se suman al anterior: así siempre hay
-   uno marcado mientras se baja. */
+/* Sección de cada link del menú, en orden. Las que no tienen link propio se suman a la anterior: siempre hay uno
+   marcado al bajar. */
 const SECTIONS_BY_LINK: Record<string, string[]> = {
   "sobre-mi": ["para-quien", "sobre-mi"],
   resultados: ["resultados"],
@@ -21,12 +20,10 @@ const SECTIONS_BY_LINK: Record<string, string[]> = {
   preguntas: ["preguntas", "contacto"],
 };
 
-/* Header flotante en Liquid Glass. Desktop (lg+): logo a la izquierda,
-   secciones CENTRADAS y CTA a la derecha (grilla 1fr · auto · 1fr). El
-   menú marca dónde estás: una píldora que se desliza al link activo, un
-   punto por sección (lleno = ya la pasaste) y una barra de progreso fina
-   en el borde de abajo. Menos de lg: logo, CTA y un menú desplegable con
-   el mismo material y las mismas marcas. */
+/* Header flotante en Liquid Glass. Desktop (lg+): logo a la izquierda, secciones centradas y CTA a la derecha
+   (grilla 1fr · auto · 1fr). Marca dónde estás con una píldora que se desliza al link activo, un punto por sección
+   (lleno = ya pasada) y una barra de progreso en el borde de abajo. Menos de lg: logo, CTA y menú desplegable con
+   las mismas marcas. */
 export default function FitnessHeader() {
   const { t, lang, setLang } = useLanguage();
   const nav = t.fitness.nav;
@@ -37,9 +34,8 @@ export default function FitnessHeader() {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30, mass: 0.3 });
 
-  // Sección activa: la última cuyo borde de arriba ya pasó el 35 % de la pantalla.
-  // Los bordes se miden una vez y de nuevo solo cuando algo cambia de tamaño
-  // (ResizeObserver); en cada cuadro del scroll solo se compara con scrollY.
+  // Sección activa: la última cuyo borde de arriba ya pasó el 35 % de la pantalla. Los bordes se miden una vez y de
+  // nuevo solo cuando algo cambia de tamaño (ResizeObserver); en cada cuadro del scroll solo se compara con scrollY.
   useEffect(() => {
     const order = nav.links.flatMap((link) => (SECTIONS_BY_LINK[link.id] ?? [link.id]).map((section) => ({ section, link: link.id })));
     let tops: { top: number; link: string }[] = [];
@@ -104,7 +100,7 @@ export default function FitnessHeader() {
   const stateOf = (i: number) => (i === activeIndex ? "active" : activeIndex > i ? "done" : "next");
 
   return (
-    <motion.header
+    <m.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.3 }}
@@ -127,10 +123,9 @@ export default function FitnessHeader() {
           </nav>
 
           <div className="justify-self-end flex items-center gap-1 shrink-0">
-            {/* Idioma: el mismo botón que el Header del portfolio (ícono + "es"/"en"); el idioma se
-                guarda y vale para todo el sitio. Desde sm: abajo de 640 px no entra al lado de la
-                marca y del CTA (faltaban hasta 40 px), así que ahí va en el menú. Entre lg y xl va
-                sin ícono: con las 6 secciones, la marca y el CTA, el menú no quedaba centrado. */}
+            {/* Idioma: el mismo botón que el Header del portfolio (ícono + "es"/"en"), guardado para todo el sitio.
+               Desde sm: abajo de 640 px no entra junto a la marca y el CTA (faltaban hasta 40 px) y va en el menú.
+               Entre lg y xl va sin ícono: con las 6 secciones, la marca y el CTA, el menú no quedaba centrado. */}
             <button
               type="button"
               onClick={toggleLang}
@@ -140,7 +135,7 @@ export default function FitnessHeader() {
             >
               <Languages className="w-4 h-4 text-cyan lg:max-xl:hidden" aria-hidden="true" />
               <AnimatePresence mode="wait" initial={false}>
-                <motion.span
+                <m.span
                   key={lang}
                   initial={{ opacity: 0, y: -3 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -149,7 +144,7 @@ export default function FitnessHeader() {
                   className="text-xs uppercase font-mono text-fg-soft"
                 >
                   {lang}
-                </motion.span>
+                </m.span>
               </AnimatePresence>
             </button>
             <WhatsAppButton message={t.fitness.whatsappMessage} label={nav.cta} size="sm" labelFrom="min400" />
@@ -167,7 +162,7 @@ export default function FitnessHeader() {
           </div>
 
           {/* Progreso de lectura: solo transform (scaleX), sin repintar */}
-          <motion.span
+          <m.span
             aria-hidden="true"
             style={{ scaleX: progress }}
             className="pointer-events-none absolute left-4 right-4 bottom-0 h-0.5 origin-left rounded-full bg-gradient-to-r from-cyan to-electric"
@@ -176,7 +171,7 @@ export default function FitnessHeader() {
 
         <AnimatePresence>
           {open && (
-            <motion.nav
+            <m.nav
               id="fitness-menu"
               aria-label="Secciones"
               initial={{ opacity: 0, y: -8, scale: 0.98 }}
@@ -203,11 +198,11 @@ export default function FitnessHeader() {
                   </button>
                 </li>
               </ul>
-            </motion.nav>
+            </m.nav>
           )}
         </AnimatePresence>
       </div>
-    </motion.header>
+    </m.header>
   );
 }
 
@@ -237,7 +232,7 @@ function NavLink({
       } font-medium ${isActive ? "text-fg" : state === "done" ? "text-fg-soft hover:text-fg" : "text-fg-muted hover:text-fg"}`}
     >
       {isActive && (
-        <motion.span
+        <m.span
           layoutId={layoutId}
           transition={{ type: "spring", stiffness: 420, damping: 36 }}
           className="absolute inset-0 rounded-full bg-cyan/15 border border-cyan/30 shadow-[inset_0_1px_0_rgb(255_255_255/0.3)]"

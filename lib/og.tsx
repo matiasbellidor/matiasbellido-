@@ -1,10 +1,9 @@
 import { ImageResponse } from "next/og";
 import { SITE_HOST } from "@/lib/site";
 
-/* Imagen para compartir (Open Graph, 1200 × 630) con la identidad del sitio:
-   fondo #0F172A → negro, volanta dorada #C9A961, título blanco y el dominio
-   en cian #00E5FF. La usa cada ruta desde su opengraph-image.tsx, con los
-   textos que esa página ya publica. */
+/* Imagen para compartir (Open Graph, 1200 × 630) con la identidad del sitio: fondo #0F172A → negro, volanta dorada
+   #C9A961, título blanco y dominio en cian #00E5FF. La usa cada ruta desde su opengraph-image.tsx con los textos
+   que esa página ya publica. */
 export const OG_SIZE = { width: 1200, height: 630 };
 
 type BrandOg = { kicker: string; title: string; subtitle: string };

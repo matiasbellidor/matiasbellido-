@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useInView, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useHasFinePointer } from "@/components/Magnetic";
@@ -14,11 +14,9 @@ const PALACES: Record<"macro" | "stats", { url: string; emoji: EmojiName }> = {
   stats: { url: STATS_PALACE_URL, emoji: "barChart" },
 };
 
-/* ── Material de estudio para la UBA: discreto (pedido de Matías) ──
-   No va en el menú ni ocupa una sección entera: es una fila chica después
-   de las preguntas con un botón "Ver material" que despliega las dos
-   tarjetas (materia, parte de la materia, temas y "Abrir palacio").
-   Cerrada, las tarjetas no están montadas: sus links no reciben foco. */
+/* Material de estudio para la UBA, discreto: no va en el menú ni ocupa una sección, es una fila chica después de
+   las preguntas con un botón "Ver material" que despliega las dos tarjetas. Cerrada, las tarjetas no están
+   montadas: sus links no reciben foco. */
 export default function EducativoStudy() {
   const { t } = useLanguage();
   const s = t.educativo.study;
@@ -54,7 +52,7 @@ export default function EducativoStudy() {
             <div id="material-palacios">
               <AnimatePresence initial={false}>
                 {open && (
-                  <motion.div
+                  <m.div
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
@@ -67,7 +65,7 @@ export default function EducativoStudy() {
                       ))}
                     </div>
                     <p className="px-5 pb-5 md:px-6 md:pb-6 text-xs text-fg-muted">{s.note}</p>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>
@@ -110,12 +108,10 @@ function PalaceCard({ item }: { item: StudyItem }) {
   );
 }
 
-/* "Abrir palacio" con el lenguaje del botón "Propuesta" de Bellido
-   Asesoramientos (AsesoramientosProposalButton en Projects.tsx y la skill
-   pitch-web-kit): relleno del color de acción, brillo inclinado que cruza
-   cada ~4 s y halo que se expande. Hover solo con mouse: scale 1.03 y
-   resplandor. Brillo y halo corren solo con el botón en pantalla y nunca con
-   "reducir movimiento". Sin link: deshabilitado con "Próximamente". */
+/* "Abrir palacio" con el lenguaje del botón "Propuesta" (AsesoramientosProposalButton en Projects.tsx): relleno de
+   acción, brillo inclinado cada ~4 s y halo que se expande. Hover solo con mouse (scale 1.03 y resplandor); brillo
+   y halo corren solo con el botón en pantalla y nunca con "reducir movimiento". Sin link: deshabilitado con
+   "Próximamente". */
 function PalaceButton({ url, label, soon, hiddenLabel }: { url: string; label: string; soon: string; hiddenLabel: string }) {
   const ref = useRef<HTMLAnchorElement>(null);
   const inView = useInView(ref);
@@ -138,7 +134,7 @@ function PalaceButton({ url, label, soon, hiddenLabel }: { url: string; label: s
   return (
     <div className="relative inline-flex">
       {shimmer && (
-        <motion.span
+        <m.span
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 rounded-full border-2 border-electric"
           initial={{ opacity: 0, scale: 1 }}
@@ -146,7 +142,7 @@ function PalaceButton({ url, label, soon, hiddenLabel }: { url: string; label: s
           transition={inView ? { duration: 1.6, ease: "easeOut", repeat: Infinity, repeatDelay: 2.4 } : { duration: 0 }}
         />
       )}
-      <motion.a
+      <m.a
         ref={ref}
         href={url}
         target="_blank"
@@ -158,7 +154,7 @@ function PalaceButton({ url, label, soon, hiddenLabel }: { url: string; label: s
         className="fit-focus relative overflow-hidden inline-flex h-11 items-center gap-2 rounded-full bg-electric pl-5 pr-4 text-sm font-semibold text-white border border-white/25 shadow-[0_6px_20px_-6px_rgb(var(--accent-electric)/0.9)] can-hover:hover:shadow-[0_0_24px_rgb(var(--accent-electric)/0.45)] can-hover:hover:brightness-110 transition-[box-shadow,filter] duration-200 touch-manipulation"
       >
         {shimmer && (
-          <motion.span
+          <m.span
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 left-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/40 to-transparent"
             initial={{ x: "-150%" }}
@@ -169,7 +165,7 @@ function PalaceButton({ url, label, soon, hiddenLabel }: { url: string; label: s
         <span className="relative">{label}</span>
         <span className="sr-only"> · {hiddenLabel}</span>
         <ArrowUpRight className="relative w-4 h-4" aria-hidden="true" />
-      </motion.a>
+      </m.a>
     </div>
   );
 }

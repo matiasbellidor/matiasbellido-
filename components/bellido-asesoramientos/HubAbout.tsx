@@ -2,7 +2,7 @@
 
 import { useRef, type PointerEvent as ReactPointerEvent } from "react";
 import Image from "next/image";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { m, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { BrandName } from "@/components/fitness/shared";
 import logo from "@/app/icon.png";
@@ -12,9 +12,8 @@ import { HubReveal, SectionLabel } from "./shared";
 const WHY_EMOJIS: HubEmojiName[] = ["target", "speech", "handshake", "telephone"];
 const clamp = (v: number) => Math.max(-1, Math.min(1, v));
 
-/* 02 · Nosotros: la empresa, no la persona. Cuándo nació y qué problema
-   resuelve, las cifras (desde 2023, +70 personas acompañadas), la tarjeta de
-   marca que se inclina y por qué funciona el acompañamiento. */
+/* 02 · Nosotros: la empresa, no la persona (cuándo nació, qué resuelve, cifras, tarjeta de marca y por qué
+   funciona el acompañamiento). */
 export default function HubAbout() {
   const { t } = useLanguage();
   const a = t.hub.about;
@@ -74,12 +73,10 @@ export default function HubAbout() {
   );
 }
 
-/* Tarjeta de marca en 3D: con el mouse se inclina hacia el puntero; en el
-   celular, arrastrando de costado (el scroll vertical sigue siendo de la
-   página: touch-action pan-y). Vuelve a su lugar con un resorte. Capas a
-   distinta profundidad (translateZ) y un brillo que sigue al puntero; todo
-   es transform. Con "reducir movimiento" queda quieta. Decorativa: repite
-   datos que ya están en el texto, así que va aria-hidden. */
+/* Tarjeta de marca en 3D: se inclina hacia el puntero (en el celular, arrastrando de costado; el scroll vertical
+   sigue siendo de la página) y vuelve con un resorte. Capas con translateZ y brillo; todo es transform, quieta con
+   "reducir movimiento".
+   Decorativa: aria-hidden. */
 function TiltCard({ tagline, since, place }: { tagline: string; since: string; place: string }) {
   const reduced = useReducedMotion();
   const cardRef = useRef<HTMLDivElement>(null);
@@ -124,7 +121,7 @@ function TiltCard({ tagline, since, place }: { tagline: string; since: string; p
 
   return (
     <figure aria-hidden="true" className="relative mx-auto w-full max-w-[440px] select-none [perspective:1100px]">
-      <motion.div
+      <m.div
         ref={cardRef}
         data-tilt-card=""
         onPointerMove={onPointerMove}
@@ -137,7 +134,7 @@ function TiltCard({ tagline, since, place }: { tagline: string; since: string; p
       >
         <div className="absolute inset-0 overflow-hidden rounded-[inherit]">
           <div className="hub-grid absolute inset-0 opacity-70" />
-          <motion.div
+          <m.div
             style={{ x: glareX, y: glareY }}
             className="absolute -inset-1/2 bg-[radial-gradient(closest-side,rgb(255_255_255/0.13),transparent)]"
           />
@@ -155,7 +152,7 @@ function TiltCard({ tagline, since, place }: { tagline: string; since: string; p
             <span>{place}</span>
           </p>
         </div>
-      </motion.div>
+      </m.div>
     </figure>
   );
 }

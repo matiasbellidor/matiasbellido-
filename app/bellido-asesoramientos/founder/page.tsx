@@ -5,9 +5,8 @@ import { FOUNDER_COOKIE, isValidSession } from "@/lib/founder/session";
 import { FOUNDER_GUIDE } from "@/lib/founder/guide";
 import FounderGuide from "@/components/founder-lock/FounderGuide";
 
-/* Guía privada. Se arma en el servidor en cada pedido: sin la cookie firmada
-   (o vencida, o con el acceso apagado) responde 404 y la guía no sale del
-   servidor. Título neutro: ni el <title> de un 404 dice qué hay acá. */
+/* Guía privada: se arma en el servidor en cada pedido y, sin la cookie firmada, responde 404.
+   Título neutro: ni el <title> del 404 dice qué hay acá. */
 
 export const dynamic = "force-dynamic";
 

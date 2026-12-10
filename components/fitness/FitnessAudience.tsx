@@ -1,17 +1,17 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { Emoji, type EmojiName } from "./emoji";
 import { EASE, FitnessSection, Reveal } from "./shared";
 
-/* Un emoji de Apple por chip y por problema, en el mismo orden que
-   t.fitness.audience.who y t.fitness.audience.problems (ver emoji.tsx) */
+/* Un emoji de Apple por chip y por problema, en el mismo orden que t.fitness.audience.who y
+   t.fitness.audience.problems (ver emoji.tsx) */
 const WHO_EMOJIS: EmojiName[] = ["biceps", "lightning", "target", "fire"];
 const PROBLEM_EMOJIS: EmojiName[] = ["calendar", "hourglass", "salad", "bone", "shrug"];
 
-/* Para quién es + qué problema resuelve. Desktop: el título y el perfil
-   quedan fijos a la izquierda mientras pasan los cinco problemas. */
+/* Para quién es + qué problema resuelve. Desktop: el título y el perfil quedan fijos a la izquierda mientras pasan
+   los cinco problemas. */
 export default function FitnessAudience() {
   const { t } = useLanguage();
   const a = t.fitness.audience;
@@ -39,7 +39,7 @@ export default function FitnessAudience() {
           <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-fg-muted mb-4">{a.problemsTitle}</h3>
           <ul className="space-y-3">
             {a.problems.map((problem, i) => (
-              <motion.li
+              <m.li
                 key={problem.title}
                 initial={{ opacity: 0, x: 24 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -54,7 +54,7 @@ export default function FitnessAudience() {
                   <h4 className="font-semibold text-fg">{problem.title}</h4>
                   <p className="mt-1 text-sm md:text-base text-fg-soft leading-relaxed">{problem.desc}</p>
                 </div>
-              </motion.li>
+              </m.li>
             ))}
           </ul>
           <Reveal className="mt-8">

@@ -3,18 +3,15 @@
 import { useEffect, useId, useRef, useState, type ClipboardEvent, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
-import { motion, useAnimationControls, useReducedMotion } from "framer-motion";
+import { m, useAnimationControls, useReducedMotion } from "framer-motion";
 import { Delete, Lock, X } from "lucide-react";
 import { founderLockText, useLanguage } from "@/context/LanguageContext";
 
-/* Modal del PIN: 4 casillas (una por número, regla de UX de Matías) y un
-   teclado numérico en pantalla. Escribir avanza solo, Backspace vuelve, las
-   flechas mueven, pegar "1234" reparte los números y al completar se envía.
-   El código se valida SOLO en el servidor (/api/founder/unlock): acá no hay
-   ningún PIN. Error al lado de las casillas, con sacudida de 0,3 s (sin
-   "reducir movimiento"); "Verificando…" si la respuesta tarda más de 0,6 s.
-   Va en un portal al <body>: el pie tiene su propio z-index y el header
-   fijo quedaría encima del fondo oscuro. */
+/* Modal del PIN: 4 casillas (una por número) y un teclado numérico en pantalla. Escribir avanza solo, Backspace
+   vuelve, las flechas mueven, pegar "1234" reparte los números y al completar se envía. El código se valida solo
+   en el servidor (/api/founder/unlock): acá no hay ningún PIN. Error al lado de las casillas con sacudida de 0,3 s
+   (sin "reducir movimiento"); "Verificando…" si la respuesta tarda más de 0,6 s. Va en un portal al <body>: el pie
+   tiene su propio z-index y el header fijo quedaría encima del fondo oscuro. */
 
 const GUIDE_PATH = "/bellido-asesoramientos/founder";
 const LENGTH = 4;
@@ -44,8 +41,8 @@ export default function PinDialog({ onClose }: { onClose: () => void }) {
 
   useEffect(() => {
     finePointer.current = window.matchMedia("(pointer: fine)").matches;
-    /* Con mouse, el foco va a la primera casilla. En el celular va al panel:
-       así no se abre el teclado del sistema encima del teclado en pantalla. */
+    /* Con mouse, el foco va a la primera casilla. En el celular va al panel: así no se abre el teclado del sistema
+       encima del teclado en pantalla. */
     (finePointer.current ? inputs.current[0] : panelRef.current)?.focus();
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -66,8 +63,8 @@ export default function PinDialog({ onClose }: { onClose: () => void }) {
     return () => document.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  /* Después de un error, de vuelta a la primera casilla (con mouse). Va en un
-     efecto: hay que esperar a que se vuelvan a habilitar las casillas. */
+  /* Después de un error, de vuelta a la primera casilla (con mouse). Va en un efecto: hay que esperar a que se
+     vuelvan a habilitar las casillas. */
   useEffect(() => {
     if (status === "error" && finePointer.current) inputs.current[0]?.focus();
   }, [status]);
@@ -181,9 +178,8 @@ export default function PinDialog({ onClose }: { onClose: () => void }) {
     apply(next);
   };
 
-  /* Tab queda adentro del modal; con el foco fuera de las casillas (en el
-     panel o en el teclado en pantalla), los números del teclado físico
-     también escriben */
+  /* Tab queda adentro del modal; con el foco fuera de las casillas (en el panel o en el teclado en pantalla), los
+     números del teclado físico también escriben. */
   const onPanelKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (!(e.target instanceof HTMLInputElement) && !e.altKey && !e.ctrlKey && !e.metaKey) {
       if (/^\d$/.test(e.key)) {
@@ -216,7 +212,7 @@ export default function PinDialog({ onClose }: { onClose: () => void }) {
 
   return createPortal(
     <div className="fixed inset-0 z-[200] grid place-items-center overflow-y-auto p-4">
-      <motion.div
+      <m.div
         aria-hidden="true"
         className="fixed inset-0 bg-black/80"
         initial={{ opacity: 0 }}
@@ -224,7 +220,7 @@ export default function PinDialog({ onClose }: { onClose: () => void }) {
         transition={{ duration: 0.2 }}
         onClick={onClose}
       />
-      <motion.div
+      <m.div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
@@ -256,7 +252,7 @@ export default function PinDialog({ onClose }: { onClose: () => void }) {
           {ui.hint}
         </p>
 
-        <motion.div
+        <m.div
           animate={shake}
           role="group"
           aria-label={ui.group}
@@ -288,7 +284,7 @@ export default function PinDialog({ onClose }: { onClose: () => void }) {
               }`}
             />
           ))}
-        </motion.div>
+        </m.div>
         <p id={errorId} role="alert" className="mt-3 min-h-[1.25rem] text-sm font-medium text-red-300">
           {message}
         </p>
@@ -298,7 +294,7 @@ export default function PinDialog({ onClose }: { onClose: () => void }) {
             key === "" ? (
               <span key={i} aria-hidden="true" />
             ) : (
-              <motion.button
+              <m.button
                 key={i}
                 type="button"
                 whileTap={{ scale: 0.92 }}
@@ -308,7 +304,7 @@ export default function PinDialog({ onClose }: { onClose: () => void }) {
                 className="fit-focus grid h-14 place-items-center rounded-2xl border border-white/10 bg-white/[0.03] text-xl font-semibold text-fg transition-colors hover:border-cyan/30 hover:bg-white/[0.06] aria-disabled:opacity-50"
               >
                 {key === "del" ? <Delete aria-hidden="true" className="h-5 w-5" /> : key}
-              </motion.button>
+              </m.button>
             ),
           )}
         </div>
@@ -323,7 +319,7 @@ export default function PinDialog({ onClose }: { onClose: () => void }) {
         >
           {label}
         </button>
-      </motion.div>
+      </m.div>
     </div>,
     document.body,
   );

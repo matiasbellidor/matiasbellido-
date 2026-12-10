@@ -1,19 +1,19 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Check } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { EASE, FitnessSection, Reveal, SectionHeading, WhatsAppButton, formatARS, isValidCode, openLeadOffer, useLeadsReady } from "./shared";
 import { AddToCartButton, cleanCode, cleanName, useCart } from "./cart";
 import { Emoji, type EmojiName } from "./emoji";
 
-/* Un emoji de Apple por infoproducto, por id (no por posición: el orden de la
-   lista puede cambiar). Uno nuevo sin entrada acá lleva el libro. */
+/* Un emoji de Apple por infoproducto, por id (no por posición: el orden de la lista puede cambiar). Uno nuevo sin
+   entrada acá lleva el libro. */
 const PRODUCT_EMOJIS: Record<string, EmojiName> = { anatomia: "biceps", alimentacion: "apple", recetario: "cook" };
 
-/* Infoproductos y Afiliados (PDF, páginas 11 y 12). Superficies planas:
-   el vidrio queda para los planes, que son la decisión principal. */
+/* Infoproductos y Afiliados (PDF, páginas 11 y 12). Superficies planas: el vidrio queda para los planes, que son
+   la decisión principal. */
 export function FitnessInfoproducts() {
   const { t } = useLanguage();
   const ip = t.fitness.infoproducts;
@@ -25,7 +25,7 @@ export function FitnessInfoproducts() {
         {ip.items.map((product, i) => {
           const emoji = PRODUCT_EMOJIS[product.id] ?? "book";
           return (
-            <motion.li
+            <m.li
               key={product.title}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -48,7 +48,7 @@ export function FitnessInfoproducts() {
                 {formatARS(product.price)} <span className="text-sm font-semibold text-fg-muted">{ip.unit}</span>
               </p>
               <AddToCartButton id={product.id} className="mt-4 w-full" />
-            </motion.li>
+            </m.li>
           );
         })}
       </ul>
@@ -96,8 +96,8 @@ export function FitnessAffiliates() {
         </div>
       </Reveal>
 
-      {/* Dos bloques chicos: lo que se anota acá queda en el carrito y viaja
-          en el mensaje del comprobante (ver cart.tsx) */}
+      {/* Dos bloques chicos: lo que se anota acá queda en el carrito y viaja en el mensaje del comprobante (ver
+         cart.tsx) */}
       <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
         <Reveal className="h-full">
           <ReferralBox
@@ -148,9 +148,8 @@ export function FitnessAffiliates() {
   );
 }
 
-/* Un campo + "Guardar" dentro de la misma píldora (entra bien hasta en 320 px).
-   Se guarda con el botón o con Enter; al guardar muestra el valor y un "Quitar".
-   Si el valor cambia desde afuera (ej. se quita en el carrito), el campo se vacía. */
+/* Un campo + "Guardar" dentro de la misma píldora (entra hasta en 320 px). Se guarda con el botón o con Enter y
+   muestra el valor con un "Quitar"; si el valor cambia desde afuera (se quita en el carrito), el campo se vacía. */
 function ReferralBox({
   emoji,
   title,

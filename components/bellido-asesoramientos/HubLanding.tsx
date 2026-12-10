@@ -8,16 +8,11 @@ import HubHeader from "./HubHeader";
 import HubHero from "./HubHero";
 import HubMarquee from "./HubMarquee";
 
-/* Hub de Bellido Asesoramientos (/bellido-asesoramientos). Página propia,
-   como /fitness y /educativo: sin el header del portfolio, siempre oscura.
-   Habla la empresa, no la persona (la historia de Matías ya está en cada
-   landing). Orden: 01 inicio → ticker → 02 nosotros (cuándo nació, qué
-   resuelve, cifras, tarjeta 3D y por qué funciona) → 03 método (4 pasos) →
-   04 servicios → 05 contacto de Matías → pie.
-   Lo de debajo de la primera pantalla va en trozos aparte (next/dynamic):
-   se sigue armando en el servidor (SEO, sin saltos), pero cada trozo se
-   hidrata por separado y no traba la carga. El índice lateral solo existe
-   desde lg y no hace falta en el HTML del servidor.
+/* Hub de Bellido Asesoramientos (/bellido-asesoramientos): página propia como /fitness y /educativo, siempre
+   oscura y sin el header del portfolio. Habla la empresa, no la persona.
+   Orden: 01 inicio → ticker → 02 nosotros → 03 método (4 pasos) → 04 servicios → 05 contacto → pie. Lo de debajo
+   de la primera pantalla va en trozos next/dynamic: se arma en el servidor (SEO, sin saltos) pero cada trozo se
+   hidrata aparte; el índice lateral solo existe desde lg y no va en el HTML del servidor.
    MotionConfig "user": con "reducir movimiento" quedan solo los fundidos. */
 const HubIndex = dynamic(() => import("./HubIndex"), { ssr: false });
 const HubAbout = dynamic(() => import("./HubAbout"));

@@ -8,12 +8,9 @@ import { PACKS, formatPrice } from "@/components/educativo/data";
 import { HubEmoji, type HubEmojiName } from "./emoji";
 import { HubReveal, SectionLabel } from "./shared";
 
-/* 04 · Servicios: las dos áreas con lo que incluye cada una (sacado de
-   /fitness y /educativo), el precio «desde» de cada una y su CTA, más los
-   extras (material gratis para la UBA y afiliados) en filas tranquilas.
-   Los precios se calculan con los mismos datos que usan las landings
-   (planes de fitness en el diccionario, packs de educativo en data.ts):
-   si cambia un precio allá, cambia acá. */
+/* 04 · Servicios: las dos áreas con lo que incluye cada una, el precio «desde» y su CTA, más los extras (material
+   gratis para la UBA y afiliados) en filas tranquilas. Los precios salen de los mismos datos que las landings
+   (planes de fitness en el diccionario, packs de educativo en data.ts): si cambian allá, cambian acá. */
 
 const HREF = { fitness: "/fitness", educativo: "/educativo" } as const;
 const SERVICE_EMOJI: Record<"fitness" | "educativo", HubEmojiName> = { fitness: "weightlifter", educativo: "book" };

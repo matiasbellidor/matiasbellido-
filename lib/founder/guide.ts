@@ -2,16 +2,13 @@ import "server-only";
 import type { FounderGuideContent, GuideExample, GuideExperience, GuideRole } from "./types";
 import { SITE_URL } from "@/lib/site";
 
-/* Guía privada «Founder LinkedIn Playbook» (es y en), en cuatro pestañas:
-   la página de Bellido Asesoramientos (con qué postear), la experiencia como
-   Founder, el post del TP de AE2 y el resto del perfil personal. Cada pestaña
-   tiene secciones de color y cada sección, bloques. Este módulo SOLO corre en el servidor:
-   con "server-only", si un componente cliente lo importa el build falla.
-   /bellido-asesoramientos/founder lo manda al navegador recién después de
+/* Guía privada «Founder LinkedIn Playbook» (es y en) en cuatro pestañas: la página de Bellido Asesoramientos (con
+   qué postear), la experiencia como Founder, el post del TP de AE2 y el resto del perfil personal; cada pestaña
+   tiene secciones de color y bloques. Este módulo solo corre en el servidor ("server-only": si un componente
+   cliente lo importa, falla el build) y /bellido-asesoramientos/founder lo manda al navegador recién después de
    verificar la cookie de sesión.
-   Medidas y nombres verificados el 2026-11-26 (fuentes al final). Lo que no
-   se pudo confirmar en una fuente oficial dice «verificá en LinkedIn».
-   El nombre de Matías va siempre completo: Matías Rodrigo Bellido. */
+   Medidas y nombres verificados el 2026-11-26 (fuentes al final); lo que no se pudo confirmar en una fuente
+   oficial dice «verificá en LinkedIn». El nombre va siempre completo: Matías Rodrigo Bellido. */
 
 /* El dominio real del deploy (antes apuntaba a portfoliobellido.vercel.app, que da 404) */
 const SITE = SITE_URL;
@@ -46,15 +43,12 @@ const HEADLINE_EN = "Data Analyst · Actuarial Science student (FCE-UBA) · Pyth
 const TAGLINE_ES = "Coaching fitness y clases particulares. Te armamos un plan a tu medida y te seguimos de cerca en cada paso.";
 const TAGLINE_EN = "Fitness coaching and private tutoring. We build a plan around you and follow you closely every step of the way.";
 
-/* Experiencia, como quedaría en el perfil: Bellido Asesoramientos con sus
-   cargos agrupados (LinkedIn agrupa los de una misma empresa) y el resto, una
-   entrada por empresa. Todo sale del portfolio: entrena clientes desde junio
-   de 2023 (certificaciones IFBB Academy e ISSA), da clases desde abril de 2024
-   (Análisis Matemático, Álgebra Lineal y Estadística Descriptiva para el CBC
-   y primer año de la UBA), coordina el equipo, armó NutriOps (programación
-   lineal con Excel Solver y precios de CABA por web scraping) y mide KPIs
-   semanales. Números que dio Matías: +70 en total, +30 en fitness y +40 en
-   clases. */
+/* Experiencia como quedaría en el perfil: Bellido Asesoramientos con sus cargos agrupados (LinkedIn agrupa los de
+   una misma empresa) y el resto, una entrada por empresa. Todo sale del portfolio: entrena clientes desde junio de
+   2023 (IFBB Academy e ISSA), da clases desde abril de 2024 (Análisis Matemático, Álgebra Lineal y Estadística
+   Descriptiva para el CBC y primer año de la UBA), coordina el equipo, armó NutriOps (programación lineal con
+   Excel Solver y precios de CABA por web scraping) y mide KPIs semanales. Cifras de Matías: +70 en total, +30 en
+   fitness y +40 en clases. */
 const FOUNDER_ES =
   "Fundé Bellido Asesoramientos en 2023 y la dirijo de punta a punta: coaching fitness y clases particulares 1 a 1, con un equipo de profes y entrenadores, un método propio y venta online propia. Más de 70 personas acompañadas desde entonces.\n\nMi rol, en concreto:\n• Dirección y equipo: lidero a los profes y entrenadores y asigno cada caso según el perfil de la persona y lo que necesita.\n• Oferta y precios: armé la oferta de las dos áreas (packs mensuales, planes semanales y clases sueltas) y diseñé el precio por volumen: en el pack de 20 clases, cada clase sale 29 % menos que la suelta.\n• Método: definí el proceso que sigue todo el equipo: diagnóstico inicial, plan a medida en unos 2 días, seguimiento por WhatsApp y ajuste según cómo responde cada persona.\n• Ventas: armé el canal propio, con una página por área, carrito, cobro por Mercado Pago y formulario posterior. La primera charla es gratis y funciona como puerta de entrada.\n• Gestión con datos: fijo objetivos por persona y reviso cada semana el avance y la adherencia para decidir cuándo ajustar un plan.\n• Contenido propio: creo material de estudio gratuito para la UBA (palacios de estudio) que muestra cómo trabajamos antes de que alguien contrate.";
 const DATA_ES =
@@ -259,7 +253,8 @@ const FOUNDERS_EN: GuideExperience = {
   ],
 };
 
-/* Los cargos de Bellido Asesoramientos, en el orden del esquema: Founder, Data Analyst, Personal Trainer y Profesor particular */
+/* Los cargos de Bellido Asesoramientos, en el orden del esquema: Founder, Data Analyst, Personal Trainer y
+   Profesor particular */
 const ROLES_ES = EXPERIENCE_ES.companies[0].roles;
 const ROLES_EN = EXPERIENCE_EN.companies[0].roles;
 

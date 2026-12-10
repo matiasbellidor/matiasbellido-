@@ -20,9 +20,8 @@ const LOGOS: Record<Exclude<GuideCompany["logo"], "none">, StaticImageData> = {
   apolo: apoloLogo,
 };
 
-/* Esquemas de referencia: dónde va cada cosa en el perfil personal y en la
-   página de la empresa. No imitan la interfaz de LinkedIn: es un plano con
-   las piezas reales (la portada y el logo que se descargan) y marcadores
+/* Esquemas de referencia: dónde va cada cosa en el perfil personal y en la página de la empresa. No imitan la
+   interfaz de LinkedIn: son un plano con las piezas reales (portada y logo que se descargan) y marcadores
    numerados que coinciden con la lista de abajo. */
 
 function Marker({ n, className = "" }: { n: number; className?: string }) {
@@ -43,8 +42,8 @@ export function Reference({ data, artworks }: { data: GuideReference; artworks: 
       <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0d121c]">
         <div className="relative">
           {cover && <ArtworkCanvas art={cover} />}
-          {/* Arriba a la izquierda: esa zona de la portada queda libre (en el
-              celular, a la derecha tapaba el texto) */}
+          {/* Arriba a la izquierda: esa zona de la portada queda libre (en el celular, a la derecha tapaba el
+             texto) */}
           <Marker n={1} className="left-3 top-3" />
         </div>
         <div className="relative px-4 pb-5 sm:px-6">
@@ -120,8 +119,8 @@ function skillsLine(skills: string[], [one, many]: [string, string]) {
   return rest > 0 ? `${shown} ${(rest === 1 ? one : many).replace("{n}", String(rest))}` : shown;
 }
 
-/* Duración como la muestra LinkedIn: cuenta el mes de inicio y el de fin
-   (jul. a nov. = 5 meses); sin fin, hasta el mes actual */
+/* Duración como la muestra LinkedIn: cuenta el mes de inicio y el de fin (jul. a nov. = 5 meses); sin fin, hasta
+   el mes actual */
 function months(start: string, end?: string) {
   const [sy, sm] = start.split("-").map(Number);
   const now = new Date();
@@ -151,8 +150,8 @@ function CurrentBadge({ role, label }: { role: GuideRole; label: string }) {
   return role.end ? null : <span className="rounded bg-cyan/10 px-1.5 py-0.5 text-[11px] font-semibold text-cyan">{label}</span>;
 }
 
-/* Lo de abajo de cada cargo: fechas con duración, descripción (dos renglones,
-   como el «…más» de LinkedIn) y aptitudes */
+/* Lo de abajo de cada cargo: fechas con duración, descripción (dos renglones, como el «…más» de LinkedIn) y
+   aptitudes */
 function RoleBody({ role, data, place, marker = false }: { role: GuideRole; data: GuideExperience; place?: string; marker?: boolean }) {
   return (
     <>
@@ -171,10 +170,9 @@ function RoleBody({ role, data, place, marker = false }: { role: GuideRole; data
   );
 }
 
-/* Esquema de la sección Experiencia completa, como quedaría en el perfil.
-   La empresa con varios cargos va una sola vez (logo, tipo de empleo,
-   duración total y lugar) con los cargos adentro, unidos por una línea con
-   un punto por cargo, como LinkedIn los agrupa. Las demás, un cargo cada una. */
+/* Esquema de la sección Experiencia completa. La empresa con varios cargos va una sola vez (logo, tipo de empleo,
+   duración total y lugar) con los cargos adentro, unidos por una línea con un punto por cargo, como los agrupa
+   LinkedIn; las demás, un cargo cada una. */
 export function ExperienceReference({ data }: { data: GuideExperience }) {
   const groupedIndex = data.companies.findIndex((company) => company.roles.length > 1);
   return (

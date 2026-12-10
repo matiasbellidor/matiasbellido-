@@ -7,13 +7,10 @@ import {
   type ReactNode,
   type MouseEvent as ReactMouseEvent,
 } from "react";
-import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
+import { m, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
 
-/* ─────────────────────────────────────────────────────────────
-   Hook: detecta si el dispositivo tiene mouse real.
-   En táctiles (mobile/tablet) no hay hover, así que los efectos
-   magnéticos y de tilt se desactivan solos — cero costo extra.
-   ───────────────────────────────────────────────────────────── */
+/* Hook: detecta si el dispositivo tiene mouse real. En táctiles no hay hover, así que los efectos magnéticos y de
+   tilt se desactivan solos, sin costo extra. */
 export function useHasFinePointer() {
   const [fine, setFine] = useState(false);
 
@@ -28,12 +25,8 @@ export function useHasFinePointer() {
   return fine;
 }
 
-/* ─────────────────────────────────────────────────────────────
-   Componente: envoltorio magnético.
-   El elemento se siente "atraído" por el cursor mientras lo
-   recorrés, y vuelve a su lugar con un spring suave al salir.
-   Uso: <Magnetic strength={0.4}><a ...>...</a></Magnetic>
-   ───────────────────────────────────────────────────────────── */
+/* Envoltorio magnético: el elemento se siente atraído por el cursor mientras lo recorrés y vuelve a su lugar con
+   un spring suave al salir. Uso: <Magnetic strength={0.4}><a ...>...</a></Magnetic> */
 export default function Magnetic({
   children,
   strength = 0.35,
@@ -65,7 +58,7 @@ export default function Magnetic({
   };
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
@@ -73,6 +66,6 @@ export default function Magnetic({
       className={`inline-flex ${className}`}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

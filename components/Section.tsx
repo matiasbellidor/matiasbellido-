@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ReactNode } from "react";
 
 export default function Section({
@@ -23,7 +23,7 @@ export default function Section({
   return (
     <section id={id} className="px-5 sm:px-6 md:px-16 py-14 md:py-16">
       <div className="max-w-7xl mx-auto">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
@@ -41,7 +41,7 @@ export default function Section({
               {subtitle}
             </p>
           )}
-        </motion.div>
+        </m.div>
         {children}
       </div>
     </section>

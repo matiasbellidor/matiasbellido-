@@ -2,16 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, m, useScroll, useSpring } from "framer-motion";
 import { Languages, Menu, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { BrandName, WhatsAppButton } from "@/components/fitness/shared";
 /* El mismo ícono del Header del portfolio y del favicon */
 import logo from "@/app/icon.png";
 
-/* Qué sección de la página corresponde a cada link del menú (en orden).
-   Las que no tienen link propio se suman al anterior: así siempre hay
-   uno marcado mientras se baja. */
+/* Sección de cada link del menú, en orden. Las que no tienen link propio se suman a la anterior: siempre hay uno
+   marcado al bajar. */
 const SECTIONS_BY_LINK: Record<string, string[]> = {
   metodo: ["metodo"],
   "sobre-mi": ["sobre-mi", "problema"],
@@ -20,12 +19,9 @@ const SECTIONS_BY_LINK: Record<string, string[]> = {
   preguntas: ["preguntas", "material", "afiliados", "contacto"],
 };
 
-/* Header flotante de /educativo: el mismo diseño que el de /fitness
-   (FitnessHeader), con su propio menú. Ese componente lee t.fitness.nav y
-   no se puede reusar sin tocarlo, así que acá va la misma estructura.
-   Desktop (lg+): logo, secciones centradas y CTA. Menos de lg: logo, CTA y
-   menú desplegable. Píldora en la sección activa, puntos de progreso y
-   barra de lectura en el borde. */
+/* Header flotante de /educativo: la misma estructura que FitnessHeader, que lee t.fitness.nav y no se puede reusar
+   sin tocarlo. Desktop (lg+): logo, secciones centradas y CTA; menos de lg: logo, CTA y menú. Píldora en la
+   sección activa, puntos de progreso y barra de lectura. */
 export default function EducativoHeader() {
   const { t, lang, setLang } = useLanguage();
   const e = t.educativo;
@@ -103,7 +99,7 @@ export default function EducativoHeader() {
   const stateOf = (i: number) => (i === activeIndex ? "active" : activeIndex > i ? "done" : "next");
 
   return (
-    <motion.header
+    <m.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.3 }}
@@ -133,7 +129,7 @@ export default function EducativoHeader() {
             >
               <Languages className="w-4 h-4 text-cyan lg:max-xl:hidden" aria-hidden="true" />
               <AnimatePresence mode="wait" initial={false}>
-                <motion.span
+                <m.span
                   key={lang}
                   initial={{ opacity: 0, y: -3 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -142,7 +138,7 @@ export default function EducativoHeader() {
                   className="text-xs uppercase font-mono text-fg-soft"
                 >
                   {lang}
-                </motion.span>
+                </m.span>
               </AnimatePresence>
             </button>
             <WhatsAppButton message={e.whatsappMessage} label={nav.cta} size="sm" labelFrom="min400" />
@@ -160,7 +156,7 @@ export default function EducativoHeader() {
           </div>
 
           {/* Progreso de lectura: solo transform (scaleX), sin repintar */}
-          <motion.span
+          <m.span
             aria-hidden="true"
             style={{ scaleX: progress }}
             className="pointer-events-none absolute left-4 right-4 bottom-0 h-0.5 origin-left rounded-full bg-gradient-to-r from-cyan to-electric"
@@ -169,7 +165,7 @@ export default function EducativoHeader() {
 
         <AnimatePresence>
           {open && (
-            <motion.nav
+            <m.nav
               id="educativo-menu"
               aria-label={nav.sections}
               initial={{ opacity: 0, y: -8, scale: 0.98 }}
@@ -195,11 +191,11 @@ export default function EducativoHeader() {
                   </button>
                 </li>
               </ul>
-            </motion.nav>
+            </m.nav>
           )}
         </AnimatePresence>
       </div>
-    </motion.header>
+    </m.header>
   );
 }
 
@@ -229,7 +225,7 @@ function NavLink({
       } font-medium ${isActive ? "text-fg" : state === "done" ? "text-fg-soft hover:text-fg" : "text-fg-muted hover:text-fg"}`}
     >
       {isActive && (
-        <motion.span
+        <m.span
           layoutId={layoutId}
           transition={{ type: "spring", stiffness: 420, damping: 36 }}
           className="absolute inset-0 rounded-full bg-cyan/15 border border-cyan/30 shadow-[inset_0_1px_0_rgb(255_255_255/0.3)]"

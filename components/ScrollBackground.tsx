@@ -2,14 +2,11 @@
 
 import { useEffect, useRef } from "react";
 
-/* Color de fondo interpolado con el scroll:
-   dark:  Midnight Blue → Deep Indigo → Charcoal Black
-   light: blanco → Ice Blue → Pearl Grey
-   El progreso sale de document.scrollingElement (no de useScroll, que se
-   queda en 0 si scrollea un contenedor interno). Listener passive + rAF, el
-   color se escribe directo en el DOM (sin re-renders), un MutationObserver
-   repinta al cambiar de tema y el recorrido máximo se mide solo cuando
-   cambia el tamaño (leer scrollHeight en cada cuadro forzaba un layout). */
+/* Color de fondo interpolado con el scroll: dark Midnight Blue → Deep Indigo → Charcoal Black; light blanco → Ice
+   Blue → Pearl Grey. El progreso sale de document.scrollingElement (useScroll se queda en 0 si scrollea un
+   contenedor interno). Listener passive + rAF, color escrito directo en el DOM (sin re-renders), un
+   MutationObserver repinta al cambiar de tema y el recorrido máximo se mide solo cuando cambia el tamaño (leer
+   scrollHeight en cada cuadro forzaba un layout). */
 
 type RGB = [number, number, number];
 

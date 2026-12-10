@@ -38,9 +38,8 @@ export function ArtworkCanvas({ art, className = "", onReady }: { art: GuideArtw
   );
 }
 
-/* Tarjeta de una pieza: vista previa, medida, botón de descarga, nota y, en
-   los posts, el texto para publicar con su botón de copiar. El logo es chico:
-   desde sm va en fila (vista previa a la izquierda, datos a la derecha). */
+/* Tarjeta de una pieza: vista previa, medida, botón de descarga, nota y, en los posts, el texto para publicar con
+   su botón de copiar. El logo es chico: desde sm va en fila (vista previa a la izquierda, datos a la derecha). */
 export function ArtworkCard({ art, ui }: { art: GuideArtwork; ui: Ui }) {
   const [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null);
   const [w, h] = ARTWORK_SIZE[art.kind];

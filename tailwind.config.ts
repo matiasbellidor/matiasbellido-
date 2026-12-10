@@ -10,8 +10,8 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        /* Variables que cambian con el tema (dark: cyan/azul, light: verde).
-           rgb(var / <alpha>) para que funcionen text-cyan/30, bg-electric/10… */
+        /* Variables que cambian con el tema (dark: cyan/azul, light: verde). rgb(var / <alpha>) para que funcionen
+           text-cyan/30, bg-electric/10… */
         electric: "rgb(var(--accent-electric) / <alpha-value>)",
         cyan: "rgb(var(--accent-cyan) / <alpha-value>)",
       },
@@ -26,8 +26,8 @@ const config: Config = {
     },
   },
   plugins: [
-    /* can-hover: solo con mouse. En el celular un toque deja el :hover
-       pegado (zoom, brillo). Uso: can-hover:hover:shadow-glow */
+    /* can-hover: solo con mouse. En el celular un toque deja el :hover pegado (zoom, brillo). Uso:
+       can-hover:hover:shadow-glow */
     plugin(({ addVariant }) => {
       addVariant("can-hover", "@media (hover: hover) and (pointer: fine)");
     }),

@@ -4,11 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
-/* Ticker con las palabras clave de las dos áreas (sacadas de /fitness y
-   /educativo). Se mueve solo, así que tiene botón de pausa (WCAG 2.2.2), se
-   frena fuera de pantalla y, con el mouse encima, va más lento sin saltar
-   (updatePlaybackRate). Con "reducir movimiento" es una lista quieta.
-   Solo la primera copia es accesible; la segunda va aria-hidden. */
+/* Ticker con las palabras clave de las dos áreas. Se mueve solo, así que tiene botón de pausa (WCAG 2.2.2), se
+   frena fuera de pantalla y con el mouse encima va más lento sin saltar (updatePlaybackRate); con "reducir
+   movimiento" es una lista quieta. Solo la primera copia es accesible: la segunda va aria-hidden. */
 export default function HubMarquee() {
   const { t } = useLanguage();
   const m = t.hub.marquee;

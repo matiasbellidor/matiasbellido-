@@ -1,25 +1,15 @@
 import IntroGate from "./IntroGate";
 import { PARTICLES } from "./bellidoIntroParticles";
 
-/* Intro de la raíz: el logo del diseño v5 armado en capas, con animación solo de CSS (.bintro en
-   globals.css, 2,2 s). Componente de servidor: el dibujo viene entero en el HTML inicial y no
-   viaja en el JS del navegador.
-
-   Capas, en el mismo escenario de 1200 × 560 (cada SVG con ese viewBox, uno encima del otro):
-     fondo        el azul, el resplandor cian, la grilla y la viñeta los pinta el overlay (CSS), sin
-                  imagen: no hay rectángulo visible. Es lo único que se ve mientras espera
-     .bintro__fg  todo lo de adelante, ya pintado mientras espera (opacity 0) para que el primer
-                  cuadro animado no tenga que pintar nada:
-       1 atrás      los dos aros y la mitad de atrás de la órbita punteada
-       2 B          public/bellido-b.webp como fondo CSS (solo se descarga con html.bi), con su sombra
-       3 adelante   la mitad de adelante de la órbita, que pasa por encima de la B
-       4 destello   la media luna, sus partículas y el satélite: da una vuelta completa alrededor del
-                    aro (rota el SVG entero, así el blur fijo no se recalcula en cada cuadro)
-       5 nombre     BELLIDO / MATÍAS en Montserrat, texto real
-
-   No hay ningún script en el medio del dibujo: uno ahí frenaba el parser hasta que llegaba el CSS y
-   el primer cuadro salía con la mitad de las capas. Todo lo maneja el script del <head>
-   (app/layout.tsx): precarga la B y Montserrat, y arranca la secuencia. */
+/* Intro de la raíz: el logo del diseño v5 en capas, solo CSS (.bintro en globals.css, 2,2 s). Componente de
+   servidor: el dibujo viene en el HTML inicial y no viaja en el JS.
+   Capas sobre un escenario de 1200 × 560 (un SVG por capa con ese viewBox). El fondo (azul, resplandor, grilla y
+   viñeta) lo pinta el overlay por CSS. .bintro__fg agrupa lo de adelante, ya dibujado en opacity 0 para que el
+   primer cuadro animado no pinte nada: aros y mitad trasera de la órbita, la B (public/bellido-b.webp), la mitad
+   delantera de la órbita, el destello (media luna, partículas y satélite; rota el SVG entero para no recalcular el
+   blur) y el nombre en Montserrat.
+   Sin script en medio del dibujo (frenaba el parser hasta que llegaba el CSS): la precarga y el arranque los
+   maneja el script del <head> en app/layout.tsx. */
 export default function BellidoIntro() {
   return (
     <IntroGate>

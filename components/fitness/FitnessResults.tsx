@@ -8,19 +8,13 @@ import { Emoji } from "./emoji";
 import { useLanguage } from "@/context/LanguageContext";
 import { Reveal, SectionHeading, type FitnessAssets } from "./shared";
 
-/* Resultados: comparadores antes/después, centrados.
-   La barra se mueve sola (centro → derecha → izquierda → centro, con una
-   pausa) mientras el comparador está en pantalla. Mientras la persona la
-   sostiene con el dedo o el mouse, la barra sigue al puntero; al soltarla
-   vuelve suave al recorrido desde donde quedó (nunca queda quieta para
-   siempre). Con el teclado (flechas) queda donde la
-   dejan hasta que el foco sale de la manija.
-   Rendimiento: todo se mueve con transform (la foto de "antes" se recorta
-   con dos traslaciones opuestas), así que no se repinta la foto. El
-   recorrido automático son animaciones de la Web Animations API (corren en
-   el compositor, sin JS por cuadro); al arrastrar o con el teclado, la
-   posición es una variable CSS (--pos) que se escribe sin re-render.
-   Con "reducir movimiento", la barra queda quieta en el medio. */
+/* Resultados: comparadores antes/después, centrados. La barra se mueve sola (centro → derecha → izquierda →
+   centro, con una pausa) mientras el comparador está en pantalla; si alguien la sostiene sigue al puntero y al
+   soltarla vuelve suave al recorrido desde donde quedó. Con el teclado (flechas) queda donde la dejan hasta que el
+   foco sale de la manija. Con "reducir movimiento" queda quieta en el medio.
+   Rendimiento: todo se mueve con transform (la foto de "antes" se recorta con dos traslaciones opuestas), así que
+   no se repinta. El recorrido automático son animaciones de la Web Animations API (en el compositor, sin JS por
+   cuadro); al arrastrar o con el teclado, la posición es una variable CSS (--pos) que se escribe sin re-render. */
 
 /* Recorrido automático: [momento del ciclo 0–1, posición %] */
 const SWEEP: [number, number][] = [
@@ -35,23 +29,15 @@ const SWEEP_MS = 6500;
 /* Al soltar la barra, vuelve al recorrido en hasta 0,7 s (proporcional a la distancia) */
 const GLIDE_MS = 700;
 
-/* Encuadre de las fotos de cada cliente: sin cara, con el torso. Como el repo
-   es público, las caras se cortan en el ARCHIVO (los originales no se suben).
-   Todas se muestran con la foto entera salvo las de FRAMING, que fijan qué
-   franja se ve, de arriba (`start`, 0–1) a abajo (`end`) de la foto YA
-   cortada, por separado para el antes y el después: así se alinean dos fotos
-   sacadas a distinta distancia (cliente 4: todo el pecho y todo el abdomen,
-   de las clavículas al elástico). Un cliente nuevo cae en SAFE_FRAMING (zoom
-   de seguridad: oculta el 18 % de arriba), por si sube fotos sin cortar.
-   La cuenta supone fotos más anchas que el marco 4:5 (se ajustan al alto);
-   con una más angosta, revisarla en una captura.
-   `x` (opcional, 0–100): qué parte del ancho se ve (object-position
-   horizontal; por defecto 50, el centro). Cliente 1: en el "antes" el
-   torso está a la izquierda de la foto (línea media al 35 % del ancho) y
-   con el centro quedaba corrido, con el marco del espejo a la derecha;
-   con x = 0 queda centrado como el "después". Sin
-   zoom: las dos fotos ya tienen la misma escala y agrandar una exageraría
-   el cambio. */
+/* Encuadre de las fotos de cada cliente: sin cara, con el torso. Como el repo es público, las caras se cortan en
+   el archivo (los originales no se suben). Se muestran enteras salvo las de FRAMING, que fijan qué franja se ve,
+   de arriba (start, 0–1) a abajo (end) de la foto ya cortada, por separado para el antes y el después, para
+   alinear fotos sacadas a distinta distancia. Un cliente nuevo cae en SAFE_FRAMING (oculta el 18 % de arriba) por
+   si sube fotos sin cortar. La cuenta supone fotos más anchas que el marco 4:5; con una más angosta, revisarla en
+   una captura. x (opcional, 0–100): qué parte del ancho se ve (object-position horizontal, 50 por defecto).
+   Cliente 1: en el "antes" el torso está a la izquierda (línea media al 35 % del ancho), así que x = 0 lo centra
+   como el "después".
+   Sin zoom: las dos fotos ya tienen la misma escala y agrandar una exageraría el cambio. */
 const PRE_CROPPED_CLIENTS = new Set([1, 2, 3]);
 type Framing = { start: number; end: number; x?: number };
 type ClientFraming = { before: Framing; after: Framing };
@@ -69,9 +55,8 @@ const framingFor = (n: number): ClientFraming | null => (FRAMING[n] ?? (PRE_CROP
    Web Animations API: es la curva estándar "easeInOutSine" */
 const EASE_IN_OUT_SINE = "cubic-bezier(0.37, 0, 0.63, 1)";
 
-/* Las tres capas que dependen de la posición de la barra (p, 0–100), en el
-   orden [recorte de "antes", foto de "antes", barra + manija]. Son las mismas
-   cuentas que los transform con var(--pos) del JSX. */
+/* Las tres capas que dependen de la posición de la barra (p, 0–100), en el orden [recorte de "antes", foto de
+   "antes", barra + manija]. Son las mismas cuentas que los transform con var(--pos) del JSX. */
 const layerTransforms = (p: number) => [`translateX(${p - 100}%)`, `translateX(${100 - p}%)`, `translateX(${p - 50}%)`];
 
 function sweepAt(t: number) {
@@ -90,8 +75,8 @@ export default function FitnessResults({ clients }: { clients: FitnessAssets["cl
   const { t } = useLanguage();
   const r = t.fitness.results;
 
-  /* La sección no usa FitnessSection: el carrusel va de borde a borde de
-     la pantalla y el texto, en la columna de siempre. */
+  /* La sección no usa FitnessSection: el carrusel va de borde a borde de la pantalla y el texto, en la columna de
+     siempre. */
   return (
     <section id="resultados" className="py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 md:px-16">
@@ -112,22 +97,16 @@ export default function FitnessResults({ clients }: { clients: FitnessAssets["cl
   );
 }
 
-/* Carrusel como el de Vibear (.marquee): los comparadores corren solos de
-   derecha a izquierda en loop. La lista está dos veces, así que -50 % cae
-   donde empezó; cada "copia" se repite hasta pasar los 1800 px para que
-   nunca quede un hueco. Con el mouse encima NO se frena: sigue más lento
-   (HOVER_RATE), con
-   updatePlaybackRate, que cambia la velocidad sin saltar de posición. Se
-   frena (pausa) mientras un dedo o el mouse aprietan una tarjeta (para
-   arrastrar la barra sin que se corra; al soltar sigue en el acto), con el
-   foco de TECLADO adentro y fuera de pantalla; hay un botón de pausa
-   (WCAG 2.2.2).
-   Ojo: tocar la manija con el dedo también le da foco, y en el celular ese
-   foco no se va nunca; por eso el foco que llega justo después de un toque
-   o clic NO pausa (antes el carrusel quedaba frenado para siempre).
-   Con "reducir movimiento" no se mueve: es una fila que se desliza con el
-   dedo. Solo el primer juego es accesible: el resto está aria-hidden y sin
-   foco. Las animaciones están en fitness.css. */
+/* Carrusel como el de Vibear (.marquee): los comparadores corren solos de derecha a izquierda en loop. La lista
+   está dos veces, así que -50 % cae donde empezó; cada copia se repite hasta pasar los 1800 px para que no quede
+   un hueco. Con el mouse encima no se frena: sigue más lento (HOVER_RATE) con updatePlaybackRate, que cambia la
+   velocidad sin saltar. Se pausa mientras un dedo o el mouse aprietan una tarjeta (para arrastrar la barra; al
+   soltar sigue en el acto), con el foco de teclado adentro y fuera de pantalla; hay un botón de pausa (WCAG
+   2.2.2).
+   Ojo: tocar la manija con el dedo también le da foco y en el celular ese foco no se va; por eso el foco que llega
+   justo después de un toque o clic no pausa. Con "reducir movimiento" no se mueve: es una fila que se desliza con
+   el dedo. Solo el primer juego es accesible; el resto va aria-hidden y sin foco. Las animaciones están en
+   fitness.css. */
 const CARD_PX = 364; // 340 de tarjeta + 24 de separación (desde md)
 const MIN_COPY_PX = 1800;
 const SPEED_PX_S = 55;
@@ -294,8 +273,8 @@ function BeforeAfter({
   const innerRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const pos = useRef(50);
-  /* Momento del recorrido (0–1) donde va la barra: al volver del arrastre, de
-     fuera de pantalla o del teclado, sigue desde acá en vez de saltar */
+  /* Momento del recorrido (0–1) donde va la barra: al volver del arrastre, de fuera de pantalla o del teclado,
+     sigue desde acá en vez de saltar */
   const cycle = useRef(phase % 1);
   /* Animaciones del recorrido automático que están corriendo (Web Animations
      API, en el compositor): las del deslizamiento inicial o las del ciclo */
@@ -308,8 +287,8 @@ function BeforeAfter({
   const [held, setHeld] = useState(false);
   const [keyboard, setKeyboard] = useState(false);
 
-  /* Último valor anunciado: no se toca el atributo si el número no cambió, y
-     nunca en las copias decorativas (no son un slider) */
+  /* Último valor anunciado: no se toca el atributo si el número no cambió, y nunca en las copias decorativas (no
+     son un slider) */
   const announced = useRef(50);
   const apply = useCallback(
     (p: number) => {
@@ -325,9 +304,8 @@ function BeforeAfter({
     [decorative],
   );
 
-  /* Corta el recorrido automático y deja la barra exactamente donde estaba:
-     lee la posición real de la capa de la barra (la animación corre en el
-     compositor, así que JS no la conoce) y la pasa a --pos antes de cancelar. */
+  /* Corta el recorrido automático y deja la barra donde estaba: lee la posición real de la capa de la barra (la
+     animación corre en el compositor y JS no la conoce) y la pasa a --pos antes de cancelar. */
   const stopSweep = useCallback(() => {
     if (!anims.current.length) return;
     const bar = barRef.current;
@@ -344,12 +322,10 @@ function BeforeAfter({
     sweeping.current = false;
   }, [apply]);
 
-  /* Recorrido automático: con el carrusel en pantalla, sin "reducir
-     movimiento" y mientras nadie la sostiene ni la maneja con el teclado. Al
-     (re)empezar se desliza desde donde está la barra hasta su punto del
-     recorrido y sigue desde ahí: nunca salta. Son animaciones de transform de
-     la Web Animations API: corren en el compositor, así 16 comparadores no
-     ocupan el hilo principal con la página quieta. */
+  /* Recorrido automático: con el carrusel en pantalla, sin "reducir movimiento" y mientras nadie la sostiene ni la
+     maneja con el teclado. Al (re)empezar se desliza desde donde está la barra hasta su punto del recorrido, sin
+     saltar. Son animaciones de transform de la Web Animations API en el compositor: 16 comparadores no ocupan el
+     hilo principal con la página quieta. */
   useEffect(() => {
     if (held || keyboard || reduced || !active) return;
     const layers = [clipRef.current, innerRef.current, barRef.current];
@@ -430,9 +406,9 @@ function BeforeAfter({
     apply(next);
   };
 
-  /* Al enfocar la manija, aria-valuenow pasa a ser la posición real: durante el
-     recorrido automático no se actualiza (corre en el compositor), y un lector de
-     pantalla leería un valor viejo. Una sola lectura, no detiene el recorrido. */
+  /* Al enfocar la manija, aria-valuenow pasa a la posición real: durante el recorrido automático no se actualiza
+     (corre en el compositor) y un lector de pantalla leería un valor viejo. Una sola lectura, no detiene el
+     recorrido. */
   const onKnobFocus = () => {
     const bar = barRef.current;
     if (!bar || !bar.offsetWidth || !anims.current.length) return;
@@ -462,9 +438,8 @@ function BeforeAfter({
       {/* Después: la foto de base */}
       <Photo src={after} alt={altAfter} pending={pending} framing={framing?.after ?? null} />
 
-      {/* Antes: misma foto recortada a la izquierda de la barra. El marco se
-          corre a la izquierda y la foto, lo mismo a la derecha: queda quieta
-          y solo cambia cuánto se ve (todo con transform). */}
+      {/* Antes: la misma foto recortada a la izquierda de la barra. El marco se corre a la izquierda y la foto, lo
+         mismo a la derecha: queda quieta y solo cambia cuánto se ve (todo con transform). */}
       <div ref={clipRef} className="absolute inset-0 overflow-hidden" style={{ transform: "translateX(calc((var(--pos) - 100) * 1%))" }}>
         <div ref={innerRef} className="absolute inset-0" style={{ transform: "translateX(calc((100 - var(--pos)) * 1%))" }}>
           <Photo src={before} alt={altBefore} pending={pending} framing={framing?.before ?? null} />
@@ -477,8 +452,8 @@ function BeforeAfter({
       <span className="pointer-events-none absolute top-3 right-3 z-10 px-3 py-1 rounded-full bg-electric text-white text-[11px] font-semibold uppercase tracking-wider">
         {afterLabel}
       </span>
-      {/* Tiempo del cambio, abajo al centro, por encima de la barra (z-30) para
-          que la línea no lo corte. pointer-events-none: no tapa el arrastre */}
+      {/* Tiempo del cambio, abajo al centro, por encima de la barra (z-30) para que la línea no lo corte.
+         pointer-events-none: no tapa el arrastre */}
       {caption && (
         <span
           aria-hidden="true"
@@ -517,9 +492,8 @@ function Photo({ src, alt, pending, framing }: { src: string | null; alt: string
       </div>
     );
   }
-  /* Zoom = 1 / alto de la franja. El origen del zoom (y0) es el punto que
-     queda quieto: con y0 = start / (1 − 1/zoom), lo que se ve empieza justo
-     en `start`. SAFE (18–100 %) da zoom 1,22 con origen abajo. */
+  /* Zoom = 1 / alto de la franja. El origen del zoom (y0) es el punto que queda quieto: con y0 = start / (1 −
+     1/zoom), lo que se ve empieza justo en start. SAFE (18–100 %) da zoom 1,22 con origen abajo. */
   const zoom = framing ? 1 / (framing.end - framing.start) : 1;
   const originY = framing && zoom > 1 ? (framing.start / (1 - 1 / zoom)) * 100 : 50;
   return (

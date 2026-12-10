@@ -7,8 +7,8 @@ import { BrandName } from "@/components/fitness/shared";
 import FounderLock from "@/components/founder-lock/FounderLock";
 import logo from "@/app/icon.png";
 
-/* Pie del hub: marca, links a las dos landings y al portfolio, y ©. En el
-   celular va centrado sobre un eje; desde md, en bloques a los lados. */
+/* Pie del hub: marca, links a las dos landings y al portfolio, y ©. En el celular va centrado sobre un eje; desde
+   md, en bloques a los lados. */
 export default function HubFooter() {
   const { t } = useLanguage();
   const f = t.hub.footer;

@@ -1,26 +1,16 @@
-/* ═════════════════════════════════════════════════════════════
-   /fitness — material Liquid Glass y piezas propias de la landing
+/* Material Liquid Glass y piezas propias de /fitness. Tres superficies: .liquid-glass solo para elementos
+   funcionales (header y su menú, selector y tarjetas de planes), .liquid-cta para el botón principal (el único
+   color de acción) y .fit-surface para todo lo demás (plano, sin desenfoque, así el vidrio marca qué se puede
+   tocar).
+   Es una aproximación en CSS (blur + saturación + luz superior + reflejo especular + sombra suave); sin filtros
+   SVG de refracción, que solo andan en Chromium y cuestan caro al scrollear. Usa los tokens del tema
+   (globals.css), claro y oscuro. */
 
-   Tres superficies, cada una con un trabajo:
-   - .liquid-glass → SOLO elementos funcionales: header y su menú,
-     selector de planes y tarjetas de planes.
-   - .liquid-cta   → botón principal (el único color de acción).
-   - .fit-surface  → todo lo demás: plano, sin desenfoque, para que
-     el vidrio marque qué se puede tocar.
-   Aproximación en CSS (blur + saturación + luz superior interna +
-   reflejo especular + sombra suave). Sin filtros SVG de refracción:
-   solo andan en Chromium y cuestan caro al scrollear.
-   Todo usa los tokens del tema (globals.css): claro y oscuro.
-   ═════════════════════════════════════════════════════════════ */
-
-/* Tipografía de marca: Cinzel, capitales romanas como el logo de Bellido
-   Asesoramientos. Solo para "BELLIDO", nunca para texto corrido.
-   Cinzel © Natanael Gama, SIL Open Font License 1.1. Fuente variable: un
-   archivo cubre del 400 al 900. Se sirve desde public/fitness/fonts con un
-   nombre FIJO: con next/font el nombre lleva un hash, y si el .next del dev
-   se desincroniza, el HTML y el CSS quedan con hashes
-   distintos y "BELLIDO" sale en otra fuente. Así no depende de eso.
-   El archivo latin se precarga en app/fitness/layout.tsx. */
+/* Cinzel (© Natanael Gama, SIL OFL 1.1), capitales romanas como el logo de Bellido Asesoramientos: solo para
+   "BELLIDO", nunca texto corrido. Fuente variable (un archivo cubre 400 a 900) servida desde public/fitness/fonts
+   con nombre fijo: con next/font el nombre lleva un hash y, si el .next del dev se desincroniza, el HTML y el CSS
+   quedan con hashes distintos y "BELLIDO" sale en otra fuente. El archivo latin se precarga en
+   app/fitness/layout.tsx. */
 @font-face {
   font-family: "Bellido Cinzel";
   font-style: normal;
@@ -57,15 +47,14 @@
     #06080c;
 }
 
-/* Posición por defecto con especificidad 0 (:where): este archivo carga
-   después de Tailwind, y un `.liquid-glass { position: relative }` común
-   pisaba `fixed`/`absolute` (el carrito flotante y su panel quedaban en el
-   flujo de la página). Así cualquier utilidad de posición gana. */
+/* Posición por defecto con especificidad 0 (:where): este archivo carga después de Tailwind y un .liquid-glass {
+   position: relative } común pisaba fixed/absolute (el carrito flotante y su panel quedaban en el flujo de la
+   página). Así cualquier utilidad de posición gana. */
 :where(.liquid-glass, .liquid-cta) {
   position: relative;
 }
 
-/* ── Vidrio ── */
+/* Vidrio */
 .liquid-glass {
   isolation: isolate;
   /* Tinte de base: el texto encima siempre tiene contraste, aunque
@@ -100,9 +89,8 @@
   }
 }
 
-/* ── Botón principal: vidrio teñido con el color de acción ──
-   El brillo superior se apaga antes de la mitad del alto, así el
-   texto blanco queda sobre el color pleno (contraste AA). */
+/* Botón principal: vidrio teñido con el color de acción. El brillo superior se apaga antes de la mitad del alto,
+   así el texto blanco queda sobre el color pleno (contraste AA). */
 .liquid-cta {
   isolation: isolate;
   overflow: hidden;
@@ -154,19 +142,16 @@
   outline-offset: 3px;
 }
 
-/* ── Superficie plana (el resto de la página) ── */
+/* Superficie plana (el resto de la página). */
 .fit-surface {
   background: rgb(var(--accent-cyan) / 0.035);
   border: 1px solid rgb(var(--accent-cyan) / 0.14);
 }
 
-/* ── Carrusel de resultados (mismo mecanismo que el .marquee de Vibear) ──
-   La lista va dos veces dentro de la pista: al llegar a -50 % está donde
-   empezó. Con el mouse encima va más lento (updatePlaybackRate desde
-   FitnessResults.tsx, no se frena). Se pausa con data-playing="false"
-   (tarjeta apretada con el dedo o el mouse, foco de teclado, fuera de
-   pantalla o el botón de pausa). Con "reducir movimiento" no hay
-   animación: es una fila que se desliza con el dedo y solo se ve el primer juego. */
+/* Carrusel de resultados (mismo mecanismo que .marquee de Vibear): la lista va dos veces y al llegar a -50 % está
+   donde empezó. Con el mouse encima va más lento (updatePlaybackRate desde FitnessResults.tsx) sin frenarse; se
+   pausa con data-playing="false" (tarjeta apretada, foco de teclado, fuera de pantalla o botón de pausa). Con
+   "reducir movimiento" no hay animación: es una fila que se desliza con el dedo y solo se ve el primer juego. */
 .fit-marquee-wrap {
   overflow-x: hidden;
 }

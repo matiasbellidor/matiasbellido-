@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Check, Copy, Minus, Plus, ShoppingCart, Trash2, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { MERCADO_PAGO, WhatsAppButton } from "@/components/fitness/shared";
@@ -14,13 +14,10 @@ const STEPS: CartStep[] = ["cart", "pay", "done"];
 /* Reemplaza {llave} del texto por su valor (con función: un "$&" no se interpreta) */
 const fill = (template: string, vars: Record<string, string>) => template.replace(/\{(\w+)\}/g, (m, key: string) => vars[key] ?? m);
 
-/* Botón flotante del carrito y panel de compra: el mismo de /fitness
-   (FitnessCart), con el catálogo de clases. Stepper de 3 pasos (Carrito →
-   Pago → Formulario). El pago es una transferencia por Mercado Pago a la
-   cuenta de Matías (los mismos datos de /fitness: link, QR, alias y CVU).
-   No hay confirmación automática: el último paso pide el formulario o el
-   comprobante por WhatsApp. Mobile: hoja desde abajo. Desktop: panel a la
-   derecha. */
+/* Botón flotante del carrito y panel de compra: el de /fitness (FitnessCart) con el catálogo de clases. Stepper de
+   3 pasos (Carrito → Pago → Formulario). El pago es una transferencia por Mercado Pago a la cuenta de Matías
+   (mismos datos que /fitness); no hay confirmación automática: el último paso pide el formulario o el comprobante
+   por WhatsApp. Hoja desde abajo en mobile, panel a la derecha en desktop. */
 export default function EducativoCart() {
   const { t, lang } = useLanguage();
   const c = t.educativo.cart;
@@ -56,11 +53,11 @@ export default function EducativoCart() {
 
   return (
     <>
-      {/* Siempre a la vista, abajo a la derecha (pedido de Matías): con algo
-          adentro muestra cantidad y total; vacío, dice "Vacío" */}
+      {/* Siempre a la vista, abajo a la derecha (pedido de Matías): con algo adentro muestra cantidad y total;
+         vacío, dice "Vacío" */}
       <AnimatePresence>
         {!cart.isOpen && (
-          <motion.button
+          <m.button
             type="button"
             onClick={cart.open}
             initial={{ opacity: 0, y: 24, scale: 0.9 }}
@@ -73,14 +70,14 @@ export default function EducativoCart() {
             <span className="relative">
               <ShoppingCart className="w-6 h-6 text-cyan" aria-hidden="true" />
               {cart.count > 0 && (
-                <motion.span
+                <m.span
                   key={cart.count}
                   initial={{ scale: 1.6 }}
                   animate={{ scale: 1 }}
                   className="absolute -top-2 -right-3 grid min-w-5 h-5 place-items-center rounded-full bg-electric px-1 text-[11px] font-bold text-white"
                 >
                   {cart.count}
-                </motion.span>
+                </m.span>
               )}
             </span>
             {cart.count > 0 ? (
@@ -88,15 +85,15 @@ export default function EducativoCart() {
             ) : (
               <span className="text-sm font-medium text-fg-soft">{c.emptyShort}</span>
             )}
-          </motion.button>
+          </m.button>
         )}
       </AnimatePresence>
 
       <AnimatePresence>
         {cart.isOpen && (
-          <motion.div className="fixed inset-0 z-[60]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+          <m.div className="fixed inset-0 z-[60]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
             <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={cart.close} aria-hidden="true" />
-            <motion.div
+            <m.div
               role="dialog"
               aria-modal="true"
               aria-labelledby="edu-cart-title"
@@ -214,16 +211,15 @@ export default function EducativoCart() {
                   </div>
                 </div>
               )}
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>
   );
 }
 
-/* Paso 1: lo que hay en el carrito. "Quitar" en rojo (acción destructiva);
-   la clase suelta tiene − / +. */
+/* Paso 1: lo que hay en el carrito. "Quitar" en rojo (acción destructiva); la clase suelta tiene − / +. */
 function CartItems() {
   const { t, lang } = useLanguage();
   const c = t.educativo.cart;
@@ -310,9 +306,8 @@ function CartItems() {
   );
 }
 
-/* Código de descuento: campo + "Aplicar" en la misma píldora. El error va
-   al lado del campo (borde rojo + mensaje con role="alert"). Aplicado,
-   muestra el código, para qué vale y "Quitar" (rojo: acción destructiva). */
+/* Código de descuento: campo + "Aplicar" en la misma píldora; el error va al lado (borde rojo + role="alert").
+   Aplicado, muestra el código, para qué vale y "Quitar" (rojo: acción destructiva). */
 function CodeBox() {
   const { t } = useLanguage();
   const c = t.educativo.cart;

@@ -1,17 +1,15 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useInView, useReducedMotion } from "framer-motion";
 import { Check, Minus } from "lucide-react";
 import { Emoji } from "./emoji";
 import { useLanguage } from "@/context/LanguageContext";
 import { EASE, FitnessSection, Reveal, SectionHeading, WhatsAppButton, formatARS } from "./shared";
 import { AddToCartButton } from "./cart";
 
-/* Resalte de la bajada ("Hay dos formas de trabajar conmigo…"). El copy
-   marca **lo principal** y __las dos opciones__; acá se dibuja, sobrio:
-   lo principal en blanco y negrita con un subrayado celeste fino; las
-   opciones, solo en negrita blanca. El resto del párrafo queda en gris. */
+/* Resalte de la bajada: el copy marca **lo principal** y __las dos opciones__. Lo principal va en blanco y negrita
+   con un subrayado celeste fino; las opciones, en negrita blanca; el resto del párrafo en gris. */
 function HighlightedIntro({ text }: { text: string }) {
   return (
     <>
@@ -32,11 +30,9 @@ function HighlightedIntro({ text }: { text: string }) {
   );
 }
 
-/* Invitación a mirar la pestaña que todavía no está elegida (Planes
-   online): un solo anillo celeste suave que se expande y se desvanece
-   cada ~3 s. Solo transform y opacity. Se detiene cuando la pestaña ya
-   está elegida, cuando la sección sale de la pantalla (useInView) y con
-   "reducir movimiento" (queda un borde fijo tenue). aria-hidden. */
+/* Invitación a mirar la pestaña que todavía no está elegida (Planes online): un anillo celeste suave que se
+   expande y se desvanece cada ~3 s, solo transform y opacity. Se detiene con la pestaña elegida, con la sección
+   fuera de pantalla (useInView) y con "reducir movimiento" (queda un borde fijo tenue). aria-hidden. */
 function TabInvite({ active }: { active: boolean }) {
   const reduced = !!useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
@@ -44,9 +40,11 @@ function TabInvite({ active }: { active: boolean }) {
   const loop = active && inView && !reduced;
   return (
     <span ref={ref} aria-hidden className="pointer-events-none absolute inset-0">
-      {active && reduced && <span className="absolute inset-0 rounded-3xl border border-cyan/40" />}
+      {/* Con "reducir movimiento" lo decide el CSS: con useReducedMotion el servidor dibujaba otra cosa que el
+         cliente y React descartaba todo el HTML de la página. */}
+      {active && <span className="absolute inset-0 hidden rounded-3xl border border-cyan/40 motion-reduce:block" />}
       {loop && (
-        <motion.span
+        <m.span
           className="absolute inset-0 rounded-3xl border border-cyan"
           initial={{ opacity: 0, scale: 1 }}
           animate={{ opacity: [0, 0.8, 0], scale: [1, 1, 1.14] }}
@@ -57,12 +55,10 @@ function TabInvite({ active }: { active: boolean }) {
   );
 }
 
-/* Servicios del PDF. Para no mostrar 8 tarjetas de golpe, un selector de
-   dos opciones del MISMO ancho (Packs / Planes) en Liquid Glass; las
-   tarjetas, también en vidrio, tienen todas el mismo ancho (grilla de
-   columnas iguales: con 5 planes quedan 3 + 2, sin estirar ninguna).
-   Sin "recomendado": el PDF no marca ninguno. Presencial 1 a 1 va aparte
-   porque el PDF no detalla qué incluye. */
+/* Servicios del PDF. Para no mostrar 8 tarjetas de golpe, un selector de dos opciones del mismo ancho (Packs /
+   Planes) en Liquid Glass; las tarjetas, también en vidrio, tienen todas el mismo ancho (columnas iguales: con 5
+   planes quedan 3 + 2, sin estirar ninguna). Sin "recomendado": el PDF no marca ninguno. Presencial 1 a 1 va
+   aparte porque el PDF no detalla qué incluye. */
 export default function FitnessPlans() {
   const { t } = useLanguage();
   const pl = t.fitness.plans;
@@ -111,7 +107,7 @@ export default function FitnessPlans() {
                 }`}
               >
                 {selected && (
-                  <motion.span
+                  <m.span
                     layoutId="plan-tab-pill"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
                     className="absolute inset-0 rounded-3xl bg-cyan/15 shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] border border-cyan/30"
@@ -136,7 +132,7 @@ export default function FitnessPlans() {
       <div className="mb-12" />
 
       <AnimatePresence mode="wait">
-        <motion.div
+        <m.div
           key={group.id}
           id={`plan-panel-${group.id}`}
           role="tabpanel"
@@ -191,7 +187,7 @@ export default function FitnessPlans() {
               </div>
             </article>
           ))}
-        </motion.div>
+        </m.div>
       </AnimatePresence>
 
       <Reveal className="mt-8">

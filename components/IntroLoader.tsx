@@ -2,45 +2,27 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/* ═════════════════════════════════════════════════════════════
-   INTRO "GALAXY B": 1 s en total, una vez por sesión
-
-   Secuencia (cada fase es una animación CSS de .intro-loader en globals.css;
-   la duración total es --intro-ms y los tiempos de abajo son sobre 1000 ms):
-     0 – 280 ms     Spawn   las partículas cian y blancas convergen y forman la B;
-                            un destello central que se asienta
-     280 – 440      Orbit   aparece el anillo de partículas que orbita la B
-     440 – 720      Shift   la B (con su órbita) se desliza a la izquierda y a la
-                            derecha entra "BELLIDO / MATÍAS"
-     720 – 880      Settle  el conjunto queda quieto con su resplandor cian, para
-                            poder apreciarlo (pedido de Matías: con 0,5 s se veía
-                            apurado)
-     880 – 1000     Exit    fade-out de toda la intro; al segundo ya es
-                            visibility: hidden y pointer-events: none
-
-   - Todo es CSS/SVG y solo anima transform y opacity (GPU): sin canvas, sin
-     librerías y sin imágenes. Como no depende del JS, corre desde el primer
-     paint aunque la hidratación tarde (antes, en un celular lento, la intro
-     podía tapar el contenido hasta 3 s).
-   - Un script inline en <head> (app/layout.tsx) agrega `intro-seen` al <html>
-     ANTES del primer paint si la intro ya se vio en esta sesión → el overlay
-     queda oculto por CSS y no hay flash en los refresh ni al navegar.
-     Para volver a verla: abrir la URL con ?intro.
-   - Este componente solo marca la sesión (sessionStorage) y desmonta el
-     overlay al terminar. Con "reducir movimiento" no se muestra.
-   - La entrada del Hero espera 0,85 s cuando no hay `intro-seen`
-     (.hero-reveal en globals.css). Si cambiás estos tiempos, ajustá los dos
-     lugares.
-   ═════════════════════════════════════════════════════════════ */
+/* Intro "Galaxy B": 1 s en total, una vez por sesión. Cada fase es una animación CSS de .intro-loader en
+   globals.css (la duración total es --intro-ms; los tiempos son sobre 1000 ms): 0–280 las partículas convergen y
+   forman la B con un destello central; 280–440 aparece el anillo de partículas que orbita la B; 440–720 la B se
+   desliza a la izquierda y entra "BELLIDO / MATÍAS"; 720–880 el conjunto queda quieto con su resplandor cian;
+   880–1000 fade-out (al segundo ya es visibility: hidden y pointer-events: none).
+   Todo es CSS/SVG y solo anima transform y opacity: sin canvas, librerías ni imágenes. No depende del JS, así que
+   corre desde el primer paint aunque la hidratación tarde. Un script inline en <head> (app/layout.tsx) agrega
+   intro-seen al <html> antes del primer paint si la intro ya se vio en esta sesión (el overlay queda oculto por
+   CSS, sin flash); para volver a verla, abrir la URL con ?intro. Este componente solo marca la sesión
+   (sessionStorage) y desmonta el overlay al terminar; con "reducir movimiento" no se muestra.
+   La entrada del Hero espera 0,85 s cuando no hay intro-seen (.hero-reveal en globals.css): si cambian estos
+   tiempos, ajustar los dos lugares. */
 
 const INTRO_KEY = "intro-seen";
 
-/* Puntos de la B (86), en las unidades de su viewBox de 108 × 158: los del
-   contorno y algunos de adentro. Salen de la máscara del ícono del sitio. */
+/* Puntos de la B (86), en las unidades de su viewBox de 108 × 158: los del contorno y algunos de adentro. Salen de
+   la máscara del ícono del sitio. */
 const B_POINTS: [number, number][] = [[0,0],[0,14],[0,29],[0,44],[0,59],[0,74],[0,89],[0,104],[0,119],[0,134],[0,149],[7,157],[21,156],[36,157],[51,157],[66,156],[81,154],[96,145],[105,130],[107,115],[106,100],[99,85],[84,74],[70,71],[77,67],[92,57],[98,42],[98,27],[91,12],[76,3],[61,0],[46,0],[31,0],[16,0],[30,51],[55,14],[59,65],[8,133],[29,110],[41,33],[68,32],[56,79],[41,91],[20,23],[14,98],[57,118],[95,116],[83,44],[33,95],[38,130],[55,55],[76,20],[7,141],[32,82],[52,127],[100,123],[84,145],[28,135],[34,64],[20,13],[38,119],[22,105],[83,90],[74,103],[42,147],[67,89],[20,124],[51,135],[56,97],[16,144],[85,114],[45,20],[27,41],[82,56],[84,132],[60,139],[10,75],[19,70],[12,13],[23,56],[65,112],[11,115],[51,33],[46,80],[76,79],[72,44]];
 
-/* Generador con semilla: las mismas posiciones de salida en el servidor y en el
-   cliente (si no, React avisa de un desajuste de hidratación) */
+/* Generador con semilla: las mismas posiciones de salida en el servidor y en el cliente (si no, React avisa de un
+   desajuste de hidratación) */
 function seeded(seed: number) {
   let a = seed;
   return () => {
@@ -51,8 +33,8 @@ function seeded(seed: number) {
   };
 }
 
-/* Cada partícula: su lugar en la B, desde dónde sale (dx, dy en las mismas
-   unidades), cuánto espera para salir (0–38 ms) y de qué color es */
+/* Cada partícula: su lugar en la B, desde dónde sale (dx, dy en las mismas unidades), cuánto espera para salir
+   (0–38 ms) y de qué color es */
 const DUST = (() => {
   const rnd = seeded(20261128);
   return B_POINTS.map(([x, y], i) => {
@@ -77,9 +59,8 @@ export default function IntroLoader() {
       setDone(true);
       return;
     }
-    /* Se mostró en esta carga: se marca la sesión SIEMPRE, también si el JS llegó cuando la
-       animación CSS ya había terminado (pasa en un celular lento); si no, la intro se repetiría
-       en cada recarga y en cada ruta. */
+    /* Se mostró en esta carga: la sesión se marca siempre, también si el JS llegó cuando la animación CSS ya había
+       terminado (pasa en un celular lento); si no, la intro se repetiría en cada recarga y en cada ruta. */
     try {
       sessionStorage.setItem(INTRO_KEY, "1");
     } catch {

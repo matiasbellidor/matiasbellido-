@@ -1,26 +1,25 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { Emoji, type EmojiName } from "./emoji";
 import { EASE, FitnessSection, Reveal, SectionHeading } from "./shared";
 
-/* Un emoji de Apple por pieza del método, en el mismo orden que
-   t.fitness.method.items. El hero repite los tres primeros (FitnessHero). */
+/* Un emoji de Apple por pieza del método, en el mismo orden que t.fitness.method.items. El hero repite los tres
+   primeros (FitnessHero). */
 const ITEM_EMOJIS: EmojiName[] = ["barChart", "plate", "speech", "videoCamera"];
 
-/* Mi método (PDF): mesociclos, alimentación sin prohibiciones, seguimiento
-   por WhatsApp y el límite honesto de la modalidad virtual. El foco visual
-   es el bloque de ejemplo, que se llena semana por semana al entrar. */
+/* Mi método: mesociclos, alimentación sin prohibiciones, seguimiento por WhatsApp y el límite honesto de la
+   modalidad virtual. El foco visual es el bloque de ejemplo, que se llena semana por semana al entrar. */
 export default function FitnessMethod() {
   const { t } = useLanguage();
-  const m = t.fitness.method;
-  const sheet = m.sheet;
+  const method = t.fitness.method;
+  const sheet = method.sheet;
   const lastCol = sheet.columns.length - 2; // índice de la última semana dentro de values
 
   return (
     <FitnessSection id="metodo">
-      <SectionHeading eyebrow={m.eyebrow} title={m.title} intro={m.intro} />
+      <SectionHeading eyebrow={method.eyebrow} title={method.title} intro={method.intro} />
 
       <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-8 lg:gap-12 items-start">
         <Reveal>
@@ -52,7 +51,7 @@ export default function FitnessMethod() {
                       {row.exercise}
                     </th>
                     {row.values.map((value, col) => (
-                      <motion.td
+                      <m.td
                         key={col}
                         initial={{ opacity: 0, y: 6 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -61,7 +60,7 @@ export default function FitnessMethod() {
                         className={`py-3 pl-2 text-right ${col === lastCol ? "font-bold text-cyan" : "text-fg-soft"}`}
                       >
                         {value}
-                      </motion.td>
+                      </m.td>
                     ))}
                   </tr>
                 ))}
@@ -72,8 +71,8 @@ export default function FitnessMethod() {
         </Reveal>
 
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
-          {m.items.map((item, i) => (
-            <motion.li
+          {method.items.map((item, i) => (
+            <m.li
               key={item.title}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -88,7 +87,7 @@ export default function FitnessMethod() {
                 <h3 className="font-semibold text-fg">{item.title}</h3>
                 <p className="mt-1 text-sm md:text-base text-fg-soft leading-relaxed">{item.desc}</p>
               </div>
-            </motion.li>
+            </m.li>
           ))}
         </ul>
       </div>

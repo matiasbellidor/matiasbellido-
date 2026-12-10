@@ -2,17 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, m, useScroll, useSpring } from "framer-motion";
 import { Languages, Menu, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { BrandName } from "@/components/fitness/shared";
 import logo from "@/app/icon.png";
 import { HUB_SECTIONS, useActiveSection } from "./shared";
 
-/* Header mínimo del hub: la "B" y el logotipo a la izquierda (regla de marca
-   de Matías), anclas numeradas al centro (escritorio) e idioma a la derecha.
-   Menos de lg: menú desplegable. Barra de lectura en el borde (scaleX).
-   La entrada es CSS (.hub-header-in): con intro, aparece cuando se va. */
+/* Header mínimo del hub: "B" y logotipo a la izquierda (regla de marca), anclas numeradas al centro (escritorio) e
+   idioma a la derecha; bajo lg, menú desplegable. Barra de lectura en el borde (scaleX). La entrada es CSS
+   (.hub-header-in) y espera a que se vaya la intro. */
 export default function HubHeader() {
   const { t, lang, setLang } = useLanguage();
   const nav = t.hub.nav;
@@ -68,7 +67,7 @@ export default function HubHeader() {
                   }`}
                 >
                   {isActive && (
-                    <motion.span
+                    <m.span
                       layoutId="hub-nav-pill"
                       transition={{ type: "spring", stiffness: 420, damping: 36 }}
                       className="absolute inset-0 rounded-full border border-cyan/30 bg-cyan/15"
@@ -104,7 +103,7 @@ export default function HubHeader() {
             </button>
           </div>
 
-          <motion.span
+          <m.span
             aria-hidden="true"
             style={{ scaleX: progress }}
             className="pointer-events-none absolute bottom-0 left-4 right-4 h-0.5 origin-left rounded-full bg-gradient-to-r from-cyan to-[#C9A961]"
@@ -113,7 +112,7 @@ export default function HubHeader() {
 
         <AnimatePresence>
           {open && (
-            <motion.nav
+            <m.nav
               id="hub-menu"
               aria-label={nav.sections}
               initial={{ opacity: 0, y: -8, scale: 0.98 }}
@@ -142,7 +141,7 @@ export default function HubHeader() {
                   );
                 })}
               </ul>
-            </motion.nav>
+            </m.nav>
           )}
         </AnimatePresence>
       </div>

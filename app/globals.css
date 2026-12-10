@@ -64,9 +64,9 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  /* El lugar de la barra de scroll queda siempre reservado: la intro de la raíz bloquea el scroll
-     mientras se ve y, sin esto, al devolverlo el ancho cambiaba y el contenido se corría (CLS). En
-     esta página larga la barra está siempre, así que no cambia nada a la vista. */
+  /* El lugar de la barra de scroll queda siempre reservado: la intro de la raíz bloquea el scroll y, sin esto, al
+     devolverlo el ancho cambiaba y el contenido se corría (CLS). En esta página larga la barra está siempre, así
+     que no cambia nada a la vista. */
   scrollbar-gutter: stable;
 }
 
@@ -103,9 +103,8 @@ li {
   overflow-wrap: break-word;
 }
 
-/* El color base vive en <html>: pinta DEBAJO de la capa de
-   ScrollBackground (z-index negativo) y sirve de respaldo
-   durante la carga inicial. */
+/* El color base vive en <html>: pinta debajo de la capa de ScrollBackground y sirve de respaldo durante la carga
+   inicial. */
 html {
   background: var(--bg);
 }
@@ -116,31 +115,27 @@ body {
   background: transparent;
 }
 
-/* ── Fondo y barra de scroll oscuros ──
-   color-scheme: dark en el tema oscuro y mientras dura la intro de la raíz (que es siempre oscura,
-   también con el tema claro). Sin esto el navegador pinta de blanco el hueco que reserva
-   scrollbar-gutter cuando la intro bloquea el scroll: una franja blanca (255, 255, 255) de ~10 px en
-   el borde derecho durante toda la intro. Ese hueco lo pinta el navegador, no el overlay (que no
-   puede cubrirlo): con color-scheme: dark queda gris oscuro y el layout no se mueve (scrollbar-gutter
-   sigue en stable). El tema claro no se toca. */
+/* Fondo y barra de scroll oscuros. color-scheme: dark en el tema oscuro y mientras dura la intro de la raíz
+   (siempre oscura, también con el tema claro): sin esto el navegador pinta de blanco el hueco que reserva
+   scrollbar-gutter cuando la intro bloquea el scroll (una franja de ~10 px en el borde derecho). Ese hueco lo
+   pinta el navegador y el overlay no puede cubrirlo; con color-scheme: dark queda gris oscuro y el layout no se
+   mueve. El tema claro no se toca. */
 html.dark,
 html.bi {
   color-scheme: dark;
 }
 
-/* Tema oscuro: html y body en #0F172A. La capa fija de ScrollBackground va encima (z-0), así que el
-   color solo se ve en el hueco de la barra y al estirar la página. Solo en .dark: en el tema claro
-   siguen blancos. */
+/* Tema oscuro: html y body en #0F172A. La capa fija de ScrollBackground va encima, así que el color solo se ve en
+   el hueco de la barra y al estirar la página. Solo en .dark: en el tema claro siguen blancos. */
 html.dark,
 html.dark body {
   background-color: #0f172a;
 }
 
-/* Barra de scroll de la página en el tema oscuro: 8 px, pista #0F172A, pulgar #00E5FF redondeado.
-   Chrome, Edge y Safari usan ::-webkit-scrollbar. En <html> hay que apagar el scrollbar-width y
-   scrollbar-color que el selector * pone abajo: en Chrome ≥ 121 esas dos propiedades desactivan los
-   ::-webkit-scrollbar y la barra perdería el ancho y el redondeo. Firefox no entiende los
-   ::-webkit-scrollbar y usa scrollbar-color. */
+/* Barra de scroll de la página en el tema oscuro: 8 px, pista #0F172A, pulgar #00E5FF redondeado. Chrome, Edge y
+   Safari usan ::-webkit-scrollbar; en <html> hay que apagar el scrollbar-width y scrollbar-color que pone el
+   selector * más abajo, porque en Chrome ≥ 121 desactivan los ::-webkit-scrollbar. Firefox no los entiende y usa
+   scrollbar-color. */
 @supports selector(::-webkit-scrollbar) {
   html.dark {
     scrollbar-width: auto;
@@ -186,10 +181,8 @@ a {
   touch-action: manipulation;
 }
 
-/* ── Feedback de presión (tap/click) ──
-   Micro escala hacia adentro al presionar cualquier elemento
-   interactivo, estilo iOS. Los elementos con `transition-all`
-   la animan suave; el resto responde al instante. Cero JS. */
+/* Feedback de presión (tap/click): micro escala hacia adentro al presionar cualquier elemento interactivo, estilo
+   iOS. Los que tienen transition-all la animan suave; el resto responde al instante. Sin JS. */
 a:active,
 button:active {
   transform: scale(0.96);
@@ -205,10 +198,8 @@ button:active {
   display: none; /* Chrome, Safari, Opera */
 }
 
-/* ── Superficie de modal (Proyectos) ──
-   A diferencia de .glass (semi-transparente), esta es OPACA y usa
-   el color de fondo del tema: blanco en light, negro en dark. Así
-   el contenido del modal nunca deja ver el overlay de atrás. */
+/* Superficie de modal (Proyectos): a diferencia de .glass (semi-transparente) es opaca y usa el color de fondo del
+   tema (blanco en light, negro en dark), así el contenido del modal nunca deja ver el overlay de atrás. */
 .modal-surface {
   background: var(--bg);
   border: 1px solid var(--glass-border);
@@ -216,11 +207,10 @@ button:active {
   transition: background 0.4s ease, border-color 0.3s ease;
 }
 
-/* Franja con la animación de cada tarjeta del modal "Mis Asesoramientos".
-   En el celular las dos tarjetas van apiladas y la franja se achica con el
-   alto de la pantalla para que entren enteras: 92svh = alto máximo del modal;
-   352px = todo lo que no es franja (medido en 375–412 px de ancho). Desde sm
-   van lado a lado y la franja vuelve a 280px. */
+/* Franja con la animación de cada tarjeta del modal "Mis Asesoramientos". En el celular las dos tarjetas van
+   apiladas y la franja se achica con el alto de la pantalla para que entren enteras: 92svh = alto máximo del
+   modal; 352px = todo lo que no es franja (medido en 375–412 px de ancho). Desde sm van lado a lado y la franja
+   vuelve a 280px. */
 .service-band {
   height: 280px;
 }
@@ -256,9 +246,8 @@ button:active {
   }
 }
 
-/* ── Navbar: glassmorphism pronunciado ──
-   Blur fuerte + saturación para el efecto "vidrio esmerilado"
-   y borde inferior de 1px semi-transparente que delimita el nav. */
+/* Navbar: glassmorphism pronunciado. Blur fuerte + saturación para el vidrio esmerilado y un borde inferior de 1px
+   semi-transparente que delimita el nav. */
 .glass-nav {
   background: linear-gradient(135deg, var(--glass-bg-1) 0%, var(--glass-bg-2) 100%);
   backdrop-filter: blur(28px) saturate(170%);
@@ -269,10 +258,8 @@ button:active {
   transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.4s ease;
 }
 
-/* ── Gradiente de títulos: ahora ANIMADO en toda la página ──
-   Todos los títulos de sección que usan .gradient-text (Habilidades,
-   Proyectos, Experiencia, Educación, Colaboremos) fluyen con el mismo
-   movimiento que el nombre en el Hero. */
+/* Gradiente animado de los títulos de sección que usan .gradient-text (Habilidades, Proyectos, Experiencia,
+   Educación, Colaboremos): fluyen con el mismo movimiento que el nombre del Hero. */
 .gradient-text {
   background: linear-gradient(
     100deg,
@@ -289,10 +276,8 @@ button:active {
   color: transparent;
 }
 
-/* ── Gradiente animado del nombre (Hero) ──
-   Usa las mismas variables del tema: en dark fluye
-   blanco → cyan → azul eléctrico; en light, azul → cyan → azul oscuro.
-   Loop suave de ida y vuelta, sin saltos. */
+/* Gradiente animado del nombre (Hero) con las variables del tema: en dark fluye blanco → cyan → azul eléctrico; en
+   light, azul → cyan → azul oscuro. Loop suave de ida y vuelta, sin saltos. */
 .gradient-text-animated {
   background: linear-gradient(
     100deg,
@@ -309,11 +294,10 @@ button:active {
   color: transparent;
 }
 
-/* Rendimiento (2026-12-10): background-position no lo puede animar la GPU, así que cada cuadro
-   repinta el texto. Medido con la página quieta: en escritorio cuesta ~3 % del hilo principal,
-   pero en celular (CPU 4×) era el 75–100 %, y bajarlo a ~12 repintados por segundo todavía dejaba
-   43–76 %. Por eso el degradé solo fluye con mouse (hover + puntero fino); en pantallas táctiles
-   queda quieto, con los mismos colores. Fuera de pantalla se pausa (PauseOffscreenGradients). */
+/* background-position no lo puede animar la GPU, así que cada cuadro repinta el texto: con la página quieta cuesta
+   ~3 % del hilo principal en escritorio pero 75–100 % en un celular (CPU 4×), y bajarlo a ~12 repintados por
+   segundo todavía dejaba 43–76 %. Por eso el degradé solo fluye con mouse (hover + puntero fino); en pantallas
+   táctiles queda quieto con los mismos colores. Fuera de pantalla se pausa (PauseOffscreenGradients). */
 @keyframes name-gradient-flow {
   0% {
     background-position: 0% 50%;
@@ -335,10 +319,8 @@ button:active {
 
 
 
-/* ── Aurora animada detrás de la foto (Hero) ──
-   Tres manchas de luz desenfocadas que derivan en loop lento.
-   Performance: el blur es estático (se rasteriza una sola vez por blob)
-   y SOLO se anima transform, que corre en GPU sin repaints. */
+/* Aurora animada detrás de la foto del Hero: tres manchas de luz desenfocadas que derivan en loop lento. El blur
+   es estático (se rasteriza una vez por blob) y solo se anima transform, que corre en GPU sin repaints. */
 .aurora-wrap {
   position: absolute;
   inset: -3.5rem;
@@ -418,16 +400,14 @@ button:active {
   background-size: 100% 100%, 40px 40px, 40px 40px;
 }
 
-/* "B" 3D del pie (components/footer/FooterBMark.tsx): sin fondo ni marco, solo la
-   B sobre la página. Una sombra suave la despega en tema claro y un halo cyan
-   la acompaña en oscuro. */
+/* "B" 3D del pie (components/footer/FooterBMark.tsx): sin fondo ni marco, solo la B sobre la página. Una sombra
+   suave la despega en tema claro y un halo cyan la acompaña en oscuro. */
 .b-mark {
   filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.35)) drop-shadow(0 0 26px rgb(0 229 255 / 0.2));
 }
 
-/* Aviso lateral de LinkedIn (components/ContactNotice.tsx), como el de Palacio
-   Macro: el emoji entra con un rebote y después se sacude como un apretón de
-   manos. Una vez cada vez que el aviso sale; nada con "reducir movimiento". */
+/* Aviso lateral de LinkedIn (components/ContactNotice.tsx): el emoji entra con un rebote y después se sacude como
+   un apretón de manos, una vez cada vez que el aviso sale; nada con "reducir movimiento". */
 @media (prefers-reduced-motion: no-preference) {
   .notice[data-on="true"] .notice-emoji {
     animation:
@@ -517,9 +497,8 @@ section[id] {
     min-height: 36px;
   }
 
-  /* Performance mobile: backdrop-filter es de lo más caro de pintar
-     en GPUs chicas. Con menos radio el efecto vidrio se mantiene y
-     el scroll deja de tironear. */
+  /* Mobile: backdrop-filter es de lo más caro de pintar en GPUs chicas. Con menos radio el efecto vidrio se
+     mantiene y el scroll deja de tironear. */
   .glass {
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
@@ -535,15 +514,12 @@ section[id] {
   }
 }
 
-/* ── Intro "Galaxy B" (primera visita de la sesión, 1 s) ──
-   Fases (ms): 0–280 las partículas forman la B · 280–440 aparece la órbita ·
-   440–720 la B se desliza a la izquierda y entra el nombre · 720–880 el conjunto
-   queda quieto con su resplandor (para apreciarlo) · 880–1000 fade-out. Todo con
-   transform y opacity (compositor, sin layout) y con las mismas curvas; arranca con
-   el primer paint y termina al segundo aunque el JS tarde en cargar. Un solo número
-   manda: --intro-ms (los porcentajes de los keyframes son partes de esa duración).
-   Marcado y tiempos en components/IntroLoader.tsx. La entrada del Hero
-   (.hero-reveal) espera 0.85 s: arranca cuando la intro ya se está yendo. */
+/* Intro "Galaxy B" (primera visita de la sesión, 1 s). Fases (ms): 0–280 las partículas forman la B · 280–440
+   aparece la órbita · 440–720 la B se desliza a la izquierda y entra el nombre · 720–880 el conjunto queda quieto
+   con su resplandor · 880–1000 fade-out. Todo con transform y opacity y las mismas curvas; arranca con el primer
+   paint y termina al segundo aunque el JS tarde. Un solo número manda: --intro-ms (los porcentajes de los
+   keyframes son partes de esa duración). Marcado y tiempos en components/IntroLoader.tsx; la entrada del Hero
+   (.hero-reveal) espera 0.85 s. */
 .intro-loader {
   position: fixed;
   inset: 0;
@@ -570,9 +546,8 @@ html.intro-seen .intro-loader {
   display: none;
 }
 
-/* Lo que sigue es todo en las mismas unidades: --fs es el tamaño de letra del nombre,
-   la B mide 2,3 --fs de alto y el nombre un ancho fijo de 4,6 --fs. Así el corrimiento
-   de la fase 3 (--shift) se conoce sin medir nada en el DOM. */
+/* Todo en las mismas unidades: --fs es el tamaño de letra del nombre, la B mide 2,3 --fs de alto y el nombre un
+   ancho fijo de 4,6 --fs. Así el corrimiento de la fase 3 (--shift) se conoce sin medir nada en el DOM. */
 .intro-lockup {
   --fs: clamp(28px, 9.8vw, 92px);
   --bh: calc(var(--fs) * 2.3);
@@ -897,9 +872,8 @@ html.intro-seen .intro-loader {
   }
 }
 
-/* Chevron del botón "Ver más sobre mí" de Experiencia: rebota 3 px en el sentido de --dir
-   (1 = abajo, -1 = arriba cuando la tarjeta está abierta). Solo transform: corre en el
-   compositor. Con "reducir movimiento" queda quieto. */
+/* Chevron del botón "Ver más sobre mí" de Experiencia: rebota 3 px en el sentido de --dir (1 = abajo, -1 = arriba
+   con la tarjeta abierta). Solo transform, en el compositor; quieto con "reducir movimiento". */
 @keyframes chevron-bounce {
   0%,
   100% {
@@ -920,36 +894,22 @@ html.intro-seen .intro-loader {
   }
 }
 
-/* ── Intro de la raíz: el logo del diseño v5 en capas, solo CSS (2,2 s) ──
-   Marcado en components/BellidoIntro.tsx: viene entero en el HTML del servidor, así que tapa la
-   página desde el primer cuadro. El script del <head> (app/layout.tsx) pone html.bi ANTES del
-   primer paint, solo en "/", una vez por sesión y sin "reducir movimiento"; sin esa clase el overlay
-   es display: none y no se descarga nada.
-   Arranque sin cuadros muertos: todas las animaciones están declaradas en pausa
-   (animation-play-state) y el script pone html.bi-r en el primer requestAnimationFrame, el del
-   primer cuadro: todas arrancan juntas en el primer paint. La espera de la B y Montserrat es el
-   tiempo hasta ese cuadro (el script corre cuando ya llegó el CSS); si no llegaron, aparecen después
-   con su propio fundido (html.bi-nb / bi-nf → bi-b / bi-f) sin frenar la secuencia.
-   Algo se mueve desde el primer cuadro, sin retrasos ni pausas en el medio:
-     0 – 0,7 s      el logo entra ya al 40 % (desde el segundo cuadro) y la B y el nombre suben
-     0 – 1,4 s      un reflejo en diagonal cruza toda la pantalla (arranca ya dentro de ella)
-     0 – 1,7 s      el destello (media luna, partículas y satélite) da una vuelta entera al aro y
-                    queda en su lugar del diseño
-     siempre        los puntos de la órbita corren por la elipse, en bucle continuo
-     1,7 – 1,8 s    reposo
-     1,8 – 2,2 s    el overlay se desvanece y se quita del DOM
-   Un clic, una tecla, un toque o la rueda saltan directo al fade de salida (html.bi-x).
-   Animan transform (translate3d / rotate) y opacity en capas propias (compositor: siguen aunque el
-   hilo principal esté ocupado hidratando la página), salvo el stroke-dashoffset de la órbita, que
-   repinta solo esas capas finitas (es la única que se frena si el hilo principal está ocupado).
-   Nada anima propiedades de layout. Los blur y las sombras son fijos. will-change dura lo que dura
-   la intro: soltarlo en el medio re-armaba las capas (un raster extra mientras todo se mueve), y a
-   los 2,2 s el overlay sale del DOM.
-   Montserrat del nombre (OFL) es un recorte: solo las letras de BELLIDO y MATÍAS, pesos 500–600
-   (public/fonts/montserrat-intro.woff2, 2 KB en vez de 35 KB). La declara el script del <head> con
-   FontFace: solo existe y se descarga si la intro se ve. No va con next/font porque next/font le
-   sumaba a la raíz una hoja de estilos aparte que bloqueaba el primer dibujo. La B es un WebP de
-   8 KB (public/bellido-b.webp). */
+/* Intro de la raíz, solo CSS (2,2 s). Marcado en components/BellidoIntro.tsx, que viene entero en el HTML del
+   servidor. El script del <head> (app/layout.tsx) pone html.bi antes del primer paint, solo en "/", una vez por
+   sesión y sin "reducir movimiento"; sin esa clase el overlay es display: none y no se descarga nada.
+   Las animaciones arrancan en pausa y html.bi-r las pone en marcha juntas en el primer cuadro; la B y Montserrat
+   que lleguen tarde aparecen con su propio fundido (html.bi-nb / bi-nf → bi-b / bi-f). Sin retrasos ni pausas en
+   el medio:
+   0 – 0,7 s el logo entra desde el 40 % y la B y el nombre suben · 0 – 1,4 s un reflejo diagonal cruza la pantalla
+   · 0 – 1,7 s el destello da una vuelta entera al aro y queda en su lugar · siempre: los puntos de la órbita
+   corren en bucle · 1,7 – 1,8 s reposo · 1,8 – 2,2 s fade y salida del DOM. Clic, tecla, toque o rueda saltan al
+   fade (html.bi-x).
+   Solo transform (translate3d / rotate) y opacity en capas propias, salvo el stroke-dashoffset de la órbita, que
+   se frena si el hilo principal está ocupado. will-change dura toda la intro: soltarlo en el medio re-armaba las
+   capas.
+   Montserrat es un recorte con las letras de BELLIDO y MATÍAS, pesos 500–600 (public/fonts/montserrat-intro.woff2,
+   2 KB), declarado por el script del <head> con FontFace; no va con next/font porque agregaba una hoja de estilos
+   que bloqueaba el primer dibujo. La B es un WebP de 8 KB (public/bellido-b.webp). */
 
 .bintro {
   display: none;
@@ -994,9 +954,9 @@ html.bi.bi-x .bintro {
   animation: bi-x 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-/* Reflejo: banda diagonal ancha que cruza toda la pantalla (pseudo-elemento del tamaño del viewport).
-   Arranca ya adentro, del lado izquierdo, y termina afuera a la derecha. Invisible mientras espera,
-   pero pintado en su capa (will-change) para no pintar nada al arrancar */
+/* Reflejo: banda diagonal ancha que cruza toda la pantalla (pseudo-elemento del tamaño del viewport). Arranca ya
+   adentro, del lado izquierdo, y termina afuera a la derecha; invisible mientras espera pero con su capa pintada
+   (will-change) para no pintar nada al arrancar. */
 html.bi .bintro::after {
   content: "";
   position: absolute;
@@ -1012,10 +972,10 @@ html.bi.bi-r .bintro::after {
   opacity: 1;
 }
 
-/* El escenario de 1200 × 560: ocupa la pantalla (hasta 1920 px; en el celular 1,2 × el ancho) y
-   todo adentro se mide en cqw (1cqw = 12 px del diseño), así el texto y los trazos salen nítidos en
-   cualquier tamaño. El arte del diseño está corrido a la izquierda y apenas arriba: se corre para
-   quedar centrado (el fondo es del overlay, así que el corrimiento no deja bordes). */
+/* Escenario de 1200 × 560: ocupa la pantalla (hasta 1920 px; en el celular, 1,2 × el ancho) y todo adentro se mide
+   en cqw (1cqw = 12 px del diseño), así el texto y los trazos salen nítidos en cualquier tamaño. El arte del
+   diseño está corrido a la izquierda y apenas arriba: se corre para quedar centrado (el fondo es del overlay, así
+   que el corrimiento no deja bordes). */
 .bintro__stage {
   /* centrado con posición absoluta: con grid, un escenario más ancho que la pantalla (celular) se
      alineaba a la izquierda y se cortaba */
@@ -1181,10 +1141,9 @@ html.bi-nf.bi-f .bintro__word {
   transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 2) Los puntos corren por la órbita: arriba hacia la derecha y abajo hacia la izquierda (el giro del
-   destello). Bucle continuo: cada vuelta recorre un número entero de períodos del punteado, así el
-   final es idéntico al comienzo, y a velocidad pareja (linear: con una curva los puntos frenarían y
-   arrancarían en cada vuelta) */
+/* Los puntos corren por la órbita: arriba hacia la derecha y abajo hacia la izquierda (el giro del destello).
+   Bucle continuo: cada vuelta recorre un número entero de períodos del punteado, así el final es idéntico al
+   comienzo, y linear para que no frenen ni arranquen en cada vuelta. */
 html.bi .bintro__ob {
   animation: bi-ob 2.2s linear infinite paused;
 }
@@ -1209,9 +1168,9 @@ html.bi .bintro__glow {
 
 /* Celular: el escenario se agranda 1.2 (ver arriba) y el arte sigue centrado */
 
-/* El logo aparece ya al 40 % desde el segundo cuadro (a los 14 ms). En el primero (el primer paint)
-   va en 0, así ese cuadro no espera a que la GPU rasterice el blur, las máscaras y las sombras: en
-   un Chrome sin esos shaders compilados, el primer paint se atrasaba hasta 4 s (pantalla blanca) */
+/* El logo aparece al 40 % desde el segundo cuadro (a los 14 ms). En el primero (el primer paint) va en 0, así ese
+   cuadro no espera a que la GPU rasterice el blur, las máscaras y las sombras: en un Chrome sin esos shaders
+   compilados, el primer paint se atrasaba hasta 4 s (pantalla blanca). */
 @keyframes bi-fg {
   0% {
     opacity: 0;
@@ -1294,9 +1253,8 @@ html.bi .bintro__glow {
   }
 }
 
-/* Solo opacity, sin visibility: con visibility en los keyframes el fade dejaba de ir por el
-   compositor y se congelaba cuando el hilo principal estaba ocupado. Al terminar, el script saca
-   html.bi y el overlay pasa a display: none */
+/* Solo opacity, sin visibility: con visibility en los keyframes el fade dejaba de ir por el compositor y se
+   congelaba con el hilo principal ocupado. Al terminar, el script saca html.bi y el overlay pasa a display: none. */
 @keyframes bi-x {
   to {
     opacity: 0;
@@ -1314,16 +1272,13 @@ html.bi .bintro__glow {
   }
 }
 
-/* ── Animaciones de entrada en CSS (rendimiento) ──
-   Antes las hacía Framer Motion: el Hero arrancaba invisible hasta que
-   cargaba el JS, y la cita y la descripción de Proyectos eran cientos
-   de componentes (uno por letra o palabra). Ahora las anima el
-   navegador, solo con opacity/transform → GPU, mismo movimiento. */
+/* Animaciones de entrada en CSS (rendimiento). Antes las hacía Framer Motion: el Hero arrancaba invisible hasta
+   que cargaba el JS y la cita y la descripción de Proyectos eran cientos de componentes (uno por letra o palabra).
+   Ahora las anima el navegador, solo con opacity/transform en la GPU y con el mismo movimiento. */
 
-/* Hero: corre apenas se pinta el HTML. --d = retraso de cada bloque.
-   Primera visita (sin .intro-seen) en las páginas con la intro "Galaxy B" (/fitness,
-   /educativo; :has(.intro-loader)): espera 0.85s, cuando la intro de 1s ya se está yendo.
-   En la raíz el Hero no espera: la intro de imagen (.bintro) lo tapa mientras se dibuja. */
+/* Hero: corre apenas se pinta el HTML; --d es el retraso de cada bloque. En la primera visita (sin .intro-seen) a
+   las páginas con la intro "Galaxy B" (/fitness, /educativo; :has(.intro-loader)) espera 0.85 s, cuando la intro
+   de 1 s ya se está yendo. En la raíz no espera: la intro (.bintro) lo tapa mientras se dibuja. */
 .hero-photo-in {
   animation: hero-photo-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -1341,10 +1296,9 @@ html:not(.intro-seen):has(.intro-loader) .hero-reveal {
   animation-delay: calc(var(--d, 0s) + 0.85s);
 }
 
-/* Solo transform (2026-11-28): con opacity 0 la foto, que es el LCP del
-   inicio, /educativo y /fitness, no contaba como pintada hasta 0,75 s + la
-   animación (más de 3 s de "render delay" en un celular medido). Visible
-   desde el primer pintado; en la primera visita la tapa la intro igual. */
+/* Solo transform: con opacity 0 la foto, que es el LCP del inicio, /educativo y /fitness, no contaba como pintada
+   hasta 0,75 s + la animación (más de 3 s de render delay en un celular medido). Visible desde el primer pintado;
+   en la primera visita la tapa la intro igual. */
 @keyframes hero-photo-in {
   from {
     transform: translateY(18px) scale(0.98);
@@ -1365,9 +1319,8 @@ html:not(.intro-seen):has(.intro-loader) .hero-reveal {
   }
 }
 
-/* Cita (DropInText): cada letra cae desde arriba. Arranca oculta y
-   corrida; DropInText la anima con la Web Animations API al entrar en
-   pantalla y le deja el estado final inline. */
+/* Cita (DropInText): cada letra cae desde arriba. Arranca oculta y corrida; DropInText la anima con la Web
+   Animations API al entrar en pantalla y le deja el estado final inline. */
 .drop-char {
   display: inline-block;
   opacity: 0;
@@ -1400,15 +1353,11 @@ html:not(.intro-seen):has(.intro-loader) .hero-reveal {
   }
 }
 
-/* ── Resplandor que sigue al cursor (components/CursorGlow.tsx) ──
-   Un solo círculo con un degradé radial, en todo el sitio. Solo con mouse
-   (hover + pointer fino), desde 1024 px y sin "reducir movimiento"; si no,
-   ni existe (display: none) y el JS no escucha el mouse.
-   Capa: z-index 1, fijo. Las dos páginas tienen el fondo en z-0 y el
-   contenido en un wrapper z-10, así que queda ARRIBA del fondo y DEBAJO del
-   texto, los botones, el header y los modales: nunca tapa nada.
-   Rendimiento: tamaño fijo, solo se mueve con transform (capa propia en la
-   GPU, sin layout ni repintado) y `contain` aísla su pintado. */
+/* Resplandor que sigue al cursor (components/CursorGlow.tsx): un solo círculo con degradé radial en todo el sitio,
+   solo con mouse (hover + pointer fino), desde 1024 px y sin "reducir movimiento"; si no, ni existe (display:
+   none) y el JS no escucha el mouse. Capa z-index 1, fija: el fondo va en z-0 y el contenido en un wrapper z-10,
+   así queda arriba del fondo y debajo del texto, los botones, el header y los modales, y nunca tapa nada. Tamaño
+   fijo y solo transform (capa propia en la GPU, sin layout ni repintado); contain aísla su pintado. */
 .cursor-glow {
   display: none;
 }

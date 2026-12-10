@@ -3,27 +3,15 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { useAnimationFrame, useInView, useReducedMotion } from "framer-motion";
 
-/* ═════════════════════════════════════════════════════════════
-   Animación minimalista de "Mis Asesoramientos" (modal de Projects).
-   El MISMO personaje (line art blanco, acentos neón) en las dos
-   tarjetas, moviéndose de forma continua (no cuadros que cambian):
-
-   - fitness:   curl pesado (le cuesta: tiembla, transpira) → curl fácil
-                → sube las mancuernas a los hombros → press arriba →
-                saca bíceps contento → vuelve a empezar.
-   - educativo: lee → se agarra la cabeza → se le prende la lamparita
-                → escribe → levanta el "A+" y festeja → vuelve a leer.
-
-   Cómo funciona: un esqueleto con articulaciones (grupos SVG anidados:
-   hombro → codo, cadera → rodilla) y una línea de tiempo de poses
-   (POSES/SEQUENCES) que se interpola con easing. Framer Motion da el
-   reloj (useAnimationFrame), la pausa fuera de pantalla (useInView) y
-   "reducir movimiento" (useReducedMotion: queda quieto en la pose
-   final, la contenta). Cada cuadro escribe atributos `transform`
-   directo en el DOM, sin re-render de React.
-   Ángulos en grados; 0 = el segmento cuelga hacia abajo y los positivos
-   giran en sentido horario (brazo "R" = el de la izquierda de la pantalla).
-   ═════════════════════════════════════════════════════════════ */
+/* Animación de "Mis Asesoramientos" (modal de Projects): el mismo personaje en line art, con una secuencia
+   continua por tarjeta (fitness: curls y press; educativo: lee, se le prende la lamparita, escribe y festeja el
+   "A+").
+   Esqueleto de grupos SVG anidados (hombro → codo, cadera → rodilla) y una línea de tiempo de poses
+   (POSES/SEQUENCES) interpolada con easing.
+   Cada cuadro escribe transform directo en el DOM, sin re-render. Framer da el reloj, la pausa fuera de pantalla y
+   "reducir movimiento" (queda en la pose final).
+   Ángulos en grados: 0 = el segmento cuelga hacia abajo, positivo = sentido horario (brazo "R" = el de la
+   izquierda de la pantalla). */
 
 type AsesoramientoVariant = "fitness" | "educativo";
 
@@ -58,7 +46,7 @@ const BASE: Pose = {
 };
 const pose = (p: Partial<Pose>): Pose => ({ ...BASE, ...p });
 
-/* ── Fitness ── */
+/* Fitness */
 const F_NEUTRAL = pose({});
 const F_CURL_HARD = pose({ sR: 25, eR: 130, lean: -3, tilt: -5, smile: -0.6, brow: -1, wob: 3, sweat: 1, stress: 1 });
 const F_CURL_EASY = pose({ sL: -25, eL: -130, lean: 2, tilt: 3, smile: 0.45, brow: 0.2, sweat: 0.3 });
@@ -69,7 +57,7 @@ const WIDE = { hR: 12, kR: -6, hL: -12, kL: 6 };
 const F_PRESS = pose({ sR: 145, eR: 25, sL: -145, eL: -25, ...WIDE, smile: 1, happy: 1, brow: 0.6, spark: 1 });
 const F_FLEX = pose({ sR: 100, eR: 65, sL: -100, eL: -65, ...WIDE, smile: 1, happy: 1, brow: 0.5, bulge: 1, spark: 0.7 });
 
-/* ── Educativo (sentado detrás del escritorio: las piernas no se ven) ── */
+/* Educativo (sentado detrás del escritorio: las piernas no se ven) */
 const E_READ = pose({ sR: 55, eR: -80, sL: -55, eL: 80, look: 1, smile: 0.05 });
 const E_STRESS = pose({ sR: 110, eR: 82, sL: -110, eL: -82, smile: -0.7, brow: -1, stress: 1, scratch: 1 });
 const E_IDEA = pose({ sR: 125, eR: 50, sL: -55, eL: 80, look: -0.4, open: 1, brow: 1, bulb: 1, finger: 1 });
@@ -227,8 +215,8 @@ export default function AsesoramientoAnimation({ variant, className = "" }: { va
   return (
     <svg
       ref={svgRef}
-      // Encuadre ajustado al personaje: en educativo, un poco más cerrado para que
-      // el escritorio no se coma la mitad de abajo
+      // Encuadre ajustado al personaje: en educativo, un poco más cerrado para que el escritorio no se coma la mitad
+      // de abajo
       viewBox={isFitness ? "38 48 124 118" : "44 44 112 108"}
       aria-hidden="true"
       fill="none"

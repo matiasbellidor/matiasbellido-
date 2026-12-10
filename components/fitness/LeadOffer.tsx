@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Check, ChevronLeft, Copy, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { Emoji } from "./emoji";
@@ -21,23 +21,15 @@ import {
   type LeadPanel,
 } from "./shared";
 
-/* ═════════════════════════════════════════════════════════════
-   Oferta de 10 % OFF a cambio del email (pedido de Matías, 2026-11-13).
-
-   - Tarjeta chica que aparece sola unos segundos después de entrar, abajo a
-     la derecha (en el celular, abajo de borde a borde). A la izquierda tapaba
-     el botón de WhatsApp del Hero; con el carrito a la vista va arriba de su botón. NO es una ventana
-     que tape la página: en el celular eso es molesto y Google lo penaliza.
-     No roba el foco; se cierra con la ✕ o Escape y no vuelve por 7 días.
-   - Al dejar el email: se guarda en el Google Form de suscriptores
-     (LEAD_FORM, shared.tsx), se muestra el código y se aplica solo en el
-     carrito, salvo que ya haya uno con más descuento.
-   - Consentimiento informado (Ley 25.326, art. 5 y 6): el texto debajo del
-     botón dice qué se acepta, y "Cómo uso tu email" abre el detalle con la
-     leyenda de la Disposición 10/2008 de la AAIP y el botón para borrar el
-     email (regla de Matías: todo formulario lleva cómo borrar los datos).
-   - Desde otras partes se abre con openLeadOffer() (Afiliados, pie).
-   ═════════════════════════════════════════════════════════════ */
+/* Oferta de 10 % OFF a cambio del email. Tarjeta chica que aparece sola unos segundos después de entrar, abajo a
+   la derecha (de borde a borde en el celular; a la izquierda tapaba el botón de WhatsApp del Hero y con el carrito
+   a la vista va arriba de su botón). No es una ventana que tape la página (en el celular molesta y Google lo
+   penaliza), no roba el foco, se cierra con la ✕ o Escape y no vuelve por 7 días.
+   Al dejar el email se guarda en el Google Form de suscriptores (LEAD_FORM, shared.tsx), se muestra el código y se
+   aplica solo en el carrito, salvo que ya haya uno con más descuento. Consentimiento informado (Ley 25.326, art. 5
+   y 6): el texto debajo del botón dice qué se acepta y "Cómo uso tu email" abre el detalle con la leyenda de la
+   Disposición 10/2008 de la AAIP y el botón para borrar el email. Desde otras partes se abre con openLeadOffer()
+   (Afiliados, pie). */
 
 const SHOW_AFTER_MS = 4000;
 const DISMISS_KEY = "bellido-fitness-lead-dismissed";
@@ -76,9 +68,9 @@ export default function LeadOffer() {
   const inputRef = useRef<HTMLInputElement>(null);
   const ids = useId();
 
-  /* Aparece sola una vez: sin email guardado y sin haberla cerrado hace poco.
-     En la compu, a los 4 s. En el celular ocupa media pantalla y taparía los
-     botones del Hero: espera a que la persona baje del Hero (y nunca antes de 4 s). */
+  /* Aparece sola una vez, sin email guardado y sin haberla cerrado hace poco: en la compu a los 4 s; en el celular
+     ocupa media pantalla y taparía los botones del Hero, así que espera a que la persona baje del Hero (y nunca
+     antes de 4 s). */
   useEffect(() => {
     if (!(LEADS_READY || isLeadPreview()) || readLeadEmail() || dismissedRecently()) return;
     const start = Date.now();
@@ -226,7 +218,7 @@ export default function LeadOffer() {
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           ref={rootRef}
           role="dialog"
           aria-modal="false"
@@ -393,7 +385,7 @@ export default function LeadOffer() {
               </form>
             </div>
           )}
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

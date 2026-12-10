@@ -15,8 +15,8 @@ import gmailLogo from "@/public/educativo/gmail.png";
 import linkedinLogo from "@/public/educativo/linkedin.png";
 import formsLogo from "@/public/educativo/google-forms.png";
 
-/* ── Preguntas frecuentes: acordeón, como en /fitness ──
-   El alto se anima con grid-template-rows 0fr → 1fr (sin medir en JS). */
+/* Preguntas frecuentes: acordeón como en /fitness. El alto se anima con grid-template-rows 0fr → 1fr, sin medir en
+   JS. */
 const GROUP_EMOJIS: EmojiName[] = ["book", "cart"];
 
 export function EducativoFaq() {
@@ -81,9 +81,8 @@ function FaqItem({ q, a }: { q: string; a: string }) {
   );
 }
 
-/* ── Afiliados: una sola fila, más liviana que las secciones principales ──
-   Solo los datos del pedido (25 % del pago inicial y 20 % residual): sin
-   plazos, topes ni seguimiento. */
+/* Afiliados: una sola fila, más liviana que las secciones principales. Solo los datos del pedido (25 % del pago
+   inicial y 20 % residual), sin plazos, topes ni seguimiento. */
 export function EducativoAffiliates() {
   const { t } = useLanguage();
   const af = t.educativo.affiliates;
@@ -106,11 +105,9 @@ export function EducativoAffiliates() {
   );
 }
 
-/* ── Contacto (CTA final) y pie ──
-   El mismo bloque que /fitness: WhatsApp grande; email (Gmail directo) y
-   LinkedIn debajo, más chicos y neutros. Pie con la marca, la vuelta al
-   portfolio, el botón de arrepentimiento (Res. 424/2020, se vende online)
-   y el aviso de que no es un servicio oficial de la UBA. */
+/* Contacto y pie, como en /fitness: WhatsApp grande; email y LinkedIn debajo, chicos y neutros. El pie lleva la
+   marca, la vuelta al portfolio, el botón de arrepentimiento (Res. 424/2020, se vende online) y el aviso de que no
+   es un servicio oficial de la UBA. */
 export function EducativoContact() {
   const { t } = useLanguage();
   const e = t.educativo;
@@ -124,8 +121,8 @@ export function EducativoContact() {
     <>
       <section id="contacto" className="px-4 sm:px-6 md:px-16 py-24 md:py-32">
         <Reveal className="max-w-5xl mx-auto">
-          {/* Una sola tarjeta: a la izquierda el mensaje y el WhatsApp (la acción principal);
-              a la derecha, las otras vías en filas iguales. En el celular se apila. */}
+          {/* Una sola tarjeta: a la izquierda el mensaje y el WhatsApp (la acción principal); a la derecha, las
+             otras vías en filas iguales. En el celular se apila. */}
           <div className="liquid-glass rounded-3xl p-6 md:p-10 grid grid-cols-1 md:grid-cols-[1.1fr_1fr] gap-8 md:gap-12 items-center">
             <div className="min-w-0">
               <h2 className="font-display text-[clamp(2rem,5vw,3rem)] font-bold leading-[1.1] tracking-tight text-fg">{c.title}</h2>

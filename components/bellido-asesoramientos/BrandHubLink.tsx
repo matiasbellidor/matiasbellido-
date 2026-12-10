@@ -2,19 +2,15 @@
 
 import { useRef, type PointerEvent as ReactPointerEvent } from "react";
 import Image from "next/image";
-import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { m, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { BrandName } from "@/components/fitness/shared";
 import logo from "@/app/icon.png";
 
-/* La marca del pie de /fitness y de /educativo, hecha botón: lleva a la
-   página principal de Bellido Asesoramientos (/bellido-asesoramientos).
-   Con el mouse encima se inclina hacia el puntero, como la tarjeta de perfil
-   del hub anterior: resorte, el logo, el logotipo y la flecha a distinta
-   profundidad (translateZ) y un brillo que sigue al puntero. Todo es
-   transform. Con el dedo no se inclina (el toque es para entrar) y con
-   "reducir movimiento" queda quieta. Sin aria-label: el nombre sale del
-   texto visible («Bellido Asesoramientos»), WCAG 2.5.3. */
+/* La marca del pie de /fitness y /educativo, hecha botón hacia /bellido-asesoramientos. Con el mouse se inclina
+   hacia el puntero (resorte, capas con translateZ y brillo; solo transform); con el dedo o con "reducir
+   movimiento" queda quieta.
+   Sin aria-label: el nombre sale del texto visible (WCAG 2.5.3). */
 const SPRING = { stiffness: 150, damping: 16, mass: 0.6 };
 const BASE_BG = "linear-gradient(135deg, #0F172A 0%, #0a0f1c 50%, #050505 100%)";
 
@@ -58,7 +54,7 @@ export default function BrandHubLink() {
 
   return (
     <div className="[perspective:700px]">
-      <motion.div style={{ rotateX: springX, rotateY: springY, y: springLift, transformStyle: "preserve-3d" }} className="rounded-full">
+      <m.div style={{ rotateX: springX, rotateY: springY, y: springLift, transformStyle: "preserve-3d" }} className="rounded-full">
         {/* <a> y no <Link>: /bellido-asesoramientos es un HTML estático (rewrite), no una ruta de React.
             Con <Link>, Next intenta precargarla como página (?_rsc=) y recibe un 404 en cada visita. */}
         <a
@@ -69,7 +65,7 @@ export default function BrandHubLink() {
           onBlur={reset}
           className="fit-focus group relative inline-flex min-h-11 items-center gap-3 rounded-full border border-[#C9A961]/35 py-2 pl-3 pr-4 shadow-[0_18px_40px_-20px_rgb(0_0_0/0.9),inset_0_1px_0_rgb(255_255_255/0.08)] transition-[border-color,box-shadow] duration-300 hover:border-cyan/50 hover:shadow-[0_22px_50px_-18px_rgb(0_229_255/0.35),inset_0_1px_0_rgb(255_255_255/0.1)] [transform-style:preserve-3d] active:scale-[0.98] motion-reduce:active:scale-100"
         >
-          <motion.span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[inherit]" style={{ background }} />
+          <m.span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[inherit]" style={{ background }} />
           <span className="relative shrink-0" style={{ transform: "translateZ(26px)" }}>
             <Image src={logo} alt="" width={32} height={32} className="h-8 w-8 object-contain drop-shadow-[0_6px_12px_rgb(0_0_0/0.6)]" />
           </span>
@@ -80,7 +76,7 @@ export default function BrandHubLink() {
             <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan transition-transform duration-200 motion-reduce:transition-none group-hover:translate-x-1" />
           </span>
         </a>
-      </motion.div>
+      </m.div>
     </div>
   );
 }

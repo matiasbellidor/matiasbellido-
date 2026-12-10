@@ -1,17 +1,14 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { Emoji } from "./emoji";
 import { EASE, FitnessSection, SectionHeading, WhatsAppButton } from "./shared";
 
-/* Cómo empezar: stepper visual de 4 pasos (formulario → objetivo →
-   rutina y dieta en ~2 días → seguimiento por WhatsApp), con cuándo pasa
-   cada uno. Mobile: riel vertical a la izquierda. Desktop: los nodos en
-   fila unidos por una línea que se dibuja al entrar. Los 4 cuadros miden
-   lo mismo (auto-rows-fr: todas las filas, o la fila entera en desktop,
-   toman el alto del cuadro más largo) y el chip de "cuándo" queda abajo.
-   Cierra con el CTA. */
+/* Cómo empezar: stepper de 4 pasos (formulario → objetivo → rutina y dieta en ~2 días → seguimiento por WhatsApp)
+   con cuándo pasa cada uno. Mobile: riel vertical a la izquierda; desktop: nodos en fila unidos por una línea que
+   se dibuja al entrar. Los 4 cuadros miden lo mismo (auto-rows-fr) y el chip de "cuándo" queda abajo. Cierra con
+   el CTA. */
 export default function FitnessSteps() {
   const { t } = useLanguage();
   const s = t.fitness.start;
@@ -27,7 +24,7 @@ export default function FitnessSteps() {
 
       <ol className="relative grid grid-cols-1 lg:grid-cols-4 auto-rows-fr gap-y-8 lg:gap-6">
         {/* Línea que une los nodos en desktop */}
-        <motion.span
+        <m.span
           aria-hidden="true"
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
@@ -36,7 +33,7 @@ export default function FitnessSteps() {
           className="hidden lg:block absolute top-6 left-6 right-[calc(25%-1.5rem)] h-0.5 origin-left rounded-full bg-gradient-to-r from-cyan via-cyan/60 to-cyan/30"
         />
         {s.steps.map((step, i) => (
-          <motion.li
+          <m.li
             key={step.title}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -62,7 +59,7 @@ export default function FitnessSteps() {
                 {step.when}
               </p>
             </div>
-          </motion.li>
+          </m.li>
         ))}
       </ol>
 

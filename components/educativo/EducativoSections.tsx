@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowRight, Check, ChevronDown, List, Pause, Play } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { EASE, FitnessSection, Reveal, SectionHeading, WhatsAppButton } from "@/components/fitness/shared";
@@ -22,10 +22,8 @@ import uniUTDT from "@/public/educativo/universidades/utdt.png";
 import uniUP from "@/public/educativo/universidades/up.png";
 import uniUSAL from "@/public/educativo/universidades/usal.png";
 
-/* Secciones de contenido de /educativo, con las mismas piezas que /fitness
-   (FitnessSection, SectionHeading, Reveal, .fit-surface). Propuesta corta:
-   una idea por tarjeta, una línea por idea. Un emoji de Apple por ítem, en
-   el mismo orden que t.educativo. */
+/* Secciones de contenido de /educativo con las piezas de /fitness (FitnessSection, SectionHeading, Reveal,
+   .fit-surface). Una idea por tarjeta y un emoji de Apple por ítem, en el orden de t.educativo. */
 const METHOD_EMOJIS: EmojiName[] = ["magnifier", "brick", "calendar"];
 const PROBLEM_EMOJIS: EmojiName[] = ["hourglass", "abacus", "brick", "anxious"];
 
@@ -39,47 +37,44 @@ const itemIn = (i: number, step = 0.08) => ({
 const H2 = "font-display text-[clamp(1.875rem,5.5vw,3rem)] font-bold leading-[1.1] tracking-tight text-fg";
 const EYEBROW = "text-xs font-semibold uppercase tracking-[0.3em] text-cyan mb-4";
 
-/* ── Método: tres tarjetas, justo después del hero ── */
+/* Método: tres tarjetas, justo después del hero. */
 export function EducativoMethod() {
   const { t } = useLanguage();
-  const m = t.educativo.method;
+  const method = t.educativo.method;
 
   return (
     <FitnessSection id="metodo">
-      <SectionHeading eyebrow={m.eyebrow} title={m.title} />
+      <SectionHeading eyebrow={method.eyebrow} title={method.title} />
       <ol className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
-        {m.steps.map((step, i) => (
-          <motion.li key={step.title} {...itemIn(i, 0.1)} className="fit-surface rounded-3xl p-6 flex flex-col">
+        {method.steps.map((step, i) => (
+          <m.li key={step.title} {...itemIn(i, 0.1)} className="fit-surface rounded-3xl p-6 flex flex-col">
             <div className="flex items-center justify-between gap-3">
               <span className="w-12 h-12 rounded-2xl bg-cyan/10 flex items-center justify-center" aria-hidden="true">
                 <Emoji name={METHOD_EMOJIS[i % METHOD_EMOJIS.length]} className="w-8 h-8" />
               </span>
               <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-cyan">
-                {m.stepLabel} {i + 1}
+                {method.stepLabel} {i + 1}
               </span>
             </div>
             <h3 className="mt-5 font-display text-xl font-semibold text-fg">{step.title}</h3>
             <p className="mt-1 text-sm md:text-base text-fg-soft leading-relaxed">{step.desc}</p>
-          </motion.li>
+          </m.li>
         ))}
       </ol>
     </FitnessSection>
   );
 }
 
-/* ── Quién soy: dos líneas. Sin proyectos ni nada del portfolio (pedido
-   de Matías); la vuelta al portfolio está solo en el pie. ── */
+/* Quién soy: dos líneas, sin proyectos ni nada del portfolio; la vuelta al portfolio está solo en el pie. */
 export function EducativoAbout() {
   const { t } = useLanguage();
   const a = t.educativo.about;
 
   return (
     <FitnessSection id="sobre-mi">
-      {/* Sin cajas (pedido de Matías, 2026-11-28): cada bloque va directo sobre el fondo y
-          alineado a la izquierda, con aire entre uno y otro. Escritorio: arriba, el texto y el
-          carrusel de universidades lado a lado; debajo, las materias a todo el ancho; al
-          final, el link al portfolio. Celular y tablet: una columna (texto, materias,
-          universidades, link). */}
+      {/* Sin cajas: cada bloque va directo sobre el fondo, alineado a la izquierda. Escritorio: texto y carrusel de
+         universidades lado a lado, materias debajo a todo el ancho y al final el link al portfolio. Celular y
+         tablet: una columna. */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-14 lg:items-center">
         <Reveal className="min-w-0 lg:col-start-1 lg:row-start-1">
           <p className={EYEBROW}>{a.eyebrow}</p>
@@ -108,7 +103,7 @@ export function EducativoAbout() {
   );
 }
 
-/* ── Materias: título, carrusel de materias, botones y niveles; sin caja. ── */
+/* Materias: título, carrusel, botones y niveles; sin caja. */
 function SubjectsBlock() {
   const { t } = useLanguage();
   const a = t.educativo.about;
@@ -125,16 +120,11 @@ function SubjectsBlock() {
   );
 }
 
-/* ── Universidades de los alumnos (pedido de Matías, 2026-11-28): carrusel de 3 filas
-   que se mueven en sentidos alternos, con fichas claras iguales (248 × 92 px) y cada
-   logo a color con el nombre de la universidad:
-   - "solo": el logo ya trae el nombre legible (Belgrano, San Andrés);
-   - "side": logo cuadrado o casi, con el nombre a su derecha (sello de la UCA,
-     águila de UCEMA, ITBA, USAL, di tella, UP);
-   - "stack": logo ancho (.UBA, UTN), con el nombre debajo.
-   Nunca el sello solo. Fuentes: Wikimedia Commons (dominio público; UdeSA y UCA,
-   CC BY-SA 4.0) y los sitios de UTDT y UCEMA. La aclaración (sin convenio ni
-   relación) va debajo, chica y apagada. ── */
+/* Universidades de los alumnos: carrusel de 3 filas en sentidos alternos, con fichas iguales (248 × 92 px) y cada
+   logo a color. Disposición: "solo" (el logo ya trae el nombre legible), "side" (logo cuadrado, nombre a la
+   derecha) y "stack" (logo ancho, nombre debajo); nunca el sello solo.
+   Fuentes: Wikimedia Commons (dominio público; UdeSA y UCA, CC BY-SA 4.0) y los sitios de UTDT y UCEMA. La
+   aclaración (sin convenio ni relación) va debajo, chica y apagada. */
 type UniLayout = "solo" | "side" | "stack";
 const UNIS_ROWS: { logo: StaticImageData; name: string; layout: UniLayout }[][] = [
   [
@@ -167,8 +157,8 @@ const uniSize = (logo: StaticImageData, layout: UniLayout) => {
   return { w: Math.round(h * aspect), h: Math.round(h) };
 };
 
-/* Velocidad de cada fila en px/s (las filas pares van al revés). El resto del comportamiento
-   (más lento con el mouse encima, deslizar, pausa con el foco del teclado) lo da useMarquee. */
+/* Velocidad de cada fila en px/s (las filas pares van al revés). El resto del comportamiento (más lento con el
+   mouse encima, deslizar, pausa con el foco del teclado) lo da useMarquee. */
 const UNI_SPEED = [22, 26, 24];
 
 function UniversitiesCarousel({ labelId, hint }: { labelId: string; hint: string }) {
@@ -190,8 +180,8 @@ function UniversitiesCarousel({ labelId, hint }: { labelId: string; hint: string
               height={h}
               sizes={`${w}px`}
               draggable={false}
-              /* Sin lazy: las fichas que esperan fuera de la franja (overflow
-                 hidden) no cuentan como visibles y entrarían en blanco */
+              /* Sin lazy: las fichas que esperan fuera de la franja (overflow hidden) no cuentan como visibles y
+                 entrarían en blanco */
               loading="eager"
               className="shrink-0 object-contain"
               style={{ width: w, height: h }}
@@ -243,12 +233,9 @@ function UniversitiesBlock() {
   );
 }
 
-/* ── Materias: carrusel que pasa solo (pedido de Matías, como la cinta del
-   hub anterior), más lento con el mouse encima, quieto fuera de pantalla y
-   con botón de pausa (WCAG 2.2.2). Abajo, "Ver lista completa" despliega
-   todas y "Consultar por otras materias" abre WhatsApp. La última materia
-   ("Y más: consultame la tuya") no va en el carrusel: la reemplaza ese botón.
-   Solo la primera copia del carrusel es accesible; la segunda va aria-hidden. ── */
+/* Materias: carrusel que pasa solo, más lento con el mouse encima, quieto fuera de pantalla y con botón de pausa
+   (WCAG 2.2.2). "Ver lista completa" despliega todas y "Consultar por otras materias" abre WhatsApp; la última ("Y
+   más: consultame la tuya") no va en el carrusel. Solo la primera copia es accesible: la segunda va aria-hidden. */
 /* px/s de la cinta de materias */
 const SUBJECTS_SPEED = [50];
 
@@ -260,8 +247,8 @@ function SubjectsCarousel() {
   const [paused, setPaused] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const listId = useId();
-  /* Se mueve siempre, más lento con el mouse encima y se desliza a mano (useMarquee);
-     el botón de al lado lo pausa si alguien lo prefiere */
+  /* Se mueve siempre, más lento con el mouse encima y se desliza a mano (useMarquee); el botón de al lado lo pausa
+     si alguien lo prefiere */
   useMarquee(wrapRef, { speeds: SUBJECTS_SPEED, paused });
 
   const chip = "whitespace-nowrap rounded-full border border-cyan/25 bg-cyan/5 px-4 py-2 text-sm font-medium text-fg";
@@ -295,8 +282,8 @@ function SubjectsCarousel() {
         </button>
       </div>
 
-      {/* Los dos botones, uno al lado del otro desde sm y alineados a la izquierda; en el
-          celular, uno debajo del otro y a todo el ancho */}
+      {/* Los dos botones, uno al lado del otro desde sm y alineados a la izquierda; en el celular, uno debajo del
+         otro y a todo el ancho */}
       <div className="mt-4 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <button
           type="button"
@@ -336,8 +323,8 @@ function SubjectsCarousel() {
   );
 }
 
-/* ── ¿Te pasa? + Beneficios incluidos: el problema a la izquierda y lo que
-   trae el pack de 20 clases a la derecha (los cinco, textuales). ── */
+/* ¿Te pasa? + beneficios incluidos: el problema a la izquierda y, a la derecha, lo que trae el pack de 20 clases
+   (los cinco, textuales). */
 export function EducativoProblem() {
   const { t } = useLanguage();
   const p = t.educativo.problem;
@@ -352,12 +339,12 @@ export function EducativoProblem() {
           </Reveal>
           <ul className="mt-8 space-y-3">
             {p.items.map((item, i) => (
-              <motion.li key={item} {...itemIn(i, 0.06)} className="flex items-center gap-4">
+              <m.li key={item} {...itemIn(i, 0.06)} className="flex items-center gap-4">
                 <span className="shrink-0 w-10 h-10 rounded-xl bg-cyan/10 flex items-center justify-center" aria-hidden="true">
                   <Emoji name={PROBLEM_EMOJIS[i % PROBLEM_EMOJIS.length]} />
                 </span>
                 <p className="text-base md:text-lg text-fg leading-snug">{item}</p>
-              </motion.li>
+              </m.li>
             ))}
           </ul>
           <Reveal className="mt-8">
@@ -386,9 +373,8 @@ export function EducativoProblem() {
   );
 }
 
-/* ── Cómo arrancar: el stepper de /fitness (FitnessSteps), con 3 pasos ──
-   Mobile: riel vertical. Desktop: nodos en fila unidos por una línea que se
-   dibuja al entrar. Los cuadros miden lo mismo (auto-rows-fr). */
+/* Cómo arrancar: el stepper de /fitness (FitnessSteps) con 3 pasos. Mobile: riel vertical; desktop: nodos en fila
+   unidos por una línea que se dibuja al entrar. Los cuadros miden lo mismo (auto-rows-fr). */
 export function EducativoSteps() {
   const { t } = useLanguage();
   const e = t.educativo;
@@ -399,7 +385,7 @@ export function EducativoSteps() {
       <SectionHeading eyebrow={s.eyebrow} title={s.title} />
 
       <ol className="relative grid grid-cols-1 lg:grid-cols-3 auto-rows-fr gap-y-6 lg:gap-6">
-        <motion.span
+        <m.span
           aria-hidden="true"
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
@@ -408,7 +394,7 @@ export function EducativoSteps() {
           className="hidden lg:block absolute top-6 left-6 right-[calc(33.333%-1.5rem)] h-0.5 origin-left rounded-full bg-gradient-to-r from-cyan via-cyan/60 to-cyan/30"
         />
         {s.steps.map((step, i) => (
-          <motion.li
+          <m.li
             key={step.title}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -435,7 +421,7 @@ export function EducativoSteps() {
                 {step.when}
               </p>
             </div>
-          </motion.li>
+          </m.li>
         ))}
       </ol>
 

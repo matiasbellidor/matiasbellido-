@@ -1,19 +1,9 @@
 import type { EducativoPackId } from "@/context/LanguageContext";
 
-/* ═════════════════════════════════════════════════════════════
-   /educativo — precios y links (lo que Matías actualiza a mano)
-
-   Los precios COPIAN los de la tienda online: no se sincronizan solos.
-   Si cambian en la tienda, actualizalos acá a mano.
-   La descripción de cada pack está en LanguageContext
-   (t.educativo.packs.descriptions[id]) porque va en español y en inglés.
-
-   La compra va por el carrito de la página (mismo flujo que /fitness:
-   Carrito → Mercado Pago → formulario). Los links de la tienda son
-   opcionales: con link, cada pack suma "Ver en la tienda" (otra pestaña) y
-   abajo aparece "Ver tienda completa". Vacíos (""), no se muestran: nunca
-   un link a "#".
-   ═════════════════════════════════════════════════════════════ */
+/* Precios y links de /educativo, que se actualizan a mano. Los precios copian los de la tienda online y no se
+   sincronizan solos. La descripción de cada pack vive en t.educativo.packs.descriptions[id] (español e inglés).
+   La compra va por el carrito de la página (Carrito → Mercado Pago → formulario). Los links de la tienda son
+   opcionales: con link, cada pack suma "Ver en la tienda"; vacíos ("") no se muestran, nunca un link a "#". */
 
 // TODO(Matías): pegá el link de la tienda completa (opcional). Vacío = no se muestra.
 export const STORE_CART_URL = "";
@@ -48,18 +38,14 @@ export const PACKS: EducativoPack[] = [
   { id: "clase", name: "Clase Particular", price: 27330, listPrice: null, buyUrl: "", group: "single", unit: "class" },
 ];
 
-/* Material de estudio publicado en GitHub Pages (repos públicos de Matías).
-   Vacío = el botón queda deshabilitado con "Próximamente".
-   TODO(Matías): si un palacio cambia de dirección, actualizá su link acá. */
+/* Material de estudio publicado en GitHub Pages. Vacío = botón deshabilitado con "Próximamente".
+   TODO(Matías): si un palacio cambia de dirección, actualizar su link. */
 export const MACRO_PALACE_URL = "https://matiasbellidor.github.io/3PMAC_2C2026/";
 export const STATS_PALACE_URL = "https://matiasbellidor.github.io/REC1PAE2/";
 
-/* Formulario de Google para después de pagar o para consultas (materia,
-   cuántas clases, fecha del examen, email, teléfono…). Es el link público de
-   respuesta (/viewform), no el de edición (/edit).
-   Cargado el 2026-11-19. Si algún día queda vacío, en el sitio publicado los
-   botones del formulario no aparecen (el carrito pide el comprobante por
-   WhatsApp) y en desarrollo se ve un aviso de que falta el link. */
+/* Formulario de Google para después de pagar o consultar: link público de respuesta (/viewform), no el de edición
+   (/edit). Si queda vacío, el sitio publicado oculta los botones del formulario (el carrito pide el comprobante
+   por WhatsApp) y en desarrollo avisa que falta. */
 export const EDU_FORM_URL: string = "https://docs.google.com/forms/d/e/1FAIpQLSeSXNJHKHVHYITD8eQU5VCLH1oxFmWuUd8wyOJ9mmC_5qGhLA/viewform";
 export const EDU_FORM_PREVIEW = EDU_FORM_URL === "" && process.env.NODE_ENV === "development";
 

@@ -5,12 +5,10 @@ import dynamic from "next/dynamic";
 import { Lock } from "lucide-react";
 import { founderLockText, useLanguage } from "@/context/LanguageContext";
 
-/* Candado del pie de /bellido-asesoramientos. Función TEMPORAL: para quitarla,
-   ver el bloque FOUNDER-LOCK de context/LanguageContext.tsx.
-   Casi invisible a propósito: ícono de 15 px al 20 % de opacidad, sin fondo,
-   borde, texto ni tooltip, con una zona táctil de 32 × 32 px. Se ve con el
-   foco del teclado. NEXT_PUBLIC_FOUNDER_ENABLED distinto de "true" lo saca.
-   El modal se baja recién al abrirlo (o antes, al pasar el mouse o el foco). */
+/* Candado del pie de /bellido-asesoramientos, función temporal: para quitarla, ver el bloque FOUNDER-LOCK de
+   context/LanguageContext.tsx. Casi invisible a propósito: ícono de 15 px al 20 % de opacidad, sin fondo, borde,
+   texto ni tooltip, con zona táctil de 32 × 32 px y visible con el foco del teclado. NEXT_PUBLIC_FOUNDER_ENABLED
+   distinto de "true" lo saca. El modal se baja recién al abrirlo (o antes, al pasar el mouse o el foco). */
 
 const ENABLED = process.env.NEXT_PUBLIC_FOUNDER_ENABLED === "true";
 const loadDialog = () => import("./PinDialog");

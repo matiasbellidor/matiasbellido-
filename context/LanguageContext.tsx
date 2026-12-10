@@ -1,19 +1,8 @@
 "use client";
 
-/* ============================================================================
-   ARCHIVO DE CONTENIDO DEL PORTFOLIO
-   ============================================================================
-
-   ESTE ES EL UNICO ARCHIVO QUE TENES QUE EDITAR PARA CAMBIAR TEXTOS.
-
-   Estructura:
-   - translations.es = todo el contenido en español
-   - translations.en = todo el contenido en inglés
-
-   IMPORTANTE: Si modificás un texto en español, también debés modificar
-   el equivalente en inglés (más abajo en el archivo) para que la traducción
-   funcione correctamente.
-   ============================================================================ */
+/* Contenido del portfolio: es el único archivo que hay que editar para cambiar textos. translations.es (español) y
+   translations.en (inglés) tienen la misma estructura: si se cambia un texto en uno, cambiar el equivalente en el
+   otro. */
 
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 
@@ -32,8 +21,8 @@ type ProjectItem = {
 };
 
 type ExperienceItem = {
-  /** Logo de la tarjeta (mapa en components/Experience.tsx). Atado al ítem, no a la posición:
-      sacar o reordenar una experiencia no corre los logos de las demás */
+  /** Logo de la tarjeta (mapa en components/Experience.tsx). Atado al ítem, no a la posición: sacar o reordenar
+      una experiencia no corre los logos de las demás */
   logo: "bellido" | "arcos" | "someclub" | "fiat" | "apolo";
   period: string;
   role: string;
@@ -41,10 +30,9 @@ type ExperienceItem = {
   type: string;
   desc: string;
   tags: string[];
-  /** Tarjeta agrupada (una empresa, varios puestos, como en LinkedIn): se dibuja como línea de
-      tiempo con estos puestos, del más nuevo al más viejo. `type` pasa a ser la línea de la
-      empresa (duración · país · modalidad) y `period`/`role`/`desc`/`tags` quedan como resumen
-      de respaldo (no se muestran) */
+  /** Tarjeta agrupada (una empresa, varios puestos, como en LinkedIn): se dibuja como línea de tiempo con estos
+      puestos, del más nuevo al más viejo. type pasa a ser la línea de la empresa (duración · país · modalidad);
+      period, role, desc y tags quedan como resumen de respaldo y no se muestran. */
   roles?: ExperienceRole[];
 };
 
@@ -71,15 +59,14 @@ type EducationItem = {
   /** Texto del enlace de la tarjeta; si falta, "Click para leer más →" */
   clickHint?: string;
   longDesc: string;
-  /** Secciones "Proyecto Destacado" de la vista ampliada (modal); con url llevan el
-      botón "Ver Proyecto" (las mismas 3 de descBullets, con su narrativa completa) */
+  /** Secciones "Proyecto Destacado" de la vista ampliada (modal); con url llevan el botón "Ver Proyecto" (las
+      mismas 3 de descBullets, con su narrativa completa) */
   projects?: { title: string; bullets: string[]; url?: string }[];
 };
 
-/* ── Landing de /fitness (Bellido Asesoramientos) ──
-   Contenido tomado del PDF de la propuesta (public/projects/Imagenes/
-   Bellido-Asesoramientos-Fitness.pdf). Lo que el PDF no trae (precios,
-   datos de clientes) queda vacío y la página muestra un texto de respaldo. */
+/* Landing de /fitness (Bellido Asesoramientos). Contenido tomado del PDF de la propuesta
+   (public/projects/Imagenes/Bellido-Asesoramientos-Fitness.pdf); lo que el PDF no trae (precios, datos de
+   clientes) queda vacío y la página muestra un texto de respaldo. */
 type FitnessPlan = {
   /** Identificador estable para el carrito (no cambiar aunque cambie el nombre) */
   id: string;
@@ -88,7 +75,8 @@ type FitnessPlan = {
   highlight: string;
   /** Lo que incluye (contenido del PDF, con palabras claras) */
   items: string[];
-  /** Lo que ESTE plan no trae y otros de su grupo sí (se muestra en gris, tachado, para que se entienda qué se pierde). Solo hechos de la lista de arriba. */
+  /** Lo que ESTE plan no trae y otros de su grupo sí (se muestra en gris, tachado, para que se entienda qué se
+      pierde). Solo hechos de la lista de arriba. */
   excluded?: string[];
   /** Precio en pesos argentinos, sin decimales. null → se muestra plans.priceFallback y no va al carrito */
   price: number | null;
@@ -194,7 +182,8 @@ type FitnessDict = {
     photoAlt: string;
     facts: { label: string; value: string }[];
     certsTitle: string;
-    /** Textuales, "Entidad — Título". No agregar otras. Las que tienen archivo en public/fitness/Certificados se pueden abrir. */
+    /** Textuales, "Entidad — Título". No agregar otras. Las que tienen archivo en public/fitness/Certificados se
+        pueden abrir. */
     certs: string[];
     /** Texto chico de las certificaciones que se pueden abrir */
     certView: string;
@@ -363,12 +352,10 @@ type FitnessDict = {
   };
 };
 
-/* ── Landing de /educativo (Bellido Asesoramientos Educativo) ──
-   Contenido del PDF de la propuesta (public/projects/Imagenes/
-   Bellido-Asesoramientos-Educativo.pdf, no se muestra en la página).
-   Propuesta corta y concisa (pedido de Matías): pocas palabras, nada
-   genérico, sin resultados ni testimonios inventados. Precios y links de la
-   tienda y de los palacios: components/educativo/data.ts. */
+/* Landing de /educativo (Bellido Asesoramientos Educativo). Contenido del PDF de la propuesta
+   (public/projects/Imagenes/Bellido-Asesoramientos-Educativo.pdf, que no se muestra en la página). Propuesta
+   corta: pocas palabras, nada genérico, sin resultados ni testimonios inventados. Precios y links de la tienda y
+   de los palacios: components/educativo/data.ts. */
 export type EducativoPackId = "promotion" | "support" | "tec" | "black" | "avanzado" | "smart" | "clase";
 
 type EducativoCard = { title: string; desc: string };
@@ -408,7 +395,8 @@ type EducativoDict = {
     subjectsTitle: string;
     /** Materias que da Matías, de más a menos pedidas (la última invita a consultar por otras) */
     subjects: string[];
-    /** Carrusel de materias: botón que despliega la lista completa, consulta por otras (WhatsApp) y pausa (WCAG 2.2.2) */
+    /** Carrusel de materias: botón que despliega la lista completa, consulta por otras (WhatsApp) y pausa (WCAG
+        2.2.2) */
     subjectsAll: string;
     subjectsHide: string;
     subjectsAsk: string;
@@ -445,7 +433,8 @@ type EducativoDict = {
     descriptions: Record<EducativoPackId, string>;
     /** Lo que incluye cada plan, textual de las fichas de la tienda de Matías */
     includes: Record<"black" | "avanzado" | "smart", string[]>;
-    /** Lo que ese plan NO trae (se muestra con "−"): beneficios que sí están en otro plan, para comparar de un vistazo */
+    /** Lo que ese plan NO trae (se muestra con "−"): beneficios que sí están en otro plan, para comparar de un
+        vistazo */
     excludes: Record<"black" | "avanzado" | "smart", string[]>;
     /** Títulos de las dos listas de un plan: lo que incluye y lo que no */
     yes: string;
@@ -575,11 +564,9 @@ type EducativoDict = {
   };
 };
 
-/* ── Hub de marca: /bellido-asesoramientos ──
-   La empresa, no la persona: qué problema resuelve, desde cuándo, cuántas
-   personas acompañó, el método, los servicios y, al final, el contacto de
-   Matías. Su historia personal ya está en /fitness y /educativo.
-   Solo datos que publican esas landings o que dio Matías (2023, +70). */
+/* Hub de marca (/bellido-asesoramientos): la empresa, no la persona. Qué problema resuelve, desde cuándo, cuántas
+   personas acompañó, el método, los servicios y, al final, el contacto de Matías; su historia personal ya está en
+   /fitness y /educativo. Solo datos que publican esas landings o que dio Matías (2023, +70). */
 type HubDict = {
   whatsappMessage: string;
   nav: {
@@ -661,9 +648,8 @@ type Dict = {
     ctaProjects: string;
     ctaAbout: string;
   };
-  /** Sección Servicios del inicio (components/Services.tsx): 4 tarjetas con
-      ícono por posición (Compass, BarChart3, Code2, Mic). Viñetas de la más
-      larga a la más corta. */
+  /** Sección Servicios del inicio (components/Services.tsx): 4 tarjetas con ícono por posición (Compass,
+      BarChart3, Code2, Mic) y viñetas de la más larga a la más corta. */
   services: {
     eyebrow: string;
     title: string;
@@ -766,9 +752,7 @@ type Dict = {
 };
 
 export const translations: Record<Lang, Dict> = {
-  // ==========================================================================
-  // ESPAÑOL
-  // ==========================================================================
+  // Español (translations.es)
   es: {
     nav: {
       home: "Inicio",
@@ -784,9 +768,8 @@ export const translations: Record<Lang, Dict> = {
       locationShort: "CABA",
       titleLine1: "Hola! Soy",
       titleLine2: "Matías Bellido",
-      // Lo que va entre **dobles asteriscos** se resalta con el color de acento.
-      // ⁠ (unión invisible) evita que "FCE-UBA" se corte en el guion; el guion
-      // no separable (‑) no sirve porque Inter no lo trae.
+      // Lo que va entre **dobles asteriscos** se resalta con el color de acento. La unión invisible (U+2060) evita
+      // que "FCE-UBA" se corte en el guion; el guion no separable (U+2011) no sirve porque Inter no lo trae.
       desc: "Estudiante de **Actuario** (FCE-⁠UBA), con foco en **Data Analysis** e IA aplicada. Construyo soluciones que convierten datos complejos en decisiones claras.",
       ctaProjects: "Ver Proyectos",
       ctaAbout: "Sobre mí",
@@ -1064,15 +1047,15 @@ export const translations: Record<Lang, Dict> = {
       ],
     },
 
-    // ───────────────── SECCIÓN PROYECTOS ─────────────────
+    // Sección Proyectos
     projects: {
       eyebrow: "Work",
       title: "Proyectos",
       digitalSubtitle: "Soluciones Digitales & IA",
       businessSubtitle: "Operaciones de Negocio",
 
-      // Fuente: README de Goat-Builders/agrocow. Es un prototipo sin métricas de
-      // precisión: no agregar cifras ni promesas que el código no cumple.
+      // Fuente: README de Goat-Builders/agrocow. Es un prototipo sin métricas de precisión: no agregar cifras ni
+      // promesas que el código no cumple.
       agrocow: {
         date: "Nov 2026",
         category: "Hackathon onchain · Twin Finance",
@@ -1140,7 +1123,7 @@ export const translations: Record<Lang, Dict> = {
         tags: ["Excel Solver", "Linear Programming", "Web Scraping", "Operations Research"],
       },
 
-      // ============ OPERACIONES DE NEGOCIO: IMPORTS BELLIDO ============
+      // Operaciones de negocio: Imports Bellido
       imports: {
         date: "Marzo 2025",
         category: "Importaciones - E-commerce",
@@ -1150,7 +1133,7 @@ export const translations: Record<Lang, Dict> = {
         tags: ["Importaciones", "USA-LATAM", "Negociación", "Logística"],
       },
 
-      // ============ OPERACIONES DE NEGOCIO: BELLIDO ASESORAMIENTOS ============
+      // Operaciones de negocio: Bellido Asesoramientos
       asesoramientos: {
         date: "Junio 2023",
         category: "Coaching & Educación",
@@ -1219,8 +1202,7 @@ export const translations: Record<Lang, Dict> = {
       },
     },
 
-    // ───────────────── LANDING /fitness (Bellido Asesoramientos) ─────────────────
-    // Fuente: PDF "Bellido Asesoramientos Fitness". Solo contenido de entrenamiento.
+    // Landing de /fitness (Bellido Asesoramientos)
     fitness: {
       whatsappMessage: "Hola Matías, vi la página de Bellido Asesoramientos. Mi objetivo es: ",
       nav: {
@@ -1680,9 +1662,8 @@ export const translations: Record<Lang, Dict> = {
       },
     },
 
-    // ─────────── LANDING /educativo (Bellido Asesoramientos Educativo) ───────────
-    // Fuente: PDF "Bellido Asesoramientos Educativo". Propuesta corta: pocas palabras,
-    // nada genérico ni con doble sentido. Precios y links: components/educativo/data.ts.
+    // Landing de /educativo (Bellido Asesoramientos Educativo). Fuente: PDF de la propuesta. Propuesta corta: pocas
+    // palabras, nada genérico ni con doble sentido. Precios y links: components/educativo/data.ts.
     educativo: {
       whatsappMessage: "Hola Matías, vi tu página de clases. Necesito ayuda con la materia: ",
       nav: {
@@ -2078,9 +2059,7 @@ export const translations: Record<Lang, Dict> = {
     },
   },
 
-  // ==========================================================================
-  // INGLÉS (ENGLISH)
-  // ==========================================================================
+  // Inglés (translations.en)
   en: {
     nav: {
       home: "Home",
@@ -2959,7 +2938,7 @@ export const translations: Record<Lang, Dict> = {
       },
     },
 
-    // ─────────── /educativo LANDING (Bellido Asesoramientos Educativo) ───────────
+    // Landing de /educativo (Bellido Asesoramientos Educativo)
     educativo: {
       whatsappMessage: "Hi Matías, I saw your tutoring page. I need help with this subject: ",
       nav: {
@@ -3355,14 +3334,12 @@ export const translations: Record<Lang, Dict> = {
   },
 };
 
-// FOUNDER-LOCK:START ─────────────────────────────────────────────────────────
-/* Textos del acceso privado del pie de /bellido-asesoramientos y de la guía
-   /bellido-asesoramientos/founder. Es una función TEMPORAL: para quitarla se
-   borra este bloque completo junto con app/bellido-asesoramientos/founder,
-   app/api/founder, components/founder-lock y lib/founder, y el
-   <FounderLock /> del pie (components/bellido-asesoramientos/HubFooter.tsx).
-   Acá solo hay textos de interfaz: el contenido de la guía vive en
-   lib/founder/guide.ts, que solo se ejecuta en el servidor. */
+// FOUNDER-LOCK:START
+/* Textos del acceso privado del pie de /bellido-asesoramientos y de la guía /bellido-asesoramientos/founder, una
+   función temporal: para quitarla se borra este bloque junto con app/bellido-asesoramientos/founder,
+   app/api/founder, components/founder-lock, lib/founder y el <FounderLock /> del pie
+   (components/bellido-asesoramientos/HubFooter.tsx). Acá solo hay textos de interfaz: el contenido de la guía vive
+   en lib/founder/guide.ts, que solo corre en el servidor. */
 export const founderLockText = {
   es: {
     button: "Acceso privado",
@@ -3429,7 +3406,7 @@ export const founderLockText = {
     langOther: "Español",
   },
 };
-// FOUNDER-LOCK:END ───────────────────────────────────────────────────────────
+// FOUNDER-LOCK:END
 
 const LanguageContext = createContext<{
   lang: Lang;

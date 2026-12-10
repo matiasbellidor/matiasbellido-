@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { preload } from "react-dom";
-/* Mismo material que /fitness (Liquid Glass, CTA, superficies, fuente de
-   marca Cinzel): se importa tal cual, sin copiarlo */
+/* Mismo material que /fitness (Liquid Glass, CTA, superficies, fuente de marca Cinzel): se importa tal cual, sin
+   copiarlo */
 import "../fitness/fitness.css";
+import MotionFull from "@/components/MotionFull";
 
 const BRAND_FONT = "/fitness/fonts/cinzel-latin.woff2";
 
@@ -30,9 +31,8 @@ export const metadata: Metadata = {
   },
 };
 
-/* /educativo es siempre oscuro, como /fitness. El script del layout raíz
-   solo fuerza oscuro en /fitness, así que este lo hace acá antes de que se
-   pinte el contenido (sin flash claro → oscuro con el tema claro guardado). */
+/* /educativo es siempre oscuro, como /fitness. El script del layout raíz solo fuerza oscuro en /fitness, así que
+   este lo hace antes de pintar (sin flash claro → oscuro con el tema claro guardado). */
 const FORCE_DARK = `document.documentElement.classList.add("dark")`;
 
 export default function EducativoLayout({ children }: { children: React.ReactNode }) {
@@ -40,7 +40,7 @@ export default function EducativoLayout({ children }: { children: React.ReactNod
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: FORCE_DARK }} />
-      {children}
+      <MotionFull>{children}</MotionFull>
     </>
   );
 }

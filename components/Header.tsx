@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, X, Languages, Sun, Moon } from "lucide-react";
@@ -19,9 +19,9 @@ export default function Header() {
   // Flag para ignorar scroll spy mientras hacemos scroll programático (al click)
   const ignoreScrollSpy = useRef(false);
 
-  // ORDEN CORRECTO (igual que app/page.tsx): Inicio → Servicios → Proyectos → Experiencia → Habilidades → Contacto
-  // NOTA: el id "bio" es el id real de la sección de Habilidades en el DOM
-  // (components/Bio.tsx usa <Section id="bio">), aunque el label sea "Habilidades/Skills".
+  // Orden igual al de app/page.tsx: Inicio → Servicios → Proyectos → Experiencia → Habilidades → Contacto. El id
+  // "bio" es el de la sección de Habilidades en el DOM (components/Bio.tsx usa <Section id="bio">), aunque el label
+  // diga "Habilidades/Skills".
   const navItems = [
     { href: "#home", label: t.nav.home, id: "home" },
     { href: "#servicios", label: t.nav.services, id: "servicios" },
@@ -31,7 +31,6 @@ export default function Header() {
     { href: "#contact", label: t.nav.contact, id: "contact" },
   ];
 
-  // Theme toggle
   useEffect(() => {
     const saved = localStorage.getItem("theme");
     const dark = saved !== "light";
@@ -52,10 +51,9 @@ export default function Header() {
     }
   };
 
-  // Scroll spy: la sección activa es la que tiene el centro más cerca del
-  // centro de la pantalla. Las posiciones se miden una vez y de nuevo solo
-  // cuando algo cambia de tamaño (ResizeObserver), no en cada cuadro del
-  // scroll (cada medición forzaba un layout).
+  // Scroll spy: la sección activa es la que tiene el centro más cerca del centro de la pantalla. Las posiciones se
+  // miden una vez y de nuevo solo cuando algo cambia de tamaño (ResizeObserver), no en cada cuadro del scroll (cada
+  // medición forzaba un layout).
   useEffect(() => {
     let ticking = false;
     let centers: { id: string; center: number }[] = [];
@@ -119,7 +117,7 @@ export default function Header() {
     window.addEventListener("resize", remeasure, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     measure();
-    handleScroll(); // run once on mount
+    handleScroll();
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", remeasure);
@@ -128,17 +126,16 @@ export default function Header() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Cuando hacés click en un nav link, fijamos la sección activa inmediatamente
-  // y deshabilitamos el scroll spy por un momento para evitar flicker
+  // Cuando hacés click en un nav link, fijamos la sección activa inmediatamente y deshabilitamos el scroll spy por un
+  // momento para evitar flicker
   const handleNavClick = (id: string) => {
     setActiveSection(id);
     ignoreScrollSpy.current = true;
     setTimeout(() => { ignoreScrollSpy.current = false; }, 800);
-    /* Las secciones de abajo cargan aparte y cambian el alto de la página mientras
-       dura el scroll suave: se llegaba pasado (Contacto quedaba 200 px más abajo).
-       Al terminar el scroll se mide de nuevo y se corrige una vez, SOLO si la persona
-       no tocó nada: cualquier rueda, toque, tecla o arrastre cancela la corrección
-       (si no, al bajar a mirar el pie la página volvía sola hacia arriba). */
+    /* Las secciones de abajo cargan aparte y cambian el alto de la página durante el scroll suave: se llegaba
+       pasado (Contacto quedaba 200 px más abajo). Al terminar el scroll se mide de nuevo y se corrige una vez,
+       solo si la persona no tocó nada: cualquier rueda, toque, tecla o arrastre cancela la corrección (si no, al
+       bajar a mirar el pie la página volvía sola hacia arriba). */
     let cancelled = false;
     const events = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
     const stop = () => {
@@ -168,7 +165,7 @@ export default function Header() {
   return (
     <AnimatePresence>
       {!isModalOpen && (
-        <motion.header
+        <m.header
           initial={{ y: -100 }}
           animate={{ y: 0 }}
           exit={{ y: -100 }}
@@ -176,25 +173,17 @@ export default function Header() {
           className="fixed top-4 left-0 right-0 z-50 px-3 sm:px-4 md:px-8"
         >
           <div className="max-w-7xl mx-auto">
-            {/* Grid de 3 columnas (no flex justify-between): el logo (32px) pesa mucho
-                menos que los controles de la derecha (idioma + tema, ~114px), así que
-                con justify-between el nav del medio quedaba corrido a la izquierda, más
-                cerca del logo que del borde derecho. Con columnas 1fr/auto/1fr las dos
-                columnas de los costados reparten el espacio sobrante en partes iguales
-                y el nav queda centrado en la píldora entera, sin importar cuánto pese
-                cada lado.
-                col-start-{1,2,3} fijo en cada hijo: en mobile el <nav> del medio es
-                display:none, y sin esto el acomodo automático de la grilla (que solo
-                sabe seguir el orden del documento, no las columnas pensadas para cada
-                uno) corría los controles de la derecha a la columna del medio en vez de
-                la 3.ª, dejando un hueco vacío en el borde derecho de la píldora. */}
+            {/* Grid de 3 columnas 1fr/auto/1fr y no flex justify-between: el logo (32 px) pesa mucho menos que los
+               controles de la derecha (~114 px) y con justify-between el nav quedaba corrido hacia el logo. Así
+               los costados reparten el espacio sobrante por igual y el nav queda centrado en la píldora.
+               col-start-{1,2,3} fijo en cada hijo: en mobile el <nav> del medio es display:none y, sin esto, la
+               grilla (que sigue el orden del documento) pasaba los controles de la derecha a la columna del medio
+               y dejaba un hueco en el borde derecho. */}
             <div className="glass-nav rounded-full px-3 sm:px-4 md:px-6 py-2.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-              {/* Logo */}
               <Link href="#home" onClick={() => handleNavClick("home")} aria-label="Bellido Matías" className="col-start-1 shrink-0 flex items-center justify-self-start">
                 <Image src={logo} alt="Matías Bellido" width={32} height={32} priority className="w-8 h-8 object-contain" />
               </Link>
 
-              {/* Desktop nav */}
               <nav className="col-start-2 hidden md:flex items-center gap-0.5 lg:gap-1 justify-self-center">
                 {navItems.map((item) => (
                   <Link
@@ -214,7 +203,7 @@ export default function Header() {
                   >
                     {item.label}
                     {activeSection === item.id && item.id !== "contact" && (
-                      <motion.div
+                      <m.div
                         layoutId="activeSection"
                         className="absolute bottom-0 left-2 right-2 h-0.5 bg-cyan rounded-full"
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
@@ -224,7 +213,6 @@ export default function Header() {
                 ))}
               </nav>
 
-              {/* Right side */}
               <div className="col-start-3 flex shrink-0 items-center gap-2 justify-self-end">
                 <button
                   onClick={handleLangToggle}
@@ -234,7 +222,7 @@ export default function Header() {
                 >
                   <Languages className="w-4 h-4 text-cyan" />
                   <AnimatePresence mode="wait">
-                    <motion.span
+                    <m.span
                       key={lang}
                       initial={{ opacity: 0, y: -3 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -243,7 +231,7 @@ export default function Header() {
                       className="text-xs uppercase font-mono text-fg-soft"
                     >
                       {lang}
-                    </motion.span>
+                    </m.span>
                   </AnimatePresence>
                 </button>
 
@@ -254,13 +242,13 @@ export default function Header() {
                 >
                   <AnimatePresence mode="wait">
                     {isDark ? (
-                      <motion.div key="sun" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                      <m.div key="sun" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
                         <Sun className="w-4 h-4 text-cyan" />
-                      </motion.div>
+                      </m.div>
                     ) : (
-                      <motion.div key="moon" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                      <m.div key="moon" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.2 }}>
                         <Moon className="w-4 h-4 text-cyan" />
-                      </motion.div>
+                      </m.div>
                     )}
                   </AnimatePresence>
                 </button>
@@ -278,7 +266,7 @@ export default function Header() {
 
             <AnimatePresence>
               {mobileMenuOpen && (
-                <motion.nav
+                <m.nav
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
@@ -299,11 +287,11 @@ export default function Header() {
                       {item.label}
                     </Link>
                   ))}
-                </motion.nav>
+                </m.nav>
               )}
             </AnimatePresence>
           </div>
-        </motion.header>
+        </m.header>
       )}
     </AnimatePresence>
   );

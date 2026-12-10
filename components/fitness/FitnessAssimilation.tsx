@@ -1,12 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { EASE, FitnessSection, SectionHeading } from "./shared";
 
-/* Asimilación del deportista (PDF): los tres primeros meses como una línea
-   de tiempo */
+/* Asimilación del deportista (PDF): los tres primeros meses como una línea de tiempo */
 export default function FitnessAssimilation() {
   const { t } = useLanguage();
   const a = t.fitness.assimilation;
@@ -17,7 +16,7 @@ export default function FitnessAssimilation() {
 
       <ol className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
         {a.months.map((desc, i) => (
-          <motion.li
+          <m.li
             key={i}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -36,7 +35,7 @@ export default function FitnessAssimilation() {
                 className="hidden md:block absolute top-1/2 -right-5 w-4 h-4 -translate-y-1/2 text-cyan/60"
               />
             )}
-          </motion.li>
+          </m.li>
         ))}
       </ol>
     </FitnessSection>

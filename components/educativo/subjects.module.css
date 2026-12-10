@@ -1,7 +1,6 @@
-/* Carrusel de materias de /educativo. La lista va dos veces: al llegar al ancho de una
-   está donde empezó. Lo mueve useMarquee (transform): siempre, más lento con el mouse
-   encima, y se desliza con el dedo, el mouse o la rueda horizontal; el botón de al lado lo
-   pausa. Con "reducir movimiento" es una lista quieta, en varias líneas. */
+/* Carrusel de materias de /educativo. La lista va dos veces: al llegar al ancho de una está donde empezó. Lo mueve
+   useMarquee (transform): siempre, más lento con el mouse encima, y se desliza con el dedo, el mouse o la rueda
+   horizontal; el botón de al lado lo pausa. Con "reducir movimiento" es una lista quieta, en varias líneas. */
 .marquee {
   overflow: hidden;
   /* el gesto vertical sigue moviendo la página; el horizontal lo toma el carrusel */
@@ -53,10 +52,9 @@
   }
 }
 
-/* Universidades de los alumnos: 3 filas de fichas claras iguales (248 × 92). Las mueve un
-   script (transform, en EducativoSections.tsx) en sentidos alternos: con el mouse encima
-   van más lento sin frenarse, y se pueden deslizar con el dedo, el mouse o la rueda
-   horizontal. Con "reducir movimiento": fichas quietas, en varias líneas. */
+/* Universidades de los alumnos: 3 filas de fichas claras iguales (248 × 92) que mueve un script (transform, en
+   EducativoSections.tsx) en sentidos alternos: con el mouse encima van más lento sin frenarse y se deslizan con el
+   dedo, el mouse o la rueda horizontal. Con "reducir movimiento": fichas quietas, en varias líneas. */
 .unis {
   margin-top: 20px;
   display: grid;

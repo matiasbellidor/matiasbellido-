@@ -3,10 +3,9 @@
 import { Fragment, useEffect, useRef } from "react";
 import { useInView, useReducedMotion } from "framer-motion";
 
-/* Cada letra cae a su lugar al entrar en pantalla. Un solo
-   requestAnimationFrame lanza cada letra cuando le toca (cada STAGGER_MS) con
-   la Web Animations API: no dispara eventos en el DOM y se animan ~25 letras a
-   la vez (con una animación CSS con delay por letra eran ~330 capas). */
+/* Cada letra cae a su lugar al entrar en pantalla. Un solo requestAnimationFrame lanza cada una con la Web
+   Animations API (cada STAGGER_MS): no dispara eventos en el DOM y evita las ~330 capas de una animación CSS con
+   delay por letra. */
 
 const STAGGER_MS = 12;
 const DURATION_MS = 300;
@@ -34,8 +33,8 @@ export default function DropInText({
       el.style.opacity = "1";
       el.style.transform = "none";
     };
-    /* Con "reducir movimiento" las letras ya se ven quietas por CSS (.drop-char en globals.css):
-       solo se fija el estado final, sin animar */
+    /* Con "reducir movimiento" las letras ya se ven quietas por CSS (.drop-char en globals.css): solo se fija el
+       estado final, sin animar */
     if (reduced || typeof chars[0]?.animate !== "function") {
       chars.forEach(settle);
       return;
@@ -61,13 +60,13 @@ export default function DropInText({
   }, [shown, text, reduced]);
 
   if (typeof text !== "string" || !text) return null;
-  /* Siempre la misma estructura (también con "reducir movimiento"): useReducedMotion da false en el
-     servidor y true en el cliente, y un <p> distinto rompía la hidratación de Habilidades (#425) */
+  /* Siempre la misma estructura (también con "reducir movimiento"): useReducedMotion da false en el servidor y
+     true en el cliente, y un <p> distinto rompía la hidratación de Habilidades (#425) */
 
   return (
     <p ref={ref} className={className}>
-      {/* El texto entero para lectores de pantalla (aria-label no vale en un <p>);
-          las letras animadas quedan ocultas para ellos */}
+      {/* El texto entero para lectores de pantalla (aria-label no vale en un <p>); las letras animadas quedan
+         ocultas para ellos */}
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">
         {text.split(" ").map((w, wi, words) => (

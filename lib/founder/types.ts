@@ -1,5 +1,5 @@
-/* Forma de la guía privada. Solo tipos (sin "server-only"): los componentes
-   cliente que la dibujan los importan con `import type`, que no deja código. */
+/* Forma de la guía privada. Solo tipos (sin "server-only"): los componentes cliente que la dibujan los importan
+   con `import type`, que no deja código. */
 
 export type GuideBullet = string | { lead: string; text: string };
 
@@ -17,8 +17,8 @@ export type GuideRole = {
   title: string;
   /** Fechas como las muestra LinkedIn ("jun. de 2023 - actualidad") */
   dates: string;
-  /** Inicio y fin ("2023-06"); sin fin, es un cargo actual. La duración
-      ("3 años 6 meses") se calcula con esto, como LinkedIn */
+  /** Inicio y fin ("2023-06"); sin fin, es un cargo actual. La duración ("3 años 6 meses") se calcula con esto,
+      como LinkedIn */
   start: string;
   end?: string;
   /** Descripción del cargo, lista para copiar (límite de LinkedIn: 2000) */
@@ -51,8 +51,8 @@ export type GuideExperience = {
   markers: string[];
   skillsLabel: string;
   companies: GuideCompany[];
-  /** Empresas cuyos textos se muestran para copiar debajo del esquema. Sin
-      este campo van todas; con [] no va ninguna (el esquema solo ilustra) */
+  /** Empresas cuyos textos se muestran para copiar debajo del esquema. Sin este campo van todas; con [] no va
+      ninguna (el esquema solo ilustra) */
   copyCompanies?: string[];
 };
 
@@ -70,8 +70,8 @@ export type GuideBlock = {
   experience?: GuideExperience;
 };
 
-/* Piezas con la identidad de la marca que la guía dibuja en el navegador
-   (canvas, al tamaño exacto) y se descargan como PNG */
+/* Piezas con la identidad de la marca que la guía dibuja en el navegador (canvas, al tamaño exacto) y se descargan
+   como PNG */
 export type ArtworkKind = "banner" | "cover" | "logo" | "post";
 export type PostLayout = "hero" | "steps" | "services" | "quote" | "stat";
 
@@ -108,8 +108,8 @@ export type GuideReference = {
   featured?: string[];
 };
 
-/* Color de una sección: cada una tiene el suyo para ver de un vistazo cuándo
-   se cambia de sección (el cian queda para pestañas activas y acciones) */
+/* Color de una sección: cada una tiene el suyo para ver de un vistazo cuándo se cambia de sección (el cian queda
+   para pestañas activas y acciones) */
 export type BandTone = "gold" | "violet" | "emerald" | "rose" | "blue";
 
 /* Una sección: franja de color con su número, título, resumen y bloques */

@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { Download, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useModal } from "@/context/ModalContext";
 
-/* Vista previa y descarga del CV en la misma página, en el idioma elegido. Son dos
-   PDF en /public (el mismo CV en cada idioma): para actualizarlo se reemplaza el
-   archivo con el mismo nombre. `download` fija el nombre del archivo guardado. */
+/* Vista previa y descarga del CV en el idioma elegido. Son dos PDF en /public (uno por idioma): para actualizarlos
+   se reemplaza el archivo con el mismo nombre. */
 const CV_FILES = {
   es: "Matias_Bellido_Data_Analytics_CV.ES.pdf",
   en: "Matias_Bellido_Data_Analytics_CV.EN.pdf",
@@ -20,8 +19,8 @@ export default function CVModal({ open, onClose }: { open: boolean; onClose: () 
   const CV_FILENAME = CV_FILES[lang === "en" ? "en" : "es"];
   const CV_PATH = `/${CV_FILENAME}`;
 
-  /* Oculta el header, bloquea el scroll de fondo y cierra con Esc
-     (mismo comportamiento que los modales de Proyectos) */
+  /* Oculta el header, bloquea el scroll de fondo y cierra con Esc (mismo comportamiento que los modales de
+     Proyectos) */
   useEffect(() => {
     if (!open) return;
     setGlobalModalOpen(true);
@@ -39,7 +38,7 @@ export default function CVModal({ open, onClose }: { open: boolean; onClose: () 
     <AnimatePresence>
       {open && (
         <>
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -47,7 +46,7 @@ export default function CVModal({ open, onClose }: { open: boolean; onClose: () 
             className="fixed inset-0 z-[60] modal-overlay"
           />
           <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 md:p-8 pointer-events-none">
-            <motion.div
+            <m.div
               role="dialog"
               aria-modal="true"
               aria-label="Curriculum Vitae"
@@ -95,8 +94,8 @@ export default function CVModal({ open, onClose }: { open: boolean; onClose: () 
                 </button>
               </div>
 
-              {/* Vista previa. Algunos navegadores mobile no muestran PDFs
-                  embebidos: para esos queda el botón de descarga. */}
+              {/* Vista previa. Algunos navegadores mobile no muestran PDFs embebidos: para esos queda el botón de
+                 descarga. */}
               <iframe
                 src={`${CV_PATH}#view=FitH`}
                 title={lang === "es" ? "Vista previa del CV de Matías Bellido" : "Matías Bellido's resume preview"}
@@ -107,7 +106,7 @@ export default function CVModal({ open, onClose }: { open: boolean; onClose: () 
                   ? "¿No ves la vista previa? Usá el botón de descarga."
                   : "Can't see the preview? Use the download button."}
               </p>
-            </motion.div>
+            </m.div>
           </div>
         </>
       )}

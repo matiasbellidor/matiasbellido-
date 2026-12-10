@@ -8,18 +8,12 @@ import { useLanguage } from "@/context/LanguageContext";
 import handshake from "@/public/fitness/emojis/handshake.png";
 import linkedinLogo from "@/public/logos/linkedin.png";
 
-/* Aviso lateral al llegar a la sección de contacto: "también podés contactarme
-   por LinkedIn". Es el mismo patrón del aviso de Palacio Macro (receta
-   receta-pedido-recomendacion-linkedin del vault): tarjeta fija abajo a la
-   derecha (en el celular, de borde a borde), emoji con una animación corta,
-   botón azul de LinkedIn con el PNG de su logo y una ✕ que lo cierra hasta la
-   próxima carga. No se guarda nada en localStorage.
-
-   - Aparece cuando el pie (#contact) entra en la parte de arriba de la pantalla.
-   - Se corre solo cuando ya se ve el bloque de contacto completo (#contact-panel),
-     que trae LinkedIn: ahí es redundante y tapaba la columna. Vuelve al subir.
-   - Se esconde con el modal del CV abierto.
-   - Visible solo con el estado "on": invisible lo saca del orden de tabulación. */
+/* Aviso al llegar a la sección de contacto: "también podés contactarme por LinkedIn". Tarjeta fija abajo a la
+   derecha (de borde a borde en el celular) con un emoji animado, el botón azul de LinkedIn y una ✕ que lo cierra
+   hasta la próxima carga; no guarda nada en localStorage.
+   Aparece cuando el pie (#contact) entra en la parte de arriba de la pantalla; se corre cuando ya se ve el bloque
+   de contacto completo (#contact-panel), donde es redundante, y vuelve al subir; se esconde con el modal del CV
+   abierto. Visible solo con el estado "on": invisible lo saca del orden de tabulación. */
 export default function ContactNotice({ href, suppressed }: { href: string; suppressed: boolean }) {
   const { t } = useLanguage();
   const n = t.footer.notice;
@@ -76,8 +70,8 @@ export default function ContactNotice({ href, suppressed }: { href: string; supp
         <div className="min-w-0">
           <p className="text-[15px] font-semibold leading-tight text-fg">{n.title}</p>
           <p className="mt-1 text-sm leading-snug text-fg-soft">{n.text}</p>
-          {/* Pill simétrica: logo a la izquierda y un hueco del mismo ancho a la derecha,
-              así el texto queda centrado. El logo va tal cual, sin círculo ni borde blanco. */}
+          {/* Pill simétrica: logo a la izquierda y un hueco del mismo ancho a la derecha, así el texto queda
+             centrado. El logo va tal cual, sin círculo ni borde blanco. */}
           <a
             href={href}
             target="_blank"

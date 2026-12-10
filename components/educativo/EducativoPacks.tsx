@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Check, Minus } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { EASE, FitnessSection, Reveal, SectionHeading, WhatsAppButton } from "@/components/fitness/shared";
@@ -8,14 +8,10 @@ import { Emoji } from "./emoji";
 import { AddToCartButton } from "./cart";
 import { PACKS, STORE_CART_URL, discountPct, formatPrice, savingVsSingle, unitPrice, type EducativoPack } from "./data";
 
-/* ── Packs y servicios ──
-   Precios en data.ts; descripciones en t.educativo.packs.
-   Se compra con el carrito de la página, como en /fitness: "🛒 Agregar al
-   carrito" es la acción principal de cada pack y "Consultar" (WhatsApp) la
-   tranquila. Los links de la tienda son opcionales y secundarios.
-   Arriba los tres packs de clases en tarjetas de vidrio (el Promotion Pack
-   destacado); abajo, planes y clase suelta en filas, para que la página
-   siga corta. */
+/* Packs y servicios. Precios en data.ts; descripciones en t.educativo.packs. Se compra con el carrito, como en
+   /fitness: "🛒 Agregar al carrito" es la acción principal y "Consultar" (WhatsApp) la tranquila; los links de la
+   tienda son opcionales. Arriba, los tres packs en tarjetas de vidrio (Promotion Pack destacado); abajo, planes y
+   clase suelta en filas para que la página siga corta. */
 export default function EducativoPacks() {
   const { t } = useLanguage();
   const p = t.educativo.packs;
@@ -33,7 +29,7 @@ export default function EducativoPacks() {
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
         {packs.map((pack, i) => (
-          <motion.div
+          <m.div
             key={pack.id}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -42,7 +38,7 @@ export default function EducativoPacks() {
             className="min-w-0"
           >
             <PackCard pack={pack} />
-          </motion.div>
+          </m.div>
         ))}
       </div>
 
@@ -116,8 +112,8 @@ function Price({ pack, compact = false, className = "" }: { pack: EducativoPack;
       )}
       <p className={`mt-1 font-display font-bold text-fg tabular-nums ${compact ? "text-2xl" : "text-3xl"}`}>{formatPrice(pack.price, lang)}</p>
       <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-fg-muted">{pack.unit === "month" ? p.perMonth : p.perClass}</p>
-      {/* Packs: la métrica que se compara (precio por clase) y el ahorro contra la clase suelta,
-          calculados con los mismos datos que el precio */}
+      {/* Packs: la métrica que se compara (precio por clase) y el ahorro contra la clase suelta, calculados con los
+         mismos datos que el precio */}
       {unit !== null && (
         <p className={`mt-2 text-sm leading-snug text-fg-soft tabular-nums ${compact ? "md:text-right" : ""}`}>
           {p.unitPrice.replace("{price}", formatPrice(unit, lang))}
@@ -128,9 +124,8 @@ function Price({ pack, compact = false, className = "" }: { pack: EducativoPack;
   );
 }
 
-/* Link opcional a la tienda: "Ver en la tienda" solo si el pack tiene buyUrl.
-   Cada descripción dice todo lo que incluye el pack: la página no manda a la
-   tienda para entender qué se compra (pedido de Matías). */
+/* Link opcional a la tienda ("Ver en la tienda", solo si el pack tiene buyUrl). Cada descripción dice todo lo que
+   incluye: la página no manda a la tienda para entender qué se compra. */
 function PackStoreLink({ pack }: { pack: EducativoPack }) {
   const { t } = useLanguage();
   const p = t.educativo.packs;
@@ -161,10 +156,9 @@ function IncludeItem({ item }: { item: string }) {
   );
 }
 
-/* Planes y clase suelta: una fila por opción (nombre, una línea y todo lo
-   que incluye · precio · acciones). La lista de cada plan es la de su ficha
-   en la tienda: la persona entiende acá qué compra, sin salir de la página.
-   En el celular se apila y los botones van a todo el ancho. */
+/* Planes y clase suelta: una fila por opción (nombre, una línea, lo que incluye · precio · acciones), con la lista
+   de la ficha de la tienda para entender qué se compra sin salir. En el celular se apila y los botones van a todo
+   el ancho. */
 function OtherRow({ pack, index }: { pack: EducativoPack; index: number }) {
   const { t } = useLanguage();
   const p = t.educativo.packs;
@@ -173,7 +167,7 @@ function OtherRow({ pack, index }: { pack: EducativoPack; index: number }) {
   const excludes = pack.id in p.excludes ? p.excludes[pack.id as keyof typeof p.excludes] : [];
 
   return (
-    <motion.li
+    <m.li
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -40px 0px" }}
@@ -226,6 +220,6 @@ function OtherRow({ pack, index }: { pack: EducativoPack; index: number }) {
           <PackStoreLink pack={pack} />
         </div>
       </article>
-    </motion.li>
+    </m.li>
   );
 }

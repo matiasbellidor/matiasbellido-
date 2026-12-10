@@ -2,20 +2,15 @@
 
 import { useEffect, useRef, type RefObject } from "react";
 
-/* Regla de Matías para TODOS los carruseles (2026-11-28): se mueven siempre; con el mouse
-   encima van más lentos, sin frenarse; y se pueden deslizar para llevarlos más rápido o
-   adonde uno quiera. Este hook la cumple en los de /educativo (materias y universidades):
-
-   - cada fila (`[data-marquee-row]`, o el propio contenedor si lo lleva) es un visor con
-     overflow oculto cuyo primer hijo es la pista (dos copias seguidas de la lista); la
-     pista se mueve con transform y el desplazamiento da la vuelta cada una copia;
-   - velocidad en px/s por fila; las filas impares van al revés;
-   - mouse encima: HOVER_RATE de la velocidad, sin frenar;
-   - deslizar con el dedo o el mouse (arrastrando), con la rueda o el trackpad en horizontal
-     o con las flechas del teclado; al soltar sigue con el envión y vuelve solo a su ritmo;
-   - quieto fuera de pantalla, con el foco del teclado (si `pauseOnFocus`) y mientras `paused`
-     (el botón de pausa del carrusel de materias);
-   - con "reducir movimiento" no se mueve (el CSS muestra la lista quieta, en varias líneas). */
+/* Carruseles que se mueven siempre: con el mouse encima van más lentos, sin frenarse, y se pueden deslizar para
+   llevarlos más rápido o adonde uno quiera (los de /educativo: materias y universidades).
+   - Cada fila ([data-marquee-row], o el propio contenedor) es un visor con overflow oculto; su primer hijo es la
+     pista (dos copias seguidas de la lista), que se mueve con transform y da la vuelta cada una copia. Velocidad
+     en px/s por fila; las impares van al revés.
+   - Mouse encima: HOVER_RATE de la velocidad. Se desliza con dedo o mouse, rueda o trackpad horizontal y flechas
+     del teclado; al soltar sigue con el envión y vuelve a su ritmo.
+   - Quieto fuera de pantalla, con el foco del teclado (si pauseOnFocus) y mientras paused. Con "reducir
+     movimiento" no se mueve: el CSS muestra la lista quieta en varias líneas. */
 const HOVER_RATE = 0.35;
 const FRICTION = 3.5;
 
@@ -139,8 +134,8 @@ export function useMarquee(
         r.drag = null;
         delete el.dataset.dragging;
         if (d.moved >= 6) {
-          // Al soltar un arrastre el navegador dispara un clic sobre el visor: se traga para que
-          // ningún otro (como el de "ir a la sección de abajo") lo tome por un clic de verdad
+          // Al soltar un arrastre el navegador dispara un clic sobre el visor: se traga para que ningún otro (como el
+          // de "ir a la sección de abajo") lo tome por un clic de verdad
           r.swallowClick = true;
           setTimeout(() => { r.swallowClick = false; }, 0);
           // El envión solo si el dedo o el mouse seguía moviéndose al soltar

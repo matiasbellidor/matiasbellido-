@@ -1,24 +1,20 @@
 import "server-only";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
-/* Sesión del acceso privado (función temporal, ver FOUNDER-LOCK en
-   context/LanguageContext.tsx). El PIN y el secreto solo existen como
-   variables de entorno del servidor: nunca llegan al navegador ni al repo.
-
-   La cookie guarda `v1.<vencimiento>.<firma>`. La firma es HMAC-SHA256 con
-   FOUNDER_COOKIE_SECRET: sin el secreto no se puede fabricar una cookie ni
-   estirar su vencimiento. */
+/* Sesión del acceso privado (función temporal, ver FOUNDER-LOCK en context/LanguageContext.tsx). El PIN y el
+   secreto solo existen como variables de entorno del servidor: nunca llegan al navegador ni al repo. La cookie
+   guarda v1.<vencimiento>.<firma>; la firma es HMAC-SHA256 con FOUNDER_COOKIE_SECRET, así que sin el secreto no se
+   puede fabricar una cookie ni estirar su vencimiento. */
 
 export const FOUNDER_COOKIE = "bellido_founder";
-/* La cookie solo viaja a la guía (y a los pedidos internos de Next para esa
-   ruta), no al resto del sitio */
+/* La cookie solo viaja a la guía (y a los pedidos internos de Next para esa ruta), no al resto del sitio */
 export const FOUNDER_COOKIE_PATH = "/bellido-asesoramientos/founder";
 export const SESSION_SECONDS = 12 * 60 * 60;
 
 const secret = () => process.env.FOUNDER_COOKIE_SECRET ?? "";
 
-/* Apagado si falta el flag público, si el PIN no son 4 números o si el
-   secreto es corto: con una variable mal cargada en Vercel no se abre nada */
+/* Apagado si falta el flag público, si el PIN no son 4 números o si el secreto es corto: con una variable mal
+   cargada en Vercel no se abre nada */
 export function founderEnabled() {
   return (
     process.env.NEXT_PUBLIC_FOUNDER_ENABLED === "true" &&

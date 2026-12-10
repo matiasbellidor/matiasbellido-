@@ -6,11 +6,9 @@ import { useLanguage } from "@/context/LanguageContext";
 import { PURCHASE_FORM_URL, Reveal, WhatsAppButton, openLeadOffer, purchaseFormUrl, readLeadEmail, useGmailLink, useLeadsReady, whatsappUrl } from "./shared";
 import BrandHubLink from "@/components/bellido-asesoramientos/BrandHubLink";
 
-/* Contacto (PDF): el único momento centrado de la página. El objetivo es
-   que escriban por WhatsApp: ese es el botón grande; el email va debajo,
-   con la misma forma pero más chico y neutro. El teléfono no se repite
-   (ya está detrás del botón). Pie con la marca en su tipografía, la vuelta
-   al portfolio y el aviso de salud. */
+/* Contacto: el único momento centrado de la página. El botón grande es el de WhatsApp; el email va debajo, con la
+   misma forma pero más chico y neutro. El teléfono no se repite. Pie con la marca en su tipografía, la vuelta al
+   portfolio y el aviso de salud. */
 export default function FitnessFinalCta() {
   const { t } = useLanguage();
   const f = t.fitness;
@@ -28,8 +26,8 @@ export default function FitnessFinalCta() {
           <p className="mt-4 text-sm font-semibold text-cyan">{c.freeCall}</p>
           <div className="mt-8 flex flex-col items-center gap-4">
             <WhatsAppButton message={f.whatsappMessage} label={c.cta} size="lg" />
-            {/* Misma forma que el de WhatsApp (logo en círculo a la izquierda),
-                más chico y neutro: es la segunda opción, no compite */}
+            {/* Misma forma que el de WhatsApp (logo en círculo a la izquierda), más chico y neutro: es la segunda
+               opción, no compite */}
             <a
               {...gmail}
               aria-label={c.emailLabel}
@@ -45,9 +43,8 @@ export default function FitnessFinalCta() {
               />
               <span className="truncate">{c.email}</span>
             </a>
-            {/* Formulario de inicio para quien ya compró (pedido de Matías: también en
-                una sección de consultas, no solo al final del carrito). Si la persona
-                dejó su email en la oferta de 10 % OFF, el link lo trae completado. */}
+            {/* Formulario de inicio para quien ya compró, también en una sección de consultas y no solo al final
+               del carrito. Si la persona dejó su email en la oferta de 10 % OFF, el link lo trae completado. */}
             {PURCHASE_FORM_URL && (
               <p className="mt-2 text-sm text-fg-soft">
                 {c.formQuestion}{" "}
@@ -68,9 +65,8 @@ export default function FitnessFinalCta() {
         </Reveal>
       </section>
 
-      {/* Pie: centrado en el celular (pedido de Matías); desde md, la marca a
-          la izquierda y la vuelta al portfolio a la derecha, con los textos
-          alineados a la izquierda */}
+      {/* Pie: centrado en el celular; desde md, la marca a la izquierda y la vuelta al portfolio a la derecha, con
+         los textos alineados a la izquierda. */}
       {/* pb-28: el botón flotante del carrito no tapa la última línea legal */}
       <footer className="px-4 sm:px-6 md:px-16 pb-28">
         <div className="max-w-6xl mx-auto text-center md:text-left">
@@ -84,8 +80,8 @@ export default function FitnessFinalCta() {
             </Link>
           </div>
           <p className="mt-4 md:mt-6 text-sm text-fg-soft">{f.footer.rights}</p>
-          {/* Botón de arrepentimiento (Res. 424/2020): obligatorio en ventas
-              online en Argentina; abre WhatsApp con el pedido precargado */}
+          {/* Botón de arrepentimiento (Res. 424/2020): obligatorio en ventas online en Argentina; abre WhatsApp con
+             el pedido precargado */}
           <a
             href={whatsappUrl(f.footer.withdrawalMessage)}
             target="_blank"

@@ -2,7 +2,7 @@
 
 import { useRef, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { HubEmoji, type HubEmojiName } from "./emoji";
@@ -22,16 +22,15 @@ function withAccent(line: string, accent: string): ReactNode {
   );
 }
 
-/* 01 · Hero: titular partido en líneas que suben desde una máscara (CSS,
-   hub.css), bajada y las dos puertas: /fitness y /educativo, con el mismo
-   peso porque son dos públicos distintos. El fondo son capas de degradé que
-   se pintan una vez y con el scroll solo se desplazan (parallax). */
+/* 01 · Hero: titular en líneas que suben desde una máscara (CSS, hub.css), bajada y las dos puertas (/fitness y
+   /educativo, con el mismo peso: son dos públicos).
+   El fondo son capas de degradé pintadas una vez que solo se desplazan con el scroll. */
 export default function HubHero() {
   const { t } = useLanguage();
   const h = t.hub.hero;
   const ref = useRef<HTMLElement>(null);
-  /* Con "reducir movimiento" las capas quedan quietas. Se lee desde una ref
-     para que el estilo sea el mismo en el servidor y en el cliente. */
+  /* Con "reducir movimiento" las capas quedan quietas. Se lee desde una ref para que el estilo sea el mismo en el
+     servidor y en el cliente. */
   const still = useRef(false);
   still.current = !!useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -44,12 +43,12 @@ export default function HubHero() {
   return (
     <section id="inicio" ref={ref} className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden px-4 pb-12 pt-28 sm:justify-end sm:px-6 md:px-16 md:pb-20">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <motion.div style={{ y: grid }} className="hub-grid absolute inset-0" />
-        <motion.div style={{ y: glowA }} className="hub-glow hub-glow--cyan -right-[30vmax] -top-[25vmax] h-[80vmax] w-[80vmax]" />
-        <motion.div style={{ y: glowB }} className="hub-glow hub-glow--gold -bottom-[35vmax] -left-[30vmax] h-[75vmax] w-[75vmax]" />
+        <m.div style={{ y: grid }} className="hub-grid absolute inset-0" />
+        <m.div style={{ y: glowA }} className="hub-glow hub-glow--cyan -right-[30vmax] -top-[25vmax] h-[80vmax] w-[80vmax]" />
+        <m.div style={{ y: glowB }} className="hub-glow hub-glow--gold -bottom-[35vmax] -left-[30vmax] h-[75vmax] w-[75vmax]" />
       </div>
 
-      <motion.div style={{ y: content }} className="relative mx-auto w-full max-w-6xl">
+      <m.div style={{ y: content }} className="relative mx-auto w-full max-w-6xl">
         <p className="hub-shift flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] sm:tracking-[0.3em]">
           <span className="font-hub text-sm tabular-nums tracking-[0.12em] text-[#C9A961]">01</span>
           <span aria-hidden="true" className="h-px w-10 bg-white/20" />
@@ -100,7 +99,7 @@ export default function HubHero() {
             </li>
           ))}
         </ul>
-      </motion.div>
+      </m.div>
     </section>
   );
 }

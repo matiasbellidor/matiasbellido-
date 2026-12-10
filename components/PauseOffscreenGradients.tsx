@@ -2,20 +2,12 @@
 
 import { useEffect } from "react";
 
-/* ═════════════════════════════════════════════════════════════
-   Pausa las animaciones en bucle mientras no se ven.
-
-   - Títulos con degradé (.gradient-text y .gradient-text-animated en
-     globals.css; solo fluyen con mouse): animan background-position, que
-     el navegador repinta en cada cuadro.
-   - Bucles de transform (.aurora-blob del Hero, .chevron-bounce de
-     Experiencia, .animate-bounce): no repintan, pero mantienen al
-     compositor dibujando cuadros aunque estén fuera de pantalla.
-
-   Se pausa por la Web Animations API (no con una clase): así no se toca
-   ningún atributo que maneje React y no hay diferencias de hidratación en
-   las secciones que cargan aparte.
-   ═════════════════════════════════════════════════════════════ */
+/* Pausa las animaciones en bucle mientras no se ven. Los títulos con degradé (.gradient-text y
+   .gradient-text-animated en globals.css; solo fluyen con mouse) animan background-position, que el navegador
+   repinta en cada cuadro; los bucles de transform (.aurora-blob del Hero, .chevron-bounce de Experiencia,
+   .animate-bounce) no repintan pero mantienen al compositor dibujando fuera de pantalla.
+   Se pausa por la Web Animations API y no con una clase: no toca ningún atributo que maneje React y evita
+   diferencias de hidratación en las secciones que cargan aparte. */
 const GRADIENTS = ".gradient-text, .gradient-text-animated";
 const LOOPS = ".aurora-blob, .chevron-bounce, .animate-bounce";
 

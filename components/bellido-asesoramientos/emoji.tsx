@@ -14,10 +14,9 @@ import telephone from "@/public/fitness/emojis/telephone.png";
 import magnifier from "@/public/educativo/emojis/magnifier.png";
 import classicalBuilding from "@/public/educativo/emojis/classical-building.png";
 
-/* Emojis de Apple (© Apple Inc.) como imagen, igual que en las dos landings:
-   lo que ilustra un contenido es un emoji; los controles siguen con lucide.
-   El mismo concepto lleva el mismo emoji que en su landing (mesociclos 📊,
-   alimentación 🍽️, seguimiento 💬). */
+/* Emojis de Apple (© Apple Inc.) como imagen: lo que ilustra un contenido es un emoji; los controles siguen con
+   lucide.
+   El mismo concepto lleva el mismo emoji que en su landing (mesociclos 📊, alimentación 🍽️, seguimiento 💬). */
 const EMOJI = {
   barChart, // 📊
   book, // 📖

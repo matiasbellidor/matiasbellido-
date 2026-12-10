@@ -3,29 +3,23 @@
 import { useEffect, useRef } from "react";
 import { useModal } from "@/context/ModalContext";
 
-/* Navegación con las flechas (↓ → avanzan, ↑ ← retroceden) y con un clic de
-   mouse en el fondo vacío. A propósito no se anuncia en la página.
+/* Navegación con las flechas (↓ → avanzan, ↑ ← retroceden) y con un clic de mouse en el fondo vacío; a propósito
+   no se anuncia en la página. mode="subsections" (portfolio): paradas en cada sección y en cada subsección con
+   data-step; si la siguiente no entra en la pantalla usa las filas (data-step-row) para no saltear nada, y si no
+   hay filas baja una pantalla. mode="sections" (/fitness): de sección completa en sección completa.
+   No interfiere con un control enfocado, un modal abierto, teclas modificadoras ni texto seleccionado. En el
+   celular un toque no hace nada; con "reducir movimiento" el salto es instantáneo. */
 
-   mode="subsections" (portfolio): paradas en cada sección y en cada
-   subsección con data-step; si la siguiente no entra en la pantalla, usa las
-   filas (data-step-row) para no saltear nada, y si no hay filas baja una
-   pantalla. mode="sections" (/fitness): de sección completa en sección completa.
-
-   No interfiere con un control enfocado, un modal abierto, teclas
-   modificadoras ni texto seleccionado. En el celular un toque no hace nada.
-   Con "reducir movimiento", el salto es instantáneo. */
-
-/* Lo que NO es fondo: controles, tarjetas (portfolio y /fitness), imágenes,
-   listas, formularios y carruseles ([data-carousel]: el hueco entre filas o el clic que
-   cierra un arrastre no son un clic en el fondo, y no deben llevar a la sección de abajo).
-   [data-no-step]: lo que se arrastra con el mouse (la B 3D del pie): al soltar, el navegador
-   manda un clic al elemento y no debe contar como clic en el fondo. */
+/* Lo que no es fondo: controles, tarjetas, imágenes, listas, formularios y carruseles ([data-carousel]: el hueco
+   entre filas o el clic que cierra un arrastre no son un clic en el fondo). [data-no-step]: lo que se arrastra con
+   el mouse (la B 3D del pie): al soltar, el navegador manda un clic al elemento y no debe contar como clic en el
+   fondo. */
 const NOT_BACKGROUND =
   "a,button,input,textarea,select,label,summary,form,[role=button],[role=link],[role=tab],[role=slider],[role=dialog],[contenteditable=true],[data-carousel],[data-no-step],article,.glass,.fit-surface,.liquid-glass,.liquid-cta,figure,li,ul,ol,dl,table,img,svg,video,canvas,iframe";
 /* Si el foco está en algo de esto, las flechas mantienen su función normal */
 const KEEPS_ARROWS = `${NOT_BACKGROUND},[tabindex]`;
-/* Cada parada queda a esta distancia del borde de arriba (la misma que el
-   scroll-margin-top de section[id]: debajo del header, como con el menú) */
+/* Cada parada queda a esta distancia del borde de arriba (la misma que el scroll-margin-top de section[id]: debajo
+   del header, como con el menú) */
 const STOP_OFFSET = 100;
 
 const hasOwnText = (el: Element) => Array.from(el.childNodes).some((n) => n.nodeType === Node.TEXT_NODE && (n.textContent ?? "").trim() !== "");
@@ -49,9 +43,8 @@ export default function SectionStepper({ mode = "subsections" }: { mode?: "subse
     const modalOpen = () => modalFlag.current || !!document.querySelector("[role=dialog][aria-modal=true]");
     let lockUntil = 0;
     let lastPointer = "mouse";
-    /* Hacia dónde se está yendo. Un salto largo tarda más de 1 s: si se vuelve
-       a tocar ↓ en el medio, la siguiente se cuenta desde el DESTINO (si se
-       contara desde donde va pasando la página, repetiría la misma). */
+    /* Hacia dónde se está yendo. Un salto largo tarda más de 1 s: si se vuelve a tocar ↓ en el medio, la siguiente
+       se cuenta desde el destino (si se contara desde donde va pasando la página, repetiría la misma). */
     let heading: { y: number; until: number } | null = null;
 
     /** Mueve a la parada siguiente (1) o anterior (-1). Devuelve si hubo destino. */
@@ -68,10 +61,9 @@ export default function SectionStepper({ mode = "subsections" }: { mode?: "subse
 
       let target: number | undefined;
       if (mode === "sections") {
-        /* /fitness: de sección completa en sección completa. Más las paradas
-           marcadas a mano con data-step (los certificados de "Quién soy"),
-           pero solo si desde donde estás todavía no se ven enteras: en una
-           pantalla alta en la que ya se ven, no frena de más. */
+        /* /fitness: de sección completa en sección completa, más las paradas marcadas con data-step (los
+           certificados de "Quién soy"), pero solo si desde donde estás todavía no se ven enteras: en una pantalla
+           alta en la que ya se ven, no frena de más. */
         const extras = Array.from(document.querySelectorAll<HTMLElement>("main [data-step]"))
           .map((el) => el.getBoundingClientRect())
           .filter((r) => {
@@ -86,8 +78,8 @@ export default function SectionStepper({ mode = "subsections" }: { mode?: "subse
       } else {
         const majors = stopsOf("main section[id], main footer[id], main [data-step]", maxScroll);
         const all = [...majors, ...stopsOf("main [data-step-row]", maxScroll)].sort((a, b) => a - b);
-        /* Filas: primero las que entran SIN tolerancia (así cada tarjeta se ve
-           entera); la tolerancia solo si no hay ninguna, y para las subsecciones */
+        /* Filas: primero las que entran SIN tolerancia (así cada tarjeta se ve entera); la tolerancia solo si no
+           hay ninguna, y para las subsecciones */
         const pick = (lo: number, hi: number, fromEnd: boolean) => {
           const rows = all.filter((y) => y > lo && y <= hi);
           return rows.length ? (fromEnd ? rows[rows.length - 1] : rows[0]) : undefined;

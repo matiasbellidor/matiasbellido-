@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
 import {
-  motion,
+  m,
   useMotionValue,
   useSpring,
   useMotionTemplate,
@@ -22,8 +22,8 @@ import profilePhoto from "@/public/projects/Imagenes/profile.webp";
 /* Inclinación máxima de la foto en grados */
 const TILT_MAX = 9;
 
-/* Lo que va entre **dobles asteriscos** en LanguageContext se resalta
-   con el color de acento (los índices impares son lo capturado). */
+/* Lo que va entre **dobles asteriscos** en LanguageContext se resalta con el color de acento (los índices impares
+   son lo capturado). */
 function withHighlights(text: string) {
   return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
     i % 2 === 1 ? (
@@ -36,21 +36,17 @@ function withHighlights(text: string) {
   );
 }
 
-/* Entrada escalonada: label → título → párrafo → botones (0.13s entre
-   cada uno). La animación es CSS (.hero-photo-in / .hero-reveal en
-   globals.css): arranca apenas se pinta el HTML, sin esperar a que
-   cargue el JS, así el contenido principal aparece antes. */
+/* Entrada escalonada: label → título → párrafo → botones (0.13 s entre cada uno). La animación es CSS
+   (.hero-photo-in / .hero-reveal en globals.css): arranca apenas se pinta el HTML, sin esperar al JS, así el
+   contenido principal aparece antes. */
 const delay = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 
-/* ─────────────────────────────────────────────────────────────
-   HERO
-   ───────────────────────────────────────────────────────────── */
 export default function Hero() {
   const { t } = useLanguage();
   const fine = useHasFinePointer();
   const reduced = !!useReducedMotion();
 
-  /* ── Tilt 3D + glare de la foto ── */
+  /* Tilt 3D y glare de la foto. */
   const photoRef = useRef<HTMLDivElement>(null);
 
   const rotateX = useMotionValue(0);
@@ -85,12 +81,10 @@ export default function Hero() {
   return (
     <section id="home" className="relative min-h-screen flex items-center px-5 sm:px-6 md:px-10 lg:px-16 pt-20 pb-16 sm:py-24">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 lg:gap-12 items-center w-full min-w-0">
-        {/* ── Columna izquierda: foto con tilt 3D + aurora ──
-            (las redes viven solo en Contacto, al final del sitio) */}
+        {/* Columna izquierda: foto con tilt 3D + aurora (las redes viven solo en Contacto, al final del sitio). */}
         <div className="hero-photo-in relative flex flex-col items-center">
-          {/* Mobile: 260px de ancho (Matías, 2026-11-28: con 180px "se achicó
-              mucho"; la auditoría del 27 la había bajado para que los botones
-              entraran en la primera pantalla). Gana la foto. */}
+          {/* Mobile: 260 px de ancho (con 180 px "se achicó mucho"; antes se había bajado para que los botones
+             entraran en la primera pantalla). Gana la foto. */}
           <div className="relative w-full max-w-[260px] sm:max-w-sm" style={{ perspective: 1100 }}>
             {/* Aurora animada (reemplaza al glow estático) */}
             <div className="aurora-wrap" aria-hidden="true">
@@ -100,7 +94,7 @@ export default function Hero() {
             </div>
 
             {/* Tarjeta de la foto con tilt 3D */}
-            <motion.div
+            <m.div
               ref={photoRef}
               onMouseMove={onPhotoMove}
               onMouseLeave={onPhotoLeave}
@@ -113,28 +107,26 @@ export default function Hero() {
                 fill
                 priority
                 quality={80}
-                /* En mobile la foto mide 260px; declarar 240px hace que las
-                   pantallas 3x bajen la de 768w y las 2x la de 512w (nítidas
-                   igual), en vez de saltar a 1024w. sm+: 384px reales. */
+                /* En mobile la foto mide 260 px; declarar 240 px hace que las pantallas 3x bajen la de 768w y las
+                   2x la de 512w (nítidas igual), en vez de saltar a 1024w. sm+: 384 px reales. */
                 sizes="(max-width: 640px) 240px, 384px"
                 className="object-cover object-top scale-90"
               />
 
               {/* Glare de vidrio que sigue al cursor */}
-              <motion.div
+              <m.div
                 aria-hidden="true"
                 style={{ background: glareBackground, opacity: springGlareOpacity }}
                 className="absolute inset-0 z-10 pointer-events-none"
               />
-            </motion.div>
+            </m.div>
           </div>
         </div>
 
-        {/* ── Columna derecha: textos con entrada escalonada ── */}
+        {/* Columna derecha: textos con entrada escalonada. */}
         <div className="space-y-6 min-w-0">
-          {/* Siempre en una sola línea. Hasta xl la columna de texto es angosta
-              (mobile, y tablet a dos columnas): versión compacta con la
-              ubicación corta. Desde xl, completa y con separador. */}
+          {/* Siempre en una sola línea. Hasta xl la columna de texto es angosta (mobile, y tablet a dos columnas):
+             versión compacta con la ubicación corta; desde xl, completa y con separador. */}
           <div
             style={delay(0.25)}
             className="hero-reveal inline-flex flex-wrap max-w-full items-center gap-x-2.5 gap-y-1 xl:gap-x-2 px-3 xl:px-4 py-1.5 xl:py-2 rounded-full glass text-[11px] leading-4 xl:text-sm font-medium xl:font-normal uppercase tracking-wide xl:tracking-widest text-cyan"
@@ -144,8 +136,8 @@ export default function Hero() {
               {t.hero.badge}
             </span>
             <span className="hidden xl:inline text-cyan/40" aria-hidden="true">|</span>
-            {/* Link a Google Maps (el que tenía la tarjeta de ubicación del pie). Mismo aspecto
-                que antes: sin subrayado ni cambio de color; solo el aro de foco para teclado. */}
+            {/* Link a Google Maps (el que tenía la tarjeta de ubicación del pie). Mismo aspecto que antes: sin
+               subrayado ni cambio de color; solo el aro de foco para teclado. */}
             <a
               href={MAPS_URL}
               target="_blank"
@@ -159,8 +151,8 @@ export default function Hero() {
             </a>
           </div>
 
-          {/* md+: el tamaño sigue al ancho de la columna (7vw − 12px, tope 72px)
-              para que "Matías Bellido" no se corte en tablets */}
+          {/* md+: el tamaño sigue al ancho de la columna (7vw − 12px, tope 72px) para que "Matías Bellido" no se
+             corte en tablets */}
           <h1
             style={delay(0.38)}
             className="hero-reveal font-display text-[clamp(2.1rem,10vw,3.75rem)] md:text-[clamp(2.5rem,calc(7vw_-_12px),4.5rem)] font-bold leading-[1.1] lg:leading-none"
@@ -179,9 +171,8 @@ export default function Hero() {
             {withHighlights(t.hero.desc)}
           </p>
 
-          {/* Mobile: dos columnas iguales (mismo ancho y alto, sin hueco a
-              la derecha). sm+: fila con el ancho natural de cada botón.
-              El borde transparente iguala la altura con el de .glass. */}
+          {/* Mobile: dos columnas iguales (mismo ancho y alto, sin hueco a la derecha); sm+: fila con el ancho
+             natural de cada botón. El borde transparente iguala la altura con el de .glass. */}
           <div style={delay(0.64)} className="hero-reveal grid grid-cols-2 gap-3 pt-4 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
             <Magnetic strength={0.3} className="w-full sm:w-auto">
               <a

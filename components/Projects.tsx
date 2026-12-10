@@ -3,10 +3,10 @@
 import { useState, useEffect, useRef } from "react";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence, useAnimation, useInView, useReducedMotion, type MotionProps } from "framer-motion";
+import { m, AnimatePresence, useAnimation, useInView, useReducedMotion, type MotionProps } from "framer-motion";
 import { Lock, X, Mail, Languages, Code2, Briefcase, ExternalLink, FileText, Crown, ArrowRight, ArrowUpRight, Rocket, ChevronDown } from "lucide-react";
-/* Imágenes importadas (no la ruta como texto): el link lleva una huella del
-   contenido y next/image nunca sirve una versión vieja de su caché */
+/* Imágenes importadas (no la ruta como texto): el link lleva una huella del contenido y next/image nunca sirve una
+   versión vieja de su caché */
 import githubLogo from "@/public/logos/github.png";
 import agrocowLogo from "@/public/logos/agrocow.png";
 import nexstockLogo from "@/public/logos/nexstock.png";
@@ -52,9 +52,8 @@ type ProjectMeta = {
   id: string;
   image: StaticImageData;
   proposalUrl: string;
-  /** Color medido del borde de la imagen (promedio del 2 % de cada lado; un
-      degradé si cambia de arriba a abajo): rellena las bandas de
-      object-contain y de la vista ampliada. Se vuelve a medir si cambia la imagen. */
+  /** Color medido del borde de la imagen (promedio del 2 % de cada lado; un degradé si cambia de arriba a abajo):
+      rellena las bandas de object-contain y de la vista ampliada. Se vuelve a medir si cambia la imagen. */
   imageBg?: string;
   comingSoon?: boolean;
 };
@@ -86,16 +85,15 @@ const containedImageIds = ["imports", "nexstock", "oneiric"];
 const INITIAL_DIGITAL = 6;
 const EXPAND_EASE = [0.22, 1, 0.36, 1] as const;
 
-/* Filas de tarjetas: carrusel en el celular, grilla desde md.
-   overflow-y-hidden + pb-8 -mb-6: la fila nunca scrollea en vertical (si no,
-   mientras las tarjetas entran con y: 24 el gesto del dedo se quedaba en la
-   fila). scroll-pl-* = px-*: el snap alinea cada tarjeta con el margen. */
+/* Filas de tarjetas: carrusel en el celular, grilla desde md. overflow-y-hidden + pb-8 -mb-6: la fila nunca
+   scrollea en vertical (si no, mientras las tarjetas entran con y: 24 el gesto del dedo se quedaba en la fila).
+   scroll-pl-* = px-*: el snap alinea cada tarjeta con el margen. */
 const CARD_ROW =
   "flex gap-6 overflow-x-auto overflow-y-hidden snap-x snap-proximity no-scrollbar pb-8 -mb-6 -mx-5 px-5 scroll-pl-5 sm:-mx-6 sm:px-6 sm:scroll-pl-6 md:mx-0 md:px-0 md:grid md:grid-cols-2 md:overflow-visible";
 const DIGITAL_ROW = `${CARD_ROW} lg:grid-cols-3`;
 const CARD_CELL = "snap-start shrink-0 flex w-[80vw] max-w-[420px] sm:w-[420px] md:w-auto md:max-w-none md:shrink";
-/* Ancho real de la imagen de cada fila (sección max-w-7xl con px-16 desde md,
-   gap de 24 px), para que el navegador baje una versión que no tenga que estirar */
+/* Ancho real de la imagen de cada fila (sección max-w-7xl con px-16 desde md, gap de 24 px), para que el navegador
+   baje una versión que no tenga que estirar */
 const DIGITAL_SIZES = "(max-width: 639px) 80vw, (max-width: 767px) 420px, (max-width: 1023px) calc(50vw - 75px), (max-width: 1407px) calc(33.4vw - 58px), 411px";
 const BUSINESS_SIZES = "(max-width: 639px) 80vw, (max-width: 767px) 420px, (max-width: 1407px) calc(50vw - 75px), 628px";
 
@@ -120,8 +118,7 @@ function RichDescription({ text }: { text: string }) {
   );
 }
 
-/* Con onOptionsClick, "Propuesta" abre el modal para elegir material; si no,
-   abre su link directo */
+/* Con onOptionsClick, "Propuesta" abre el modal para elegir material; si no, abre su link directo */
 function ProposalButton({ projectId, url, lang, onAsesoramientosClick, onOptionsClick }: { projectId: string; url: string; lang: string; onAsesoramientosClick: () => void; onOptionsClick?: () => void }) {
   const label = lang === "es" ? "Propuesta" : "Proposal";
   const isAsesoramientos = projectId === "asesoramientos";
@@ -147,26 +144,25 @@ function ProposalButton({ projectId, url, lang, onAsesoramientosClick, onOptions
   );
 }
 
-/* La única propuesta destacada: relleno sólido (texto blanco 4,8:1 en oscuro
-   y 7,1:1 en claro), brillo y halo cada ~4 s. Brillo y halo corren solo con el
-   botón en pantalla y nunca con "reducir movimiento". Flecha y no link
-   externo: abre un modal. */
+/* La única propuesta destacada: relleno sólido (texto blanco 4,8:1 en oscuro y 7,1:1 en claro), brillo y halo cada
+   ~4 s que corren solo con el botón en pantalla y nunca con "reducir movimiento". Flecha y no link externo: abre
+   un modal. */
 function AsesoramientosProposalButton({ label, onClick }: { label: string; onClick: (e: React.MouseEvent) => void }) {
   const ref = useRef<HTMLButtonElement>(null);
   const inView = useInView(ref);
   const reduced = !!useReducedMotion();
   // Escala solo con mouse: en el celular el toque la dejaba pegada
   const fine = useHasFinePointer();
-  /* El brillo y el halo se dibujan recién después de montar: useReducedMotion da false en el servidor
-     y true en el cliente con "reducir movimiento", y si el primer render dependía de eso React no
-     podía hidratar Proyectos y la volvía a dibujar entera (error #418). */
+  /* El brillo y el halo se dibujan recién después de montar: useReducedMotion da false en el servidor y true en el
+     cliente con "reducir movimiento", y si el primer render dependía de eso React no podía hidratar Proyectos y la
+     volvía a dibujar entera (error #418). */
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const shimmer = mounted && !reduced;
   return (
       <div className="absolute top-3 right-3 z-30">
         {shimmer && (
-          <motion.span
+          <m.span
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 rounded-full border-2 border-electric"
             initial={{ opacity: 0, scale: 1 }}
@@ -174,14 +170,14 @@ function AsesoramientosProposalButton({ label, onClick }: { label: string; onCli
             transition={inView ? { duration: 1.6, ease: "easeOut", repeat: Infinity, repeatDelay: 2.4 } : { duration: 0 }}
           />
         )}
-        <motion.button ref={ref} onClick={onClick}
+        <m.button ref={ref} onClick={onClick}
           whileHover={fine && !reduced ? { scale: 1.04 } : undefined}
           whileTap={fine ? { scale: 0.97 } : undefined}
           transition={{ duration: 0.2, ease: "easeOut" }}
           // transition-all animaría también el transform que maneja Framer
           className="relative overflow-hidden flex items-center gap-1.5 pl-3 pr-3.5 py-2 rounded-full bg-electric text-white text-xs font-semibold border border-white/25 shadow-[0_6px_20px_-6px_rgb(var(--accent-electric)/0.9)] can-hover:hover:shadow-glow can-hover:hover:brightness-110 transition-[box-shadow,filter] duration-200 touch-manipulation">
           {shimmer && (
-            <motion.span
+            <m.span
               aria-hidden="true"
               className="pointer-events-none absolute inset-y-0 left-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/40 to-transparent"
               initial={{ x: "-150%" }}
@@ -192,7 +188,7 @@ function AsesoramientosProposalButton({ label, onClick }: { label: string; onCli
           <FileText className="relative w-3.5 h-3.5" aria-hidden="true" />
           <span className="relative">{label}</span>
           <ArrowRight className="relative w-3.5 h-3.5" aria-hidden="true" />
-        </motion.button>
+        </m.button>
       </div>
   );
 }
@@ -209,9 +205,8 @@ export default function Projects() {
   const [email, setEmail] = useState("");
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const lockControls = useAnimation();
-  /* "Ver más proyectos": renderRest mantiene montadas las tarjetas extra hasta
-     que termina de cerrarse; restSettled deja el overflow visible cuando
-     terminó de abrirse (hidden recortaría el brillo de hover). */
+  /* "Ver más proyectos": renderRest mantiene montadas las tarjetas extra hasta que termina de cerrarse;
+     restSettled deja el overflow visible cuando terminó de abrirse (hidden recortaría el brillo de hover). */
   const [showAllDigital, setShowAllDigital] = useState(false);
   const [renderRest, setRenderRest] = useState(false);
   const [restSettled, setRestSettled] = useState(false);
@@ -225,9 +220,8 @@ export default function Projects() {
       setShowAllDigital(true);
     }
   };
-  /* Las imágenes se piden cuando la sección está a 800 px (con lazy solo, las
-     del carrusel a la derecha llegaban tarde). Acá no va estado que cambie al
-     scrollear: re-dibujaría todas las tarjetas mientras entran (eso vive en
+  /* Las imágenes se piden con la sección a 800 px (con lazy solo, las del carrusel a la derecha llegaban tarde).
+     Acá no va estado que cambie al scrollear: re-dibujaría todas las tarjetas mientras entran (eso vive en
      ProjectCard y LockPulse). */
   const gridRef = useRef<HTMLDivElement>(null);
   const gridNear = useInView(gridRef, { once: true, margin: "800px 0px 800px 0px" });
@@ -284,8 +278,8 @@ export default function Projects() {
     return () => { document.body.style.overflow = ""; };
   }, [expandedId, emailModalOpen, canvaModalOpen, optionsFor]);
 
-  /* Modal de opciones: el foco va al botón de cerrar al abrir y vuelve a
-     "Propuesta" al cerrar (teclado y lectores de pantalla) */
+  /* Modal de opciones: el foco va al botón de cerrar al abrir y vuelve a "Propuesta" al cerrar (teclado y lectores
+     de pantalla) */
   useEffect(() => {
     if (!optionsFor) return;
     const opener = document.activeElement as HTMLElement | null;
@@ -314,8 +308,8 @@ export default function Projects() {
   const handleModalLangToggle = () => setLang(lang === "es" ? "en" : "es");
   const expandedProject = allProjects.find((p) => p.id === expandedId);
 
-  /* Celda de la fila (flex: todas las tarjetas de una fila quedan del mismo
-     alto). data-step-row: parada de la navegación con flechas (SectionStepper) */
+  /* Celda de la fila (flex: todas las tarjetas de una fila quedan del mismo alto). data-step-row: parada de la
+     navegación con flechas (SectionStepper) */
   const renderCard = (project: (typeof allProjects)[number], i: number, sizes: string) => (
     <div key={project.id} data-step-row="" className={CARD_CELL}>
       <ProjectCard
@@ -351,12 +345,11 @@ export default function Projects() {
         </div>
         {swipeHint}
 
-        {/* El resto se despliega debajo de la fila, también en el celular (al
-            final del carrusel no se vería aparecer). El contenedor existe
-            siempre para que aria-controls apunte a algo. */}
+        {/* El resto se despliega debajo de la fila, también en el celular (al final del carrusel no se vería
+           aparecer). El contenedor existe siempre para que aria-controls apunte a algo. */}
         {digitalProjects.length > INITIAL_DIGITAL && (
           <>
-            <motion.div
+            <m.div
               id="projects-digital-more"
               initial={false}
               animate={{ height: showAllDigital ? "auto" : 0, opacity: showAllDigital ? 1 : 0 }}
@@ -372,7 +365,7 @@ export default function Projects() {
                   {digitalProjects.slice(INITIAL_DIGITAL).map((project, i) => renderCard(project, INITIAL_DIGITAL + i, DIGITAL_SIZES))}
                 </div>
               )}
-            </motion.div>
+            </m.div>
             <div className="mt-8 flex justify-center">
               <button
                 type="button"
@@ -410,9 +403,9 @@ export default function Projects() {
       <AnimatePresence>
         {expandedProject && (
           <>
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setExpandedId(null)} className="fixed inset-0 z-[60] modal-overlay" />
+            <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setExpandedId(null)} className="fixed inset-0 z-[60] modal-overlay" />
             <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 md:p-8 pointer-events-none">
-              <motion.div initial={{ opacity: 0, scale: 0.92, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.92, y: 20 }} transition={{ duration: 0.35 }}
+              <m.div initial={{ opacity: 0, scale: 0.92, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.92, y: 20 }} transition={{ duration: 0.35 }}
                 className="relative modal-surface rounded-3xl overflow-hidden w-full max-w-5xl max-h-[95vh] md:max-h-[90vh] flex flex-col pointer-events-auto">
                 <div className="absolute top-3 right-3 md:top-4 md:right-4 z-50 flex items-center gap-2">
                   <button onClick={handleModalLangToggle} className="flex items-center gap-1.5 px-3 py-2.5 rounded-full glass hover:bg-cyan/20 transition-all touch-manipulation">
@@ -431,7 +424,7 @@ export default function Projects() {
                   </div>
                   <div className="p-6 md:p-12">
                     <AnimatePresence mode="wait">
-                      <motion.div key={`${expandedProject.id}-${lang}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.25 }}>
+                      <m.div key={`${expandedProject.id}-${lang}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.25 }}>
                         <p className="text-xs uppercase tracking-[0.2em] text-cyan mb-4">{expandedProject.date} - {expandedProject.category}</p>
                         <h3 className="font-display text-3xl md:text-5xl font-bold mb-3 gradient-text">{expandedProject.title}</h3>
                         {(expandedProject.role || expandedProject.badge) && (
@@ -454,11 +447,11 @@ export default function Projects() {
                         <div className="flex flex-wrap gap-3 pt-6 border-t border-cyan/20">
                           {expandedProject.tags.map((tag: string) => <span key={tag} className="text-xs px-4 py-2 rounded-full bg-electric/10 text-cyan border border-cyan/30">{tag}</span>)}
                         </div>
-                      </motion.div>
+                      </m.div>
                     </AnimatePresence>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             </div>
           </>
         )}
@@ -466,8 +459,8 @@ export default function Projects() {
 
       <AnimatePresence>
         {emailModalOpen && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setEmailModalOpen(false)} className="fixed inset-0 z-[70] flex items-center justify-center p-6 bg-black/80 backdrop-blur-sm">
-            <motion.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 20 }} transition={{ type: "spring", duration: 0.5 }} onClick={(e) => e.stopPropagation()} className="relative modal-surface rounded-2xl p-6 md:p-8 max-w-md w-full max-h-[calc(100dvh-2rem)] overflow-y-auto shadow-glow-lg">
+          <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setEmailModalOpen(false)} className="fixed inset-0 z-[70] flex items-center justify-center p-6 bg-black/80 backdrop-blur-sm">
+            <m.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 20 }} transition={{ type: "spring", duration: 0.5 }} onClick={(e) => e.stopPropagation()} className="relative modal-surface rounded-2xl p-6 md:p-8 max-w-md w-full max-h-[calc(100dvh-2rem)] overflow-y-auto shadow-glow-lg">
               <button onClick={() => setEmailModalOpen(false)} aria-label={lang === "es" ? "Cerrar" : "Close"} className="absolute top-4 right-4 p-2 rounded-full hover:bg-white/10 transition-colors"><X className="w-5 h-5 text-fg-soft" aria-hidden="true" /></button>
               <div className="flex justify-center mb-4"><Lock className="w-12 h-12 text-cyan" strokeWidth={1.5} /></div>
               <h3 className="font-display text-2xl md:text-3xl font-bold text-center mb-2 text-cyan">{t.projects.modal.title}</h3>
@@ -478,21 +471,22 @@ export default function Projects() {
                   <Mail className="w-4 h-4" />{t.projects.modal.button}
                 </button>
               </form>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
 
       <AnimatePresence>
         {canvaModalOpen && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setCanvaModalOpen(false)} className="fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm">
-            <motion.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 20 }} transition={{ type: "spring", duration: 0.5 }} onClick={(e) => e.stopPropagation()}
+          <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setCanvaModalOpen(false)} className="fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm">
+            <m.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 20 }} transition={{ type: "spring", duration: 0.5 }} onClick={(e) => e.stopPropagation()}
               className="relative modal-surface rounded-2xl p-4 sm:p-8 max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-glow-lg">
               <button onClick={() => setCanvaModalOpen(false)} aria-label={lang === "es" ? "Cerrar" : "Close"} className="absolute top-4 right-4 p-2 rounded-full hover:bg-white/10 transition-colors"><X className="w-5 h-5 text-fg-soft" /></button>
-              {/* modal-surface (opaco): el vidrio quedaba gris en tema claro y el texto no se leía. px-10: no choca con la X */}
+              {/* modal-surface (opaco): el vidrio quedaba gris en tema claro y el texto no se leía. px-10: no choca
+                 con la X */}
               <h3 className="font-display text-xl sm:text-2xl md:text-3xl font-bold text-center mb-4 sm:mb-6 px-8 sm:px-10 text-cyan">{lang === "es" ? "Mis Asesoramientos" : "My Services"}</h3>
-              {/* Arriba de las dos tarjetas: la página principal de la marca, con el mismo
-                  estilo que las opciones de AgroCow (logo, título, descripción y flecha) */}
+              {/* Arriba de las dos tarjetas: la página principal de la marca, con el mismo estilo que las opciones
+                 de AgroCow (logo, título, descripción y flecha) */}
               <Link
                 href={ASESORAMIENTOS_HUB_PAGE}
                 onClick={() => setCanvaModalOpen(false)}
@@ -537,16 +531,16 @@ export default function Projects() {
                   </div>
                 </Link>
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
 
       {/* Modal de opciones de "Propuesta": alto máximo de la pantalla con scroll interno */}
       <AnimatePresence>
         {optionsProject && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOptionsFor(null)} className="fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm">
-            <motion.div
+          <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOptionsFor(null)} className="fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm">
+            <m.div
               role="dialog"
               aria-modal="true"
               aria-labelledby="proposal-options-title"
@@ -584,8 +578,8 @@ export default function Projects() {
                   </a>
                 ))}
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </Section>
@@ -625,10 +619,9 @@ type ProjectCardProps = {
   sizes: string;
 };
 
-/* Entrada de las tarjetas: arranca un poco antes de entrar (15 % abajo), con
-   demora por columna y no por posición, y solo opacity/transform. En el
-   carrusel del celular entran todas cuando entra la FILA: el carrusel recorta
-   las de los costados y el IntersectionObserver las ve ocultas. */
+/* Entrada de las tarjetas: arranca un poco antes de entrar (15 % abajo), con demora por columna y no por posición,
+   y solo opacity/transform. En el carrusel del celular entran todas cuando entra la fila: el carrusel recorta las
+   de los costados y el IntersectionObserver las ve ocultas. */
 const CARD_VIEWPORT = { once: true, margin: "0px 0px 15% 0px" } as const;
 
 /* ¿La grilla es el carrusel del celular (menos de md)? */
@@ -667,9 +660,8 @@ function useRowShown(cardRef: React.RefObject<HTMLElement>, active: boolean) {
   return shown;
 }
 
-/* Candado del ribbon de Symbiosis: late solo en pantalla y nunca con "reducir
-   movimiento". Componente propio para que entrar y salir de pantalla
-   re-dibuje solo el ícono. El sacudón del clic usa los mismos controles. */
+/* Candado del ribbon de Symbiosis: late solo en pantalla y nunca con "reducir movimiento". Es un componente propio
+   para que entrar y salir de pantalla re-dibuje solo el ícono; el sacudón del clic usa los mismos controles. */
 function LockPulse({ controls, locked }: { controls: ReturnType<typeof useAnimation>; locked?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref);
@@ -683,9 +675,9 @@ function LockPulse({ controls, locked }: { controls: ReturnType<typeof useAnimat
     }
   }, [controls, locked, inView, reduced]);
   return (
-    <motion.span ref={ref} animate={controls} className="flex">
+    <m.span ref={ref} animate={controls} className="flex">
       <Lock className={`w-3.5 h-3.5 ${locked ? "text-red-500" : "text-cyan"}`} />
-    </motion.span>
+    </m.span>
   );
 }
 
@@ -702,7 +694,7 @@ function ProjectCard({ project, index, onClick, lang, onAsesoramientosClick, onO
   };
   const containedImage = containedImageIds.includes(project.id);
   return (
-    <motion.article ref={cardRef} {...motionProps} onClick={onClick}
+    <m.article ref={cardRef} {...motionProps} onClick={onClick}
       className="relative glass rounded-2xl overflow-hidden flex flex-col group flex-1 w-full cursor-pointer can-hover:hover:shadow-glow transition-shadow touch-manipulation">
       <ProposalButton projectId={project.id} url={project.proposalUrl} lang={lang} onAsesoramientosClick={onAsesoramientosClick} onOptionsClick={onOptionsClick} />
 
@@ -740,15 +732,15 @@ function ProjectCard({ project, index, onClick, lang, onAsesoramientosClick, onO
             <span className="text-[10px] font-semibold uppercase tracking-wider text-cyan">{project.badge}</span>
           </div>
         )}
-        {/* Sin flex-1: estirada con la fila mostraba texto debajo de los "…".
-            mt-auto en los tags los alinea abajo en toda la fila */}
+        {/* Sin flex-1: estirada con la fila mostraba texto debajo de los "…". mt-auto en los tags los alinea abajo
+           en toda la fila */}
         <p className="text-sm text-fg-soft leading-relaxed mb-4 line-clamp-3">{project.desc}</p>
         <div className="mt-auto flex flex-wrap gap-2 pt-3 border-t border-white/5">
           {project.tags.map((tag) => <span key={tag} className="text-[10px] px-2.5 py-1 rounded-full bg-electric/10 text-cyan border border-cyan/20">{tag}</span>)}
         </div>
 
-        {/* Botón real: la tarjeta entera se abre con el mouse; esto la abre con teclado y
-            lector de pantalla (un role="button" en la tarjeta anidaría los botones de Propuesta) */}
+        {/* Botón real: la tarjeta entera se abre con el mouse; esto la abre con teclado y lector de pantalla (un
+           role="button" en la tarjeta anidaría los botones de Propuesta) */}
         <button
           type="button"
           onClick={(e) => {
@@ -760,6 +752,6 @@ function ProjectCard({ project, index, onClick, lang, onAsesoramientosClick, onO
           {project.clickHint ?? (lang === "es" ? "Leer más →" : "Read more →")}
         </button>
       </div>
-    </motion.article>
+    </m.article>
   );
 }

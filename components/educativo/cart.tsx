@@ -8,18 +8,11 @@ import { DISCOUNT_CODES, isValidCode } from "@/components/fitness/shared";
 import { Emoji } from "./emoji";
 import { PACKS } from "./data";
 
-/* ═════════════════════════════════════════════════════════════
-   Carrito de /educativo: el mismo mecanismo que el de /fitness
-   (components/fitness/cart.tsx), que no se puede reusar tal cual porque
-   arma su catálogo desde t.fitness. Se guarda en el navegador
-   (localStorage) para sobrevivir a una recarga y a la ida y vuelta a
-   Mercado Pago: si la persona estaba en el paso de pago, al volver se
-   abre el carrito ahí. Guarda qué packs, cuántos y el código de
-   descuento. No hay backend.
-   Códigos: SOLO el primer mes de packs y planes (pedido de Matías); a la
-   clase suelta no se le descuenta nada. El porcentaje no se escribe en
-   la página: se ve el precio tachado y el final.
-   ═════════════════════════════════════════════════════════════ */
+/* Carrito de /educativo: el mismo mecanismo que components/fitness/cart.tsx, que no se reusa porque arma el
+   catálogo desde t.fitness. Se guarda en localStorage para sobrevivir a una recarga y a la ida y vuelta a Mercado
+   Pago (si estaba en el paso de pago, vuelve ahí). No hay backend.
+   Códigos: solo el primer mes de packs y planes; la clase suelta no se descuenta. El porcentaje no se muestra: se
+   ve el precio tachado y el final. */
 
 const STORAGE_KEY = "bellido-educativo-cart-v1";
 
@@ -187,9 +180,8 @@ export function useCart() {
   return ctx;
 }
 
-/* "🛒 Agregar al carrito", igual que en /fitness: se actualiza al instante.
-   Si ya está, pasa a "En el carrito · Ver" y abre el carrito; la clase
-   suelta suma una más. */
+/* "🛒 Agregar al carrito" como en /fitness: se actualiza al instante. Si ya está, pasa a "En el carrito · Ver" y
+   abre el carrito; la clase suelta suma una más. */
 export function AddToCartButton({ id, className = "" }: { id: string; className?: string }) {
   const { t } = useLanguage();
   const c = t.educativo.cart;

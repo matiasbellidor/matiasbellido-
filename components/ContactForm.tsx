@@ -4,8 +4,8 @@ import { useRef, useState, type FormEvent } from "react";
 import { Check, Copy } from "lucide-react";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
-/* Importados (no "/logos/…" como texto): el link lleva una huella del
-   contenido, así un logo nuevo con el mismo nombre se ve al toque */
+/* Importados (no "/logos/…" como texto): el link lleva una huella del contenido, así un logo nuevo con el mismo
+   nombre se ve al toque */
 import gmailLogo from "@/public/logos/gmail.png";
 import outlookLogo from "@/public/logos/outlook.png";
 
@@ -30,8 +30,8 @@ const PROVIDERS = {
 
 type Provider = keyof typeof PROVIDERS;
 
-/* Mismos inputs que el modal de Symbiosis. El radio va aparte:
-   rounded-full en los de una línea, rounded-2xl en el textarea. */
+/* Mismos inputs que el modal de Symbiosis. El radio va aparte: rounded-full en los de una línea, rounded-2xl en el
+   textarea. */
 const fieldClass =
   "w-full px-4 py-3 bg-white/5 border border-cyan/20 text-base text-fg placeholder:text-fg-faint focus:outline-none focus:border-cyan/60 transition-colors";
 const labelClass = "block text-xs uppercase tracking-wider text-fg-muted mb-2 pl-4";
@@ -127,13 +127,10 @@ export default function ContactForm({ to }: { to: string }) {
         />
       </div>
 
-      {/* Selector de proveedor (radios nativos con forma de pill: flechas
-          del teclado incluidas) + botón. Mobile apilados; sm+ en una fila,
-          ambos de 50px de alto. El activo usa el chip cyan del sitio (no
-          azul sólido) para que el único botón lleno sea el de enviar.
-          Pills simétricas como las del footer: logo en un círculo blanco a
-          la izquierda, nombre centrado y a la derecha un hueco del mismo
-          ancho que el círculo. */}
+      {/* Selector de proveedor (radios nativos con forma de pill, con flechas del teclado) + botón: apilados en
+         mobile, en una fila desde sm, ambos de 50 px. El activo usa el chip cyan del sitio para que el único botón
+         lleno sea el de enviar. Pills simétricas como las del footer: logo en un círculo blanco, nombre centrado y
+         un hueco del ancho del círculo a la derecha. */}
       <div>
         <p id="contact-provider" className={labelClass}>{f.providerLabel}</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

@@ -6,13 +6,11 @@ import { useLanguage } from "@/context/LanguageContext";
 import { BrandName } from "@/components/fitness/shared";
 import logo from "@/app/icon.png";
 
-/* Intro de marca: el logo y un contador de 0 a 100 % que se va hacia arriba
-   y deja ver el hero. Todo el movimiento es CSS (hub.css): empieza con el
-   primer pintado y dura lo mismo (1,5 s) aunque el JS tarde.
-   Solo se ve con <html data-hub-intro="play">, que pone el script del layout
-   la primera vez en la sesión y sin "reducir movimiento".
-   Acá solo: el botón y Esc para saltearla, el scroll trabado mientras dura y
-   la marca "done" al final, para que no se repita al volver con el router. */
+/* Intro de marca: el logo y un contador de 0 a 100 % que sube y deja ver el hero. El movimiento es CSS (hub.css):
+   empieza con el primer pintado y dura 1,5 s aunque el JS tarde. Solo se ve con <html data-hub-intro="play"> (lo
+   pone el script del layout la primera vez en la sesión y sin "reducir movimiento").
+   Acá: el botón y Esc para saltearla, el scroll trabado mientras dura y la marca "done" para que no se repita al
+   volver con el router. */
 export default function HubIntro() {
   const { t } = useLanguage();
   const rootRef = useRef<HTMLDivElement>(null);

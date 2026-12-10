@@ -2,19 +2,12 @@
 
 import { useEffect, useRef } from "react";
 
-/* Resplandor sutil que sigue al cursor, en todo el sitio (va en app/layout.tsx):
-   solo en computadora, sin tapar nada. El aspecto, la capa y cuándo se ve
-   están en globals.css (.cursor-glow); acá solo se mueve.
-
-   - Misma condición que el CSS: mouse (hover + pointer fino), 1024 px o más
-     y sin "reducir movimiento". Si no se cumple, no se escucha el mouse.
-     Si cambia (se achica la ventana, se activa "reducir movimiento"), se
-     prende o se apaga solo.
-   - Solo eventos de mouse: un toque o un lápiz en una laptop táctil no lo mueven.
-   - Sin re-render de React: el evento guarda la posición y un
-     requestAnimationFrame escribe `transform` en el elemento. El círculo se
-     acerca un poco por cuadro (sigue al cursor con suavidad) y el bucle se
-     corta cuando llega, así quieto no gasta nada. */
+/* Resplandor que sigue al cursor en todo el sitio (va en app/layout.tsx), solo en computadora y sin tapar nada. El
+   aspecto y cuándo se ve están en globals.css (.cursor-glow); acá solo se mueve.
+   Misma condición que el CSS (mouse con hover y puntero fino, 1024 px o más, sin "reducir movimiento"): si no se
+   cumple no escucha el mouse, y se prende o apaga solo si cambia. Solo eventos de mouse. Sin re-render: el evento
+   guarda la posición y un requestAnimationFrame escribe transform; el círculo se acerca por cuadro y el bucle se
+   corta al llegar, así quieto no gasta nada. */
 const QUERY = "(hover: hover) and (pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference)";
 /* Qué parte de la distancia al cursor recorre en cada cuadro (más alto = más pegado) */
 const FOLLOW = 0.2;

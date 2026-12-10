@@ -6,17 +6,11 @@ import { Emoji } from "./emoji";
 import { useLanguage } from "@/context/LanguageContext";
 import { DISCOUNT_CODES, codeAppliesTo, isValidCode } from "./shared";
 
-/* ═════════════════════════════════════════════════════════════
-   Carrito de /fitness: planes, packs, clases presenciales e
-   infoproductos. Se guarda en el navegador (localStorage) para que
-   sobreviva a una recarga y a la ida y vuelta a Mercado Pago: si la
-   persona estaba en el paso de pago, al volver se abre el carrito ahí
-   para que toque "Ya pagué" y complete el formulario.
-   Solo guarda qué productos y cuántos, más lo que la persona anota en
-   Afiliados: el código de descuento y el nombre de quien la recomendó.
-   Queda en su navegador; a Matías le llega únicamente si lo manda en el
-   mensaje de WhatsApp. No hay backend.
-   ═════════════════════════════════════════════════════════════ */
+/* Carrito de /fitness: planes, packs, clases presenciales e infoproductos. Se guarda en localStorage para
+   sobrevivir a una recarga y a la ida y vuelta a Mercado Pago (si estaba en el paso de pago, vuelve ahí para tocar
+   "Ya pagué" y completar el formulario).
+   Solo guarda qué productos y cuántos, más el código de descuento y el nombre de quien recomendó (Afiliados).
+   Queda en su navegador; a Matías solo le llega si lo manda en el mensaje de WhatsApp. No hay backend. */
 
 const STORAGE_KEY = "bellido-fitness-cart-v1";
 
@@ -26,9 +20,8 @@ type CartState = { lines: CartLine[]; step: CartStep; code: string; referrer: st
 
 const EMPTY: CartState = { lines: [], step: "cart", code: "", referrer: "" };
 
-/* Lo que la persona escribe se limpia antes de guardarlo: el código va en
-   mayúsculas, solo letras, números y guiones; el nombre, sin espacios de
-   más ni saltos de línea. */
+/* Lo que la persona escribe se limpia antes de guardarlo: el código en mayúsculas, solo letras, números y guiones;
+   el nombre sin espacios de más ni saltos de línea. */
 export const cleanCode = (v: string) => v.toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 24);
 export const cleanName = (v: string) => v.replace(/\s+/g, " ").trim().slice(0, 60);
 
@@ -147,10 +140,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
   );
 
   const value = useMemo<CartContextValue>(() => {
-    // Líneas cuyo producto ya no existe (ej. cambió un id) se ignoran.
-    // El código se aplica a todo el carrito (pedido de Matías, 2026-11-10):
-    // planes y packs (en el primer mes), clases presenciales e infoproductos.
-    // Excepción: los códigos de suscripción (BELLIDO10OFF) solo a planes y packs.
+    // Las líneas cuyo producto ya no existe (cambió un id) se ignoran. El código se aplica a todo el carrito: planes
+    // y packs (primer mes), clases presenciales e infoproductos; los códigos de suscripción (BELLIDO10OFF) solo a
+    // planes y packs.
     const rate = isValidCode(state.code) ? DISCOUNT_CODES[state.code] : 0;
     const lines = state.lines
       .filter((l) => catalog[l.id])
@@ -198,11 +190,9 @@ export function useCart() {
   return ctx;
 }
 
-/* "🛒 Agregar al carrito" (decisión de Matías: ese texto exacto). El 🛒 es
-   la imagen de Apple (emoji.tsx), no un carácter: así se ve igual en todos
-   los dispositivos, y el nombre accesible queda "Agregar al carrito". Se
-   actualiza al instante (optimista). Si ya está, pasa a "En el carrito ·
-   Ver" y abre el carrito; las clases presenciales suman una más. */
+/* "🛒 Agregar al carrito" (texto fijado por Matías). El 🛒 es la imagen de Apple (emoji.tsx) para verse igual en
+   todos los dispositivos y el nombre accesible queda "Agregar al carrito". Se actualiza al instante; si ya está
+   pasa a "En el carrito · Ver" y abre el carrito; las clases presenciales suman una más. */
 export function AddToCartButton({ id, className = "" }: { id: string; className?: string }) {
   const { t } = useLanguage();
   const c = t.fitness.cart;

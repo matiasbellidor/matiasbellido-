@@ -2,35 +2,25 @@
 
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
-/* ═════════════════════════════════════════════════════════════
-   Piezas compartidas de la landing /fitness.
-   El copy vive en LanguageContext (t.fitness); acá solo hay
-   estructura, estilos y el link de WhatsApp. Materiales
-   (.liquid-glass, .liquid-cta, .fit-surface) en app/fitness/fitness.css.
-   ═════════════════════════════════════════════════════════════ */
+/* Piezas compartidas de la landing /fitness. El copy vive en LanguageContext (t.fitness); acá solo hay estructura,
+   estilos y el link de WhatsApp. Los materiales (.liquid-glass, .liquid-cta, .fit-surface) están en
+   app/fitness/fitness.css. */
 
-/* Número de Bellido Asesoramientos (el mismo del PDF de la propuesta).
-   wa.me necesita el número en formato internacional, sin "+" ni espacios. */
+/* Número de Bellido Asesoramientos (el mismo del PDF de la propuesta). wa.me necesita el número en formato
+   internacional, sin "+" ni espacios. */
 export const WHATSAPP_NUMBER = "5491168300606";
 
 export const whatsappUrl = (message: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-/* Email → directo a Gmail, sin el diálogo de "¿con qué app abrir?" que da
-   un mailto: en la compu (pedido de Matías, 2026-11-06):
-   - Compu: Gmail web listo para escribir, en una pestaña nueva; /fitness
-     queda abierta.
-   - Android: la app de Gmail (intent de Chrome al paquete
-     com.google.android.gm, acción SENDTO). Si no la tiene, Chrome abre Gmail
-     web (browser_fallback_url).
-   - iPhone/iPad: la app de Gmail (esquema googlegmail://). Si a los 2 s la
-     página sigue visible y con foco (no tiene la app), abre su app de mail
-     con mailto:.
-   El HTML del servidor trae el link de la compu; en el celular se cambia al
-   montar la página. Los de celular no se pueden probar sin un teléfono real:
-   si cambian, probarlos en uno. */
+/* Email directo a Gmail, sin el diálogo de "¿con qué app abrir?" de mailto: en la compu. Compu: Gmail web en una
+   pestaña nueva. Android: la app de Gmail (intent de Chrome al paquete com.google.android.gm, acción SENDTO; sin
+   la app, Chrome abre Gmail web con browser_fallback_url). iPhone/iPad: la app de Gmail (esquema googlegmail://);
+   si a los 2 s la página sigue visible y con foco (no tiene la app), abre su app de mail con mailto:.
+   El HTML del servidor trae el link de la compu y en el celular se cambia al montar. Los de celular no se pueden
+   probar sin un teléfono real: si cambian, probarlos en uno. */
 export const gmailWebUrl = (to: string) => `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}`;
 
 type MailPlatform = "desktop" | "android" | "ios";
@@ -72,14 +62,12 @@ export function useGmailLink(to: string) {
   return { href: web, target: "_blank", rel: "noopener noreferrer" };
 }
 
-/* Logo de WhatsApp en PNG con fondo transparente (glifo de Simple Icons,
-   CC0, el mismo de Vibear, en el verde de WhatsApp sobre un círculo blanco).
-   Uso nominativo: indica a dónde lleva el botón. */
+/* Logo de WhatsApp en PNG transparente (glifo de Simple Icons, CC0, en el verde de WhatsApp sobre un círculo
+   blanco). Uso nominativo: indica a dónde lleva el botón. */
 const WHATSAPP_LOGO = "/fitness/whatsapp-logo.png";
 
-/* Cobro por Mercado Pago (datos de Matías, 2026-11-06). El QR
-   (public/fitness/mercadopago-qr.svg) codifica `link` y se verificó
-   leyéndolo con zxing: si cambia el link, regenerar el QR y volver a leerlo. */
+/* Cobro por Mercado Pago. El QR (public/fitness/mercadopago-qr.svg) codifica link y se verificó leyéndolo con
+   zxing: si cambia el link, regenerar el QR y volver a leerlo. */
 export const MERCADO_PAGO = {
   alias: "matibellido",
   cvu: "0000003100067468547403",
@@ -89,40 +77,32 @@ export const MERCADO_PAGO = {
   logo: "/fitness/mercadopago-logo.png",
 };
 
-/* Formulario que se completa después de pagar ("Formulario - Asesoramientos
-   Bellido", Google Forms de Matías, 2026-11-06). Es el link público de
-   respuesta (/viewform), no el de edición (/edit): ese pide permisos.
-   Vacío = el último paso pide solo el comprobante por WhatsApp. */
+/* Formulario que se completa después de pagar: link público de respuesta (/viewform), no el de edición (/edit),
+   que pide permisos. Vacío = el último paso pide solo el comprobante por WhatsApp. */
 export const PURCHASE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScNHvgImZI2YxHBVhbx5Tng0rtq_2B7Yd_5ZKPGPEu4I9Xe9A/viewform";
-/* Pregunta "Email personal" de ese formulario: si la persona ya dejó su email
-   (oferta de 10 % OFF), el link lo trae completado */
+/* Pregunta "Email personal" de ese formulario: si la persona ya dejó su email (oferta de 10 % OFF), el link lo
+   trae completado */
 const PURCHASE_FORM_EMAIL_ENTRY = "entry.1602019918";
 export const purchaseFormUrl = (email?: string | null) =>
   email ? `${PURCHASE_FORM_URL}?usp=pp_url&${PURCHASE_FORM_EMAIL_ENTRY}=${encodeURIComponent(email)}` : PURCHASE_FORM_URL;
 
-/* ── Suscriptores: email a cambio de 10 % OFF el primer mes ──
-   Los emails van a un Google Form propio de Matías, separado del formulario de
-   inicio (ese tiene datos de salud y 13 preguntas obligatorias). Las respuestas
-   se ven en Google Forms → Respuestas, o en la planilla vinculada.
-   El formulario tiene dos preguntas de respuesta corta: "Email" y "Acción". La
-   página manda "Alta 10% OFF" al suscribirse y "Baja: borrar mis datos" cuando
-   la persona pide que la borren (Matías la borra en hasta 5 días hábiles).
-   Para conectarlo: el link /formResponse y el entry.N de cada pregunta (se
-   leen en el HTML público del formulario). null = todavía no está conectado: en
-   desarrollo la oferta se ve igual (el envío se simula); en producción no se
-   muestra, para no prometer algo que no se guarda. */
+/* Suscriptores: email a cambio de 10 % OFF el primer mes. Los emails van a un Google Form propio, separado del de
+   inicio (ese tiene datos de salud y 13 preguntas obligatorias); las respuestas se ven en Google Forms →
+   Respuestas o en la planilla vinculada. Tiene dos preguntas de respuesta corta, "Email" y "Acción": la página
+   manda "Alta 10% OFF" al suscribirse y "Baja: borrar mis datos" cuando piden que los borren (se borra en hasta 5
+   días hábiles).
+   Para conectarlo: el link /formResponse y el entry.N de cada pregunta (salen del HTML público del formulario).
+   null = sin conectar: en desarrollo la oferta se ve igual (el envío se simula); en producción no se muestra, para
+   no prometer algo que no se guarda. */
 export const LEAD_FORM: { action: string; email: string; kind: string } | null = null;
 export const LEAD_CODE = "BELLIDO10OFF";
-/* INTERRUPTOR de la oferta de 10 % OFF por email (pedido de Matías, 2026-11-19:
-   "todavía no, molesta"). En false se apagan juntos la tarjeta flotante, el atajo
-   de Afiliados, el link de privacidad del pie y la vista previa ?oferta. Todo el
-   código sigue en el repo: para activarla, poné true (y conectá LEAD_FORM antes
-   de publicar). */
+/* Interruptor de la oferta de 10 % OFF por email. En false se apagan juntos la tarjeta flotante, el atajo de
+   Afiliados, el link de privacidad del pie y la vista previa ?oferta; el código sigue en el repo. Para activarla:
+   true (y conectar LEAD_FORM antes de publicar). */
 export const LEADS_ENABLED = false;
 export const LEADS_READY = LEADS_ENABLED && (LEAD_FORM !== null || process.env.NODE_ENV === "development");
-/* Vista previa en el sitio publicado con el formulario sin conectar: /fitness?oferta
-   muestra la oferta (con un aviso de que el email no se guarda) para que Matías la
-   vea en la web. Los visitantes comunes no la ven hasta que LEAD_FORM esté cargado. */
+/* Vista previa en el sitio publicado con el formulario sin conectar: /fitness?oferta muestra la oferta (con un
+   aviso de que el email no se guarda). Los visitantes comunes no la ven hasta que LEAD_FORM esté cargado. */
 export const isLeadPreview = () => LEADS_ENABLED && LEAD_FORM === null && typeof window !== "undefined" && new URLSearchParams(window.location.search).has("oferta");
 /* ¿Se muestra la oferta? Se decide después de montar (la URL no existe en el servidor) */
 export function useLeadsReady() {
@@ -157,9 +137,8 @@ export function saveLeadEmail(email: string | null) {
   }
 }
 
-/* Manda el email al Google Form. Con mode "no-cors" la respuesta es opaca: si la
-   red no falla se da por guardado (la página responde enseguida, regla de Matías:
-   primero la interfaz, después la sincronización). Si falla la red, rechaza. */
+/* Manda el email al Google Form. Con mode "no-cors" la respuesta es opaca: si la red no falla se da por guardado
+   (primero la interfaz, después la sincronización). Si falla la red, rechaza. */
 export async function submitLead(email: string, kind: "alta" | "baja") {
   const value = kind === "alta" ? "Alta 10% OFF" : "Baja: borrar mis datos";
   if (!LEAD_FORM) {
@@ -170,12 +149,10 @@ export async function submitLead(email: string, kind: "alta" | "baja") {
   await fetch(LEAD_FORM.action, { method: "POST", mode: "no-cors", body });
 }
 
-/* Códigos de descuento: se restan solos en el carrito, de todo lo que hay
-   (planes y packs en el primer mes, clases presenciales e infoproductos;
-   pedido de Matías, 2026-11-10). Cada línea muestra su precio tachado y el final.
-   El porcentaje NO se muestra en ningún texto de la página (pedido de Matías).
-   Valor = fracción: 0.25 = 25 %. Ojo: está en el código del sitio, así que
-   quien mire el código fuente (el repo es público) lo puede leer. */
+/* Códigos de descuento: se restan solos en el carrito, de todo lo que hay (planes y packs en el primer mes, clases
+   presenciales e infoproductos); cada línea muestra su precio tachado y el final. El porcentaje no se muestra en
+   ningún texto de la página. Valor = fracción: 0.25 = 25 %. Ojo: está en el código del sitio y el repo es público,
+   así que quien mire el código fuente lo puede leer. */
 export const DISCOUNT_CODES: Record<string, number> = {
   BELLIDO25OFF: 0.25,
   BELLIDO15OFF: 0.15,
@@ -185,10 +162,8 @@ export const DISCOUNT_CODES: Record<string, number> = {
 
 export const isValidCode = (code: string) => Object.prototype.hasOwnProperty.call(DISCOUNT_CODES, code);
 
-/* Códigos que valen SOLO para el primer mes de una suscripción (planes y
-   packs, `monthly` en el catálogo del carrito): no se descuentan de clases
-   presenciales ni de infoproductos. El 10 % por dejar el email es así
-   (Matías, 2026-11-14: "es por el primer mes de suscripción nada más"). */
+/* Códigos que valen solo para el primer mes de una suscripción (planes y packs, monthly en el catálogo del
+   carrito): no se descuentan de clases presenciales ni de infoproductos. El 10 % por dejar el email es así. */
 const SUBSCRIPTION_ONLY_CODES = new Set(["BELLIDO10OFF"]);
 export const isSubscriptionOnly = (code: string) => SUBSCRIPTION_ONLY_CODES.has(code);
 export const codeAppliesTo = (code: string, product: { monthly: boolean }) => !isSubscriptionOnly(code) || product.monthly;
@@ -200,8 +175,7 @@ export const formatARS = (n: number) => ars.format(n);
 /* Curva de easing del resto del sitio (Hero y Footer del portfolio) */
 export const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-/* Fotos que encontró app/fitness/page.tsx en public/fitness/.
-   null = todavía no está → se muestra el placeholder. */
+/* Fotos que encontró app/fitness/page.tsx en public/fitness/. null = todavía no está → se muestra el placeholder. */
 export type FitnessAssets = {
   hero: string | null;
   about: string | null;
@@ -213,12 +187,10 @@ export type FitnessAssets = {
 
 const SUBLINE = "Asesoramientos";
 
-/* Logotipo "Bellido Asesoramientos", como el logo del portfolio:
-   "BELLIDO" en Cinzel (tipografía de marca, ÚNICO uso de esa fuente) y
-   debajo "ASESORAMIENTOS" en Inter, con las letras repartidas para ocupar
-   exactamente el mismo ancho (flex justify-between), en cualquier tamaño.
-   El tamaño se da con font-size en className; `sub` es la escala de la
-   segunda línea (más grande en el header para que se lea). */
+/* Logotipo "Bellido Asesoramientos", como el del portfolio: "BELLIDO" en Cinzel (único uso de esa fuente) y debajo
+   "ASESORAMIENTOS" en Inter, con las letras repartidas para ocupar el mismo ancho (flex justify-between) en
+   cualquier tamaño. El tamaño se da con font-size en className; sub es la escala de la segunda línea (más grande
+   en el header para que se lea). */
 export function BrandName({ className = "", sub = 0.34 }: { className?: string; sub?: number }) {
   return (
     <span className={`inline-flex flex-col leading-none ${className}`}>
@@ -246,7 +218,7 @@ export function Reveal({
   className?: string;
 }) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -80px 0px" }}
@@ -254,12 +226,12 @@ export function Reveal({
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
-/* Contenedor de sección. Escala de 4/8 px: gutter 16/24/64, 64 px entre
-   secciones en mobile y 96 px en desktop (más aire entre que dentro). */
+/* Contenedor de sección. Escala de 4/8 px: gutter 16/24/64, 64 px entre secciones en mobile y 96 px en desktop
+   (más aire entre que dentro). */
 export function FitnessSection({
   id,
   children,
@@ -305,12 +277,10 @@ export function SectionHeading({
   );
 }
 
-/* Botón de WhatsApp: el único color de acción de la página, en vidrio
-   teñido (.liquid-cta), con el logo en PNG. Mismo componente en el header,
-   el hero, los planes y el contacto. `labelFrom` esconde el texto debajo
-   de ese ancho y deja solo el logo (el aria-label mantiene el nombre).
-   variant="quiet": misma forma, plano y más chico, para cuando al lado hay
-   otra acción principal (ej. "Agregar al carrito") y no tiene que competir. */
+/* Botón de WhatsApp: el único color de acción de la página, en vidrio teñido (.liquid-cta) con el logo en PNG; el
+   mismo componente en el header, el hero, los planes y el contacto. labelFrom esconde el texto debajo de ese ancho
+   y deja solo el logo (el aria-label mantiene el nombre). variant="quiet": misma forma, plano y más chico, para
+   cuando al lado hay otra acción principal (ej. "Agregar al carrito"). */
 export function WhatsAppButton({
   message,
   label,

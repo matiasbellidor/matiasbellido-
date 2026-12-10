@@ -2,21 +2,19 @@
 
 import { useState, useEffect, useRef, type RefObject } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+import { m, AnimatePresence, useInView } from "framer-motion";
 import Section from "./Section";
 import { Briefcase, GraduationCap, Award, X, Languages, ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useModal } from "@/context/ModalContext";
 
-/* Logo de cada experiencia según su campo `logo` (LanguageContext): no va por
-   posición, así sacar o reordenar una tarjeta no corre los logos de las demás.
-   Tutor Académico: el ícono actual de Bellido Asesoramientos (la B blanca sobre
-   el cuadrado negro), que se lee a 56 px; el anterior tenía el nombre en letra
-   fina y no se leía a ese tamaño. */
+/* Logo de cada experiencia según su campo logo (LanguageContext), no por posición: sacar o reordenar una tarjeta
+   no corre los de las demás. Tutor Académico usa el ícono de Bellido Asesoramientos (B blanca sobre cuadrado
+   negro): el anterior tenía el nombre en letra fina y no se leía a 56 px. */
 const EXPERIENCE_LOGOS: Record<"bellido" | "arcos" | "someclub" | "fiat" | "apolo", string> = {
   bellido: "/logo-icon.png",
-  /* SVG (logo oficial, dominio público en Wikimedia Commons, marca registrada):
-     el PNG pasaba por next/image a 112 px en AVIF y los trazos finos se ablandaban */
+  /* SVG (logo oficial, dominio público en Wikimedia Commons, marca registrada): el PNG pasaba por next/image a 112
+     px en AVIF y los trazos finos se ablandaban */
   arcos: "/projects/Imagenes/arcosdorados.svg",
   someclub: "/projects/Imagenes/SOMECLUB.webp",
   fiat: "/projects/Imagenes/fiat.png",
@@ -29,19 +27,16 @@ const educationLogos = [
   "/projects/Imagenes/STJ.png",
 ];
 
-/* Educación y Formación complementaria en el celular (< md): una tarjeta por
-   vez, en una fila con scroll-snap y puntos debajo. Desde md el contenedor
-   vuelve a su layout de siempre (columna / grilla): las mismas clases, con el
-   prefijo md: que deshace cada una. Sin librería: CSS scroll-snap.
-   - basis-full + shrink-0: cada tarjeta ocupa todo el ancho; md:basis-auto
-     md:shrink devuelve el tamaño original en la columna y la grilla.
-   - -mx-1 px-1, -mt-2 pt-2, -mb-6 pb-6: el overflow del scroll no recorta la
-     sombra ni la entrada (y: 20) de las tarjetas, sin mover nada del layout. */
+/* Educación y Formación complementaria en el celular (< md): una tarjeta por vez en una fila con scroll-snap y
+   puntos debajo; desde md vuelven a la columna o grilla de siempre (el prefijo md: deshace cada clase). basis-full
+   + shrink-0 hace que cada tarjeta ocupe todo el ancho.
+   -mx-1 px-1, -mt-2 pt-2 y -mb-6 pb-6: el overflow del scroll no recorta la sombra ni la entrada (y: 20) de las
+   tarjetas, sin mover el layout. */
 const SNAP_ROW =
   "flex-row overflow-x-auto overflow-y-hidden snap-x snap-mandatory no-scrollbar -mx-1 px-1 -mt-2 pt-2 -mb-6 pb-6 md:overflow-visible md:snap-none md:mx-0 md:px-0 md:mt-0 md:pt-0 md:mb-0 md:pb-0";
 const SNAP_SLIDE = "basis-full shrink-0 snap-center md:basis-auto md:shrink md:snap-align-none";
-/* Las tarjetas que esperan fuera de la pantalla se ven enteras al llegar (la
-   entrada con fade las dejaba en blanco a mitad del gesto); la primera sí entra. */
+/* Las tarjetas que esperan fuera de la pantalla se ven enteras al llegar (la entrada con fade las dejaba en blanco
+   a mitad del gesto); la primera sí entra. */
 const SNAP_SLIDE_READY = "max-md:!opacity-100 max-md:![transform:none]";
 const SNAP_SCROLL_STYLE = { touchAction: "pan-x pan-y", overscrollBehaviorX: "contain" } as const;
 
@@ -58,8 +53,8 @@ function useIsMobile() {
   return mobile;
 }
 
-/** Tarjeta activa de una fila con snap, según el scroll (con cada tarjeta del ancho de la fila,
-    la posición del scroll es proporcional al índice), y cómo ir a una. */
+/** Tarjeta activa de una fila con snap, según el scroll (con cada tarjeta del ancho de la fila, la posición del
+    scroll es proporcional al índice), y cómo ir a una. */
 function useSnapIndex(ref: RefObject<HTMLDivElement>, count: number) {
   const [index, setIndex] = useState(0);
   useEffect(() => {
@@ -93,24 +88,32 @@ function useSnapIndex(ref: RefObject<HTMLDivElement>, count: number) {
   return { index, goTo };
 }
 
-/** Puntos de paginación del carrusel del celular (los mismos del carrusel de Experiencia) */
-function SwipeDots({ count, index, onGo, label }: { count: number; index: number; onGo: (i: number) => void; label: (i: number) => string }) {
+/** Puntos de paginación del carrusel del celular (los mismos del carrusel de Experiencia) y el cartel de deslizar.
+    El cartel se oculta en la última tarjeta pero sigue ocupando su lugar: sin eso, el contenido de abajo subiría
+    de golpe en pleno gesto. */
+function SwipeDots({ count, index, onGo, label, hint }: { count: number; index: number; onGo: (i: number) => void; label: (i: number) => string; hint: string }) {
   if (count < 2) return null;
+  const atEnd = index >= count - 1;
   return (
-    <div className="md:hidden flex items-center justify-center gap-2 mt-6">
-      {Array.from({ length: count }, (_, i) => (
-        <button
-          key={i}
-          type="button"
-          onClick={() => onGo(i)}
-          aria-label={label(i)}
-          aria-current={i === index ? "true" : undefined}
-          // Zona táctil mínima de 24×24 px (WCAG 2.5.8)
-          className="touch-manipulation p-1.5 inline-flex min-h-6 min-w-6 items-center justify-center"
-        >
-          <span className={`h-2 rounded-full transition-all duration-300 ${i === index ? "w-8 bg-cyan shadow-[0_0_10px_rgba(0,229,255,0.5)]" : "w-2 bg-cyan/20"}`} />
-        </button>
-      ))}
+    <div className="md:hidden">
+      <div className="flex items-center justify-center gap-2 mt-6">
+        {Array.from({ length: count }, (_, i) => (
+          <button
+            key={i}
+            type="button"
+            onClick={() => onGo(i)}
+            aria-label={label(i)}
+            aria-current={i === index ? "true" : undefined}
+            // Zona táctil mínima de 24×24 px (WCAG 2.5.8)
+            className="touch-manipulation p-1.5 inline-flex min-h-6 min-w-6 items-center justify-center"
+          >
+            <span className={`h-2 rounded-full transition-all duration-300 ${i === index ? "w-8 bg-cyan shadow-[0_0_10px_rgba(0,229,255,0.5)]" : "w-2 bg-cyan/20"}`} />
+          </button>
+        ))}
+      </div>
+      <p aria-hidden={atEnd || undefined} className={`text-center text-xs text-fg-muted mt-2 uppercase tracking-wider ${atEnd ? "invisible" : ""}`}>
+        {hint}
+      </p>
     </div>
   );
 }
@@ -129,9 +132,8 @@ export default function Experience() {
   const coursesSnap = useSnapIndex(coursesRef, t.experience.courses.length);
   /** La fila del carrusel ya entró (o está por entrar): aparecen todas sus tarjetas */
   const rowShown = useInView(carouselRef, { once: true, margin: "0px 0px 15% 0px" });
-  /* Qué tarjetas se ven enteras y si el scroll está en un extremo. Se mide lo
-     que está en pantalla (no scrollLeft): así el indicador llega al final
-     aunque las últimas tarjetas nunca toquen el borde izquierdo. */
+  /* Tarjetas que se ven enteras y si el scroll está en un extremo. Se mide lo que está en pantalla y no
+     scrollLeft: así el indicador llega al final aunque las últimas tarjetas nunca toquen el borde izquierdo. */
   const [view, setView] = useState({ first: 0, last: 0, atStart: true, atEnd: false });
 
   useEffect(() => {
@@ -164,21 +166,30 @@ export default function Experience() {
       if (cards.length === 0) return;
       const box = carousel.getBoundingClientRect();
       let first = -1;
-      let last = 0;
+      let last = -1;
+      /* Respaldo: con snap-proximity el carrusel puede quedar entre dos tarjetas y ninguna llega al 95 %; sin esto
+         el contador volvía a "1 / N" y los puntos al primero. */
+      let nearest = 0;
+      let nearestShare = -1;
       cards.forEach((card, i) => {
         const r = card.getBoundingClientRect();
-        const visible = Math.min(r.right, box.right) - Math.max(r.left, box.left);
-        if (visible / r.width >= 0.95) {
+        const share = Math.max(0, Math.min(r.right, box.right) - Math.max(r.left, box.left)) / r.width;
+        if (share >= 0.95) {
           if (first < 0) first = i;
           last = i;
         }
+        if (share > nearestShare) {
+          nearest = i;
+          nearestShare = share;
+        }
       });
+      if (first < 0) first = last = nearest;
       const max = carousel.scrollWidth - carousel.clientWidth;
       const atStart = carousel.scrollLeft <= 2;
       const atEnd = carousel.scrollLeft >= max - 2;
       // Al tope del scroll, la última tarjeta siempre cuenta como vista
       if (atEnd) last = cards.length - 1;
-      if (first < 0) first = last;
+      if (first > last) first = last;
       setView((v) =>
         v.first === first && v.last === last && v.atStart === atStart && v.atEnd === atEnd
           ? v
@@ -202,9 +213,8 @@ export default function Experience() {
     };
   }, []);
 
-  /* Escritorio: la rueda vertical sobre el carrusel mueve la página. Sin el
-     scroll-behavior: smooth del <html> durante el reenvío: peleaba con cada
-     evento de la rueda y trababa el scroll. */
+  /* Escritorio: la rueda vertical sobre el carrusel mueve la página. Sin el scroll-behavior: smooth del <html>
+     durante el reenvío, que peleaba con cada evento y trababa el scroll. */
   useEffect(() => {
     const carousel = carouselRef.current;
     if (!carousel) return;
@@ -221,16 +231,16 @@ export default function Experience() {
     return () => carousel.removeEventListener("wheel", handleWheel);
   }, []);
 
-  /* Distancia entre el inicio de una tarjeta y la siguiente (ancho + gap),
-     medida del DOM para que valga en cualquier breakpoint */
+  /* Distancia entre el inicio de una tarjeta y la siguiente (ancho + gap), medida del DOM para que valga en
+     cualquier breakpoint */
   const cardStep = () => {
     const cards = carouselRef.current?.querySelectorAll<HTMLElement>("[data-card]");
     if (!cards || cards.length < 2) return 0;
     return cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
   };
 
-  // El navegador recorta el destino al máximo scrolleable: pedir la
-  // última tarjeta lleva al final aunque no pueda alinearse a la izquierda.
+  // El navegador recorta el destino al máximo scrolleable: pedir la última tarjeta lleva al final aunque no pueda
+  // alinearse a la izquierda.
   const scrollToCard = (idx: number) => {
     carouselRef.current?.scrollTo({ left: cardStep() * idx, behavior: "smooth" });
   };
@@ -238,11 +248,9 @@ export default function Experience() {
   const scrollPrev = () => carouselRef.current?.scrollBy({ left: -cardStep(), behavior: "smooth" });
   const scrollNext = () => carouselRef.current?.scrollBy({ left: cardStep(), behavior: "smooth" });
 
-  /* Todas las tarjetas, cerradas, miden lo mismo (la más alta de ellas) y la que se abre crece
-     sola (la fila es items-start). Se mide con las tarjetas sin min-height, así que solo con todas
-     cerradas: abiertas se conserva el alto de antes. Al cerrar, se espera a que terminen las
-     transiciones CSS (el alto, 250 ms) para no medir la tarjeta a mitad de camino. Se repite al
-     cambiar el idioma, el ancho de la ventana y cuando cargan las fuentes. */
+  /* Todas las tarjetas cerradas miden lo mismo (la más alta) y la que se abre crece sola (la fila es items-start).
+     Se mide sin min-height y solo con todas cerradas; al cerrar se espera a las transiciones CSS (250 ms). Se
+     repite al cambiar idioma, ancho de ventana y al cargar las fuentes. */
   const anyOpen = Object.values(openCards).some(Boolean);
   useEffect(() => {
     const row = carouselRef.current;
@@ -255,8 +263,8 @@ export default function Experience() {
       const h = Math.max(0, ...cards.map((c) => c.offsetHeight));
       cards.forEach((c) => { c.style.minHeight = `${h}px`; });
     };
-    /* Espera solo a las transiciones CSS (las de Framer Motion no son CSSTransition ni hay
-       infinitas entre ellas), con un tope de 600 ms por si alguna no termina */
+    /* Espera solo a las transiciones CSS (las de Framer Motion no son CSSTransition ni hay infinitas entre ellas),
+       con un tope de 600 ms por si alguna no termina */
     const settle = () =>
       Promise.race([
         Promise.allSettled(
@@ -286,10 +294,10 @@ export default function Experience() {
   const expandedLogo = expandedIdx !== null ? educationLogos[expandedIdx] : null;
   const totalCards = t.experience.items.length;
   const isAtEnd = view.last === totalCards - 1;
+  const swipeHint = lang === "es" ? "← Deslizá para ver más →" : "← Swipe to see more →";
 
   return (
     <Section id="experience" eyebrow={t.experience.eyebrow} title={t.experience.title}>
-      {/* CARRUSEL DE EXPERIENCIA */}
       <div className="mb-16">
         <div className="flex items-center justify-between mb-6">
           {/* Ícono alineado a la primera línea del título (por si baja a dos) */}
@@ -312,11 +320,9 @@ export default function Experience() {
           </div>
         </div>
 
-        {/* touch-action pan-x pan-y: el navegador decide por la dirección del gesto
-            (con pan-x solo, el gesto vertical se trababa). overflow-y-hidden +
-            pb-6 -mb-4: la fila no scrollea en vertical mientras las tarjetas
-            entran con y: 20. scroll-pl-* = px-*: el snap alinea cada tarjeta
-            con el margen de la sección. */}
+        {/* touch-action pan-x pan-y: el navegador decide por la dirección del gesto (con pan-x solo se trababa el
+           vertical). overflow-y-hidden + pb-6 -mb-4: la fila no scrollea en vertical mientras las tarjetas entran
+           con y: 20. scroll-pl-* = px-*: el snap alinea cada tarjeta con el margen de la sección. */}
         {/* Región con foco: se recorre con las flechas del teclado (axe: scrollable-region-focusable) */}
         <div ref={carouselRef}
           data-carousel
@@ -329,29 +335,28 @@ export default function Experience() {
             overscrollBehaviorX: "contain",
           }}>
           {t.experience.items.map((item, i) => (
-            <motion.div
+            <m.div
               key={item.role + item.company}
               data-card
               initial={{ opacity: 0, y: 20 }}
-              /* Entran cuando entra la FILA: con whileInView por tarjeta, las de
-                 la derecha (recortadas por el carrusel) recién se animaban al
-                 deslizar. Demora tope de 0,15 s. */
+              /* Entran cuando entra la fila: con whileInView por tarjeta, las de la derecha (recortadas) recién se
+                 animaban al deslizar. Demora tope de 0,15 s. */
               animate={rowShown ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 0.45, delay: Math.min(i, 3) * 0.05 }}
               className="snap-start shrink-0 w-[80vw] max-w-[400px] sm:w-[400px] md:w-[440px] md:max-w-none"
             >
-              {/* data-card-box: el efecto de abajo le da a todas la misma altura mínima (la de la más
-                  alta cerrada). transition-shadow y no transition-all: con min-height animándose, la
-                  medición leería un valor a mitad de camino. */}
+              {/* data-card-box: el efecto de abajo le da a todas la misma altura mínima (la de la más alta
+                 cerrada). transition-shadow y no transition-all: con min-height animándose, la medición leería un
+                 valor a mitad de camino. */}
               <div
                 data-card-box
                 data-key={item.company}
                 className="glass rounded-xl p-6 flex flex-col min-w-0 hover:shadow-glow transition-shadow"
               >
                 {item.roles ? (
-                  /* Tarjeta agrupada y colapsable: una empresa, varios puestos (como en LinkedIn).
-                     Cerrada: una fila por puesto (fecha, distintivo y título). Abierta: la línea
-                     de tiempo completa. El alto se anima con grid-template-rows 0fr → 1fr. */
+                  /* Tarjeta agrupada y colapsable (una empresa, varios puestos, como en LinkedIn). Cerrada: una
+                     fila por puesto; abierta: la línea de tiempo completa, con el alto animado por
+                     grid-template-rows 0fr → 1fr. */
                   <>
                     <div className="flex items-start gap-4 mb-4 min-w-0">
                       <div className="shrink-0 relative w-14 h-14 rounded-xl overflow-hidden">
@@ -384,8 +389,8 @@ export default function Experience() {
                             )}
                           </div>
                           <h5 className="text-base md:text-lg font-bold text-fg leading-tight break-words">{r.title}</h5>
-                          {/* Detalle del puesto. Cerrado: alto 0 y visibility hidden (sin leerse ni
-                              recibir foco), con la visibilidad demorada hasta que termina de cerrar. */}
+                          {/* Detalle del puesto. Cerrado: alto 0 y visibility hidden (sin leerse ni recibir foco),
+                             con la visibilidad demorada hasta que termina de cerrar. */}
                           <div
                             className={`grid motion-reduce:[transition:none] ${
                               openCards[item.company]
@@ -417,10 +422,9 @@ export default function Experience() {
                         </li>
                       ))}
                     </ol>
-                    {/* "Ver más sobre mí": botón de ancho completo al pie de la tarjeta (mt-auto: todas las
-                        cerradas, que miden lo mismo, lo tienen en la misma línea). El chevron rebota
-                        (.chevron-bounce, se apaga con "reducir movimiento"); --dir da el sentido: abajo
-                        cerrada, arriba abierta. Hover solo con mouse (can-hover), como el resto del sitio. */}
+                    {/* "Ver más sobre mí": botón de ancho completo al pie de la tarjeta (mt-auto: las cerradas, que
+                       miden lo mismo, lo tienen en la misma línea). El chevron rebota (.chevron-bounce, apagado
+                       con "reducir movimiento") y --dir da el sentido. Hover solo con mouse (can-hover). */}
                     <div className="mt-auto pt-4">
                       <button
                         type="button"
@@ -470,7 +474,7 @@ export default function Experience() {
                 </>
                 )}
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 
@@ -510,16 +514,14 @@ export default function Experience() {
 
         {/* Hint de swipe solo en mobile (al llegar al final ya no hace falta) */}
         {!isAtEnd && (
-          <p className="text-center text-xs text-fg-muted mt-2 md:hidden uppercase tracking-wider">
-            {lang === "es" ? "← Deslizá para ver más →" : "← Swipe to see more →"}
-          </p>
+          <p className="text-center text-xs text-fg-muted mt-2 md:hidden uppercase tracking-wider">{swipeHint}</p>
         )}
       </div>
 
-      {/* Educación y Formación: las dos columnas terminan en la misma línea
-          (lg:items-stretch, y la última tarjeta de cada una crece con flex-grow) */}
-      {/* grid-cols-1 + min-w-0: sin plantilla por debajo de lg la columna se estiraba al ancho del
-          contenido de los carruseles del celular (965 px en una pantalla de 375) */}
+      {/* Educación y Formación: las dos columnas terminan en la misma línea (lg:items-stretch, y la última tarjeta
+         de cada una crece con flex-grow) */}
+      {/* grid-cols-1 + min-w-0: sin plantilla por debajo de lg la columna se estiraba al ancho del contenido de los
+         carruseles del celular (965 px en una pantalla de 375) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 lg:items-stretch">
         {/* Educación. data-step / data-step-row: paradas de la navegación con flechas (SectionStepper) */}
         <div data-step="" className="flex flex-col h-full min-w-0">
@@ -538,7 +540,7 @@ export default function Experience() {
             className={`flex flex-1 gap-4 md:flex-col md:gap-8 ${SNAP_ROW}`}
           >
             {t.experience.education.map((item, i) => (
-              <motion.div
+              <m.div
                 key={item.institution}
                 data-step-row=""
                 initial={{ opacity: 0, y: 20 }}
@@ -571,8 +573,8 @@ export default function Experience() {
                             <div className="w-1.5 h-1.5 rounded-full bg-cyan shrink-0 mt-2" />
                             <span>{bullet.text}</span>
                           </div>
-                          {/* Botón discreto a cada proyecto de la UBA; stopPropagation: si no, el click abriría
-                              la tarjeta en vez de (o además de) el link en una pestaña nueva */}
+                          {/* Botón discreto a cada proyecto de la UBA; stopPropagation: si no, el click abriría la
+                             tarjeta en vez de (o además de) el link en una pestaña nueva */}
                           {bullet.url && (
                             <a
                               href={bullet.url}
@@ -588,7 +590,8 @@ export default function Experience() {
                       ))}
                     </ul>
                   )}
-                  {/* Botón real: el resto de la tarjeta se abre con el mouse, esto la abre con teclado y lector de pantalla */}
+                  {/* Botón real: el resto de la tarjeta se abre con el mouse, esto la abre con teclado y lector de
+                     pantalla */}
                   <button
                     type="button"
                     onClick={(e) => {
@@ -600,7 +603,7 @@ export default function Experience() {
                     {item.clickHint ?? (lang === "es" ? "Leer más →" : "Read more →")}
                   </button>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
           <SwipeDots
@@ -608,6 +611,7 @@ export default function Experience() {
             index={eduSnap.index}
             onGo={eduSnap.goTo}
             label={(i) => (lang === "es" ? `Ir a la formación ${i + 1}` : `Go to education ${i + 1}`)}
+            hint={swipeHint}
           />
         </div>
 
@@ -618,9 +622,8 @@ export default function Experience() {
             <h3 className="font-display text-base sm:text-lg font-semibold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-fg">{t.experience.coursesTitle}</h3>
           </div>
           <div className="flex flex-1 flex-col gap-5">
-            {/* Celular: todas las categorías en una fila, una por vez (SNAP_ROW). Desde md,
-                md:contents hace que este contenedor no exista y quedan la grilla y la
-                última tarjeta como siempre. */}
+            {/* Celular: todas las categorías en una fila, una por vez (SNAP_ROW). Desde md, md:contents hace que
+               este contenedor no exista y quedan la grilla y la última tarjeta como siempre. */}
             <div
               ref={coursesRef}
               data-carousel
@@ -630,10 +633,11 @@ export default function Experience() {
               style={SNAP_SCROLL_STYLE}
               className={`flex gap-4 ${SNAP_ROW} md:contents`}
             >
-            {/* Todas las tarjetas menos la última → grilla de 2 columnas (en el celular, contents: cada una es una diapositiva). */}
+            {/* Todas las tarjetas menos la última → grilla de 2 columnas (en el celular, contents: cada una es una
+               diapositiva). */}
             <div className="contents md:grid md:grid-cols-2 md:gap-5">
               {t.experience.courses.slice(0, -1).map((group, gi) => (
-                <motion.div
+                <m.div
                   key={group.category}
                   data-step-row=""
                   initial={{ opacity: 0, y: 20 }}
@@ -654,17 +658,17 @@ export default function Experience() {
                       </li>
                     ))}
                   </ul>
-                </motion.div>
+                </m.div>
               ))}
             </div>
 
-            {/* ÚLTIMA tarjeta → ancho completo + flex-grow: cierra el hueco
-                inferior y alinea la base con la columna de Educación. */}
+            {/* ÚLTIMA tarjeta → ancho completo + flex-grow: cierra el hueco inferior y alinea la base con la
+               columna de Educación. */}
             {t.experience.courses.length > 0 && (() => {
               const gi = t.experience.courses.length - 1;
               const group = t.experience.courses[gi];
               return (
-                <motion.div
+                <m.div
                   key={group.category}
                   data-step-row=""
                   initial={{ opacity: 0, y: 20 }}
@@ -685,7 +689,7 @@ export default function Experience() {
                       </li>
                     ))}
                   </ul>
-                </motion.div>
+                </m.div>
               );
             })()}
             </div>
@@ -694,18 +698,18 @@ export default function Experience() {
               index={coursesSnap.index}
               onGo={coursesSnap.goTo}
               label={(i) => (lang === "es" ? `Ir a la categoría ${i + 1}` : `Go to category ${i + 1}`)}
+              hint={swipeHint}
             />
           </div>
         </div>
       </div>
 
-      {/* EDUCATION MODAL */}
       <AnimatePresence>
         {expandedEdu && expandedLogo && expandedIdx !== null && (
           <>
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} onClick={() => setExpandedIdx(null)} className="fixed inset-0 z-[60] bg-black/85 backdrop-blur-md" />
+            <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} onClick={() => setExpandedIdx(null)} className="fixed inset-0 z-[60] bg-black/85 backdrop-blur-md" />
             <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 md:p-8 pointer-events-none">
-              <motion.div initial={{ opacity: 0, scale: 0.92, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.92, y: 20 }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }} className="glass rounded-3xl overflow-hidden w-full max-w-4xl max-h-[95vh] md:max-h-[90vh] flex flex-col pointer-events-auto shadow-glow-lg">
+              <m.div initial={{ opacity: 0, scale: 0.92, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.92, y: 20 }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }} className="glass rounded-3xl overflow-hidden w-full max-w-4xl max-h-[95vh] md:max-h-[90vh] flex flex-col pointer-events-auto shadow-glow-lg">
                 <div className="absolute top-3 right-3 md:top-4 md:right-4 z-50 flex items-center gap-2">
                   <button onClick={handleModalLangToggle} className="flex items-center gap-1.5 px-3 py-2.5 rounded-full bg-black/60 backdrop-blur-sm hover:bg-cyan/20 border border-white/10 transition-all touch-manipulation">
                     <Languages className="w-4 h-4 text-cyan" />
@@ -717,7 +721,7 @@ export default function Experience() {
                 </div>
                 <div className="overflow-y-auto p-6 md:p-12">
                   <AnimatePresence mode="wait">
-                    <motion.div key={`edu-${expandedIdx}-${lang}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.25 }}>
+                    <m.div key={`edu-${expandedIdx}-${lang}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.25 }}>
                       <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-6 mb-8 pr-24 md:pr-28">
                         <div className="shrink-0 relative w-20 h-20 md:w-28 md:h-28 rounded-2xl overflow-hidden">
                           <Image src={expandedLogo} alt={expandedEdu.institution} fill sizes="112px" className="object-contain" />
@@ -743,8 +747,8 @@ export default function Experience() {
                             </div>
                           );
                         })}
-                        {/* Proyectos destacados de la UBA, con el mismo botón "Ver Proyecto" de la
-                            tarjeta resumida (antes solo estaba ahí; se había quedado afuera del modal) */}
+                        {/* Proyectos destacados de la UBA, con el mismo botón "Ver Proyecto" de la tarjeta resumida
+                           (antes solo estaba ahí; se había quedado afuera del modal) */}
                         {expandedEdu.projects?.map((proj, idx) => (
                           <div key={idx} className="mb-5 last:mb-0">
                             <p className="text-base md:text-lg text-cyan font-semibold mb-3">{proj.title}</p>
@@ -765,10 +769,10 @@ export default function Experience() {
                           </div>
                         ))}
                       </div>
-                    </motion.div>
+                    </m.div>
                   </AnimatePresence>
                 </div>
-              </motion.div>
+              </m.div>
             </div>
           </>
         )}

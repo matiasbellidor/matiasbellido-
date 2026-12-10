@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Check, Copy, Minus, Plus, ShoppingCart, Trash2, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCart, type CartStep } from "./cart";
@@ -10,25 +10,22 @@ import { formatARS, MERCADO_PAGO, PURCHASE_FORM_URL, WhatsAppButton, isSubscript
 
 const STEPS: CartStep[] = ["cart", "pay", "done"];
 
-/* Reemplaza {llave} del texto por su valor. Con función (no con un string)
-   para que un "$&" escrito por la persona no se interprete como patrón. */
+/* Reemplaza {llave} del texto por su valor. Con función (no con un string) para que un "$&" escrito por la persona
+   no se interprete como patrón. */
 const fill = (template: string, vars: Record<string, string>) => template.replace(/\{(\w+)\}/g, (m, key: string) => vars[key] ?? m);
 
-/* Botón flotante del carrito (aparece con el primer producto) y el panel
-   de compra: un stepper de 3 pasos para que se vea cuánto falta
-   (Carrito → Pago → Formulario). El pago es una transferencia por
-   Mercado Pago a la cuenta de Matías (link, QR, alias y CVU); no hay
-   confirmación automática, así que el último paso pide el formulario o
-   el comprobante. Mobile: hoja desde abajo. Desktop: panel a la derecha. */
+/* Botón flotante del carrito (aparece con el primer producto) y panel de compra: un stepper de 3 pasos (Carrito →
+   Pago → Formulario). El pago es una transferencia por Mercado Pago a la cuenta de Matías (link, QR, alias y CVU);
+   no hay confirmación automática, así que el último paso pide el formulario o el comprobante. Hoja desde abajo en
+   mobile, panel a la derecha en desktop. */
 export default function FitnessCart() {
   const { t } = useLanguage();
   const c = t.fitness.cart;
   const cart = useCart();
   const closeRef = useRef<HTMLButtonElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
-  // cart.close cambia de identidad con cada cambio del carrito: se lee por ref
-  // para que el efecto corra solo al abrir y cerrar (si no, el foco saltaría
-  // al botón de cerrar cada vez que se toca − o +)
+  // cart.close cambia de identidad con cada cambio del carrito: se lee por ref para que el efecto corra solo al abrir
+  // y cerrar (si no, el foco saltaría al botón de cerrar cada vez que se toca − o +).
   const closeFn = useRef(cart.close);
   closeFn.current = cart.close;
 
@@ -59,7 +56,7 @@ export default function FitnessCart() {
     <>
       <AnimatePresence>
         {cart.count > 0 && !cart.isOpen && (
-          <motion.button
+          <m.button
             type="button"
             onClick={cart.open}
             initial={{ opacity: 0, y: 24, scale: 0.9 }}
@@ -71,23 +68,23 @@ export default function FitnessCart() {
           >
             <span className="relative">
               <ShoppingCart className="w-6 h-6 text-cyan" aria-hidden="true" />
-              <motion.span
+              <m.span
                 key={cart.count}
                 initial={{ scale: 1.6 }}
                 animate={{ scale: 1 }}
                 className="absolute -top-2 -right-3 grid min-w-5 h-5 place-items-center rounded-full bg-electric px-1 text-[11px] font-bold text-white"
               >
                 {cart.count}
-              </motion.span>
+              </m.span>
             </span>
             <span className="text-sm font-semibold tabular-nums">{formatARS(cart.total)}</span>
-          </motion.button>
+          </m.button>
         )}
       </AnimatePresence>
 
       <AnimatePresence>
         {cart.isOpen && (
-          <motion.div
+          <m.div
             className="fixed inset-0 z-[60]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -95,7 +92,7 @@ export default function FitnessCart() {
             transition={{ duration: 0.2 }}
           >
             <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={cart.close} aria-hidden="true" />
-            <motion.div
+            <m.div
               role="dialog"
               aria-modal="true"
               aria-labelledby="cart-title"
@@ -138,8 +135,8 @@ export default function FitnessCart() {
                 </ol>
               </div>
 
-              {/* min-h-0: sin esto el contenido largo (QR + datos) estira el
-                  panel y empuja el pie con "Ya pagué" fuera de la pantalla */}
+              {/* min-h-0: sin esto el contenido largo (QR + datos) estira el panel y empuja el pie con "Ya pagué"
+                 fuera de la pantalla */}
               <div className="flex-1 min-h-0 overflow-y-auto px-6 py-6">
                 {cart.step === "cart" && <CartStepItems />}
                 {cart.step === "pay" && <PayStep />}
@@ -211,16 +208,15 @@ export default function FitnessCart() {
                   </div>
                 </div>
               )}
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>
   );
 }
 
-/* Paso 1: lo que hay en el carrito. "Quitar" en rojo (acción destructiva);
-   las clases presenciales tienen − / +. */
+/* Paso 1: lo que hay en el carrito. "Quitar" en rojo (acción destructiva); las clases presenciales tienen − / +. */
 function CartStepItems() {
   const { t } = useLanguage();
   const c = t.fitness.cart;
@@ -400,8 +396,8 @@ function CopyRow({ label, value }: { label: string; value: string }) {
       /* el navegador bloqueó el portapapeles: el dato igual está a la vista */
     }
   };
-  /* Grilla de 2 columnas: dt y dd quedan como hijos directos del div
-     (lo que pide una <dl> válida) y el botón va en su propio dd a la derecha */
+  /* Grilla de 2 columnas: dt y dd quedan como hijos directos del div (lo que pide una <dl> válida) y el botón va
+     en su propio dd a la derecha */
   return (
     <div className="grid grid-cols-[1fr_auto] items-center gap-x-3 px-4 py-3">
       <dt className="col-start-1 text-xs text-fg-muted">{label}</dt>

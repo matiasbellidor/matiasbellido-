@@ -9,20 +9,17 @@ import { useLanguage } from "@/context/LanguageContext";
 import { B_OUTLINE } from "./bLogoShape";
 import type { BScene } from "./bScene";
 
-/* "B" de Bellido Asesoramientos en 3D, para el pie.
-   Tres estados, todos sin salto de diseño (la caja tiene alto fijo):
-   - cargando: la B plana (SVG con el mismo contorno), al instante;
-   - listo: canvas WebGL (bScene.ts, con three traído recién cuando el pie
-     está por entrar en pantalla), la B plana se desvanece;
-   - sin WebGL (o contexto perdido): queda la B plana con un balanceo suave.
-   El scroll de la página nunca se traba: ver el comentario de bScene.ts. */
+/* "B" de Bellido Asesoramientos en 3D, para el pie. Tres estados, sin salto de diseño (la caja tiene alto fijo):
+   cargando (la B plana, un SVG con el mismo contorno, al instante), listo (canvas WebGL de bScene.ts, con three
+   traído cuando el pie está por entrar; la B plana se desvanece) y sin WebGL o contexto perdido (queda la B plana
+   con un balanceo suave). El scroll nunca se traba: ver bScene.ts. */
 
 /* Contorno en px del ícono, con Y hacia arriba: el SVG lo necesita hacia abajo */
 const B_PATH = `M${B_OUTLINE.map(([x, y]) => `${x} ${-y}`).join("L")}Z`;
 
-/* El balanceo es una animación CSS (.b-flat-sway en globals.css): corre en el compositor. Antes lo
-   hacía Framer Motion con rotateY, que se calcula en JS en cada cuadro: sin WebGL, con la página
-   quieta en el pie, el hilo principal quedaba al 100 % en un celular (CPU 4×). */
+/* El balanceo es una animación CSS (.b-flat-sway en globals.css) que corre en el compositor: con Framer Motion
+   (rotateY se calcula en JS por cuadro) el hilo principal quedaba al 100 % en un celular con CPU 4× y la página
+   quieta. */
 function FlatB({ sway }: { sway: boolean }) {
   const gid = useId();
   return (
@@ -125,17 +122,16 @@ export default function FooterBMark() {
   const ready = status === "ready";
 
   return (
-    /* Sin fondo ni marco: solo la B. Alto fijo (sin saltos de diseño). La pista
-       de uso y la pausa van debajo, en una fila baja. */
+    /* Sin fondo ni marco: solo la B. Alto fijo (sin saltos de diseño). La pista de uso y la pausa van debajo, en
+       una fila baja. */
     <div className="w-full max-w-[300px]">
       <div
         ref={hostRef}
         role="img"
         tabIndex={0}
         aria-label={m.label}
-        /* data-no-step: al soltar un arrastre el navegador manda un clic a este
-           elemento; SectionStepper no debe tomarlo por un clic en el fondo
-           (saltaría a la sección de abajo). */
+        /* data-no-step: al soltar un arrastre el navegador manda un clic a este elemento; SectionStepper no debe
+           tomarlo por un clic en el fondo (saltaría a la sección de abajo). */
         data-no-step=""
         className="relative h-[230px] cursor-grab touch-pan-y select-none rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-cyan data-[dragging=true]:cursor-grabbing"
       >

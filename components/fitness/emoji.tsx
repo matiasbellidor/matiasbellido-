@@ -26,13 +26,10 @@ import telephone from "@/public/fitness/emojis/telephone.png";
 import videoCamera from "@/public/fitness/emojis/video-camera.png";
 import weightlifter from "@/public/fitness/emojis/weightlifter.png";
 
-/* Emojis de Apple (iOS 18.4, © Apple Inc.) como imagen, para que se vean
-   iguales en todos los dispositivos: Android y Windows dibujan los suyos.
-   Decisión de Matías (2026-11-10): en /fitness, todo ícono que ilustra un
-   contenido es uno de estos; los controles (cerrar, flechas, menú, idioma,
-   pausa, carrito) y los ✓ de las listas siguen con lucide.
-   Para sumar uno: bajá el PNG de 160 px a public/fitness/emojis/ (receta
-   "receta-emojis-de-apple" en el vault) e importalo acá. */
+/* Emojis de Apple (iOS 18.4, © Apple Inc.) como imagen para que se vean igual en todos los dispositivos (Android y
+   Windows dibujan los suyos). En /fitness todo ícono que ilustra un contenido es uno de estos; los controles
+   (cerrar, flechas, menú, idioma, pausa, carrito) y los ✓ de las listas siguen con lucide. Para sumar uno: PNG de
+   160 px en public/fitness/emojis/ e importarlo acá. */
 const EMOJI = {
   apple, // 🍎
   barChart, // 📊
@@ -64,11 +61,10 @@ const EMOJI = {
 
 export type EmojiName = keyof typeof EMOJI;
 
-/* Decorativo (alt vacío): el texto de al lado ya dice lo mismo. El tamaño
-   en pantalla va por clase (w-7 h-7 = 28 px por defecto). width 56 está en
-   imageSizes (next.config.js): next/image sirve 56 px en 1x y 112 px en
-   2x y 3x, que alcanza para el más grande (32 px × 3 = 96). Todos usan las
-   mismas dos URLs, así un emoji repetido en varios tamaños baja una vez. */
+/* Decorativo (alt vacío): el texto de al lado ya lo dice. El tamaño va por clase (w-7 h-7 = 28 px por defecto).
+   width 56 está en imageSizes (next.config.js): next/image sirve 56 px en 1x y 112 px en 2x y 3x, que alcanza para
+   el más grande (32 px × 3 = 96). Todos usan las mismas dos URLs, así un emoji repetido en varios tamaños baja una
+   vez. */
 export function Emoji({ name, className = "w-7 h-7", eager = false }: { name: EmojiName; className?: string; eager?: boolean }) {
   return (
     <Image

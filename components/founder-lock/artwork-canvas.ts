@@ -1,11 +1,10 @@
 import iconSrc from "@/app/icon.png";
 import type { ArtworkKind, GuideArtwork } from "@/lib/founder/types";
 
-/* Piezas de marca dibujadas en canvas al tamaño exacto (portadas, logo y
-   posts), con la identidad de la web: negro #050505, cian, dorado, Plus
-   Jakarta Sans en los títulos, Inter en el texto y el logotipo en Cinzel.
-   Sin dependencias: usa las fuentes que ya cargó la página y la «B» del
-   sitio. El texto llega por props desde el servidor (lib/founder/guide.ts). */
+/* Piezas de marca dibujadas en canvas al tamaño exacto (portadas, logo y posts) con la identidad de la web: negro
+   #050505, cian, dorado, Plus Jakarta Sans en los títulos, Inter en el texto y el logotipo en Cinzel. Sin
+   dependencias: usa las fuentes ya cargadas y la «B» del sitio. El texto llega por props desde el servidor
+   (lib/founder/guide.ts). */
 
 export const ARTWORK_SIZE: Record<ArtworkKind, [number, number]> = {
   banner: [1584, 396],
@@ -20,8 +19,8 @@ const SOFT = "rgba(255,255,255,0.74)";
 const GOLD = "#C9A961";
 const CYAN = "#00E5FF";
 
-/* Dónde se miden los dos tonos del degradé diagonal del fondo del ícono
-   (fracción del lado, sobre la diagonal y lejos de la «B») */
+/* Dónde se miden los dos tonos del degradé diagonal del fondo del ícono (fracción del lado, sobre la diagonal y
+   lejos de la «B») */
 const SHADE_AT: [number, number] = [0.16, 0.84];
 
 type Rgb = [number, number, number];
@@ -50,8 +49,7 @@ export function loadArtworkEnv(): Promise<Env> {
     const icon = new Image();
     icon.src = iconSrc.src;
     await icon.decode().catch(() => undefined);
-    /* Los dos tonos del degradé del ícono: el logo cuadrado los extiende a
-       todo el fondo, sin costuras */
+    /* Los dos tonos del degradé del ícono: el logo cuadrado los extiende a todo el fondo, sin costuras */
     let shade: [Rgb, Rgb] = [
       [23, 23, 23],
       [13, 13, 13],
@@ -89,8 +87,8 @@ function glow(ctx: Ctx, x: number, y: number, r: number, color: string) {
   ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 }
 
-/* Fondo de la marca: negro, resplandor cian arriba a la derecha, dorado abajo
-   a la izquierda y una retícula fina que se desvanece hacia los bordes */
+/* Fondo de la marca: negro, resplandor cian arriba a la derecha, dorado abajo a la izquierda y una retícula fina
+   que se desvanece hacia los bordes */
 function backdrop(ctx: Ctx, w: number, h: number) {
   ctx.fillStyle = BLACK;
   ctx.fillRect(0, 0, w, h);
@@ -121,8 +119,7 @@ function backdrop(ctx: Ctx, w: number, h: number) {
   ctx.fillRect(0, 0, w, h);
 }
 
-/* Logotipo: "BELLIDO" en Cinzel y debajo "ASESORAMIENTOS" repartido en el
-   mismo ancho, como el BrandName de la web */
+/* Logotipo: "BELLIDO" en Cinzel y debajo "ASESORAMIENTOS" repartido en el mismo ancho, como el BrandName de la web */
 function wordmark(ctx: Ctx, env: Env, x: number, y: number, size: number, align: "left" | "right" = "left") {
   ctx.save();
   ctx.textAlign = "left";
@@ -149,9 +146,8 @@ function wordmark(ctx: Ctx, env: Env, x: number, y: number, size: number, align:
   ctx.restore();
 }
 
-/* Renglones parejos (como text-wrap: balance): el ancho más angosto que
-   mantiene la misma cantidad de renglones, así no queda una palabra sola
-   abajo */
+/* Renglones parejos (como text-wrap: balance): el ancho más angosto que mantiene la misma cantidad de renglones,
+   para que no quede una palabra sola abajo. */
 function balance(maxWidth: number, count: (width: number) => number) {
   const target = count(maxWidth);
   if (target < 2) return maxWidth;
@@ -198,8 +194,8 @@ function paragraph(ctx: Ctx, text: string, x: number, y: number, maxWidth: numbe
   return y + (lines.length - 1) * lineHeight;
 }
 
-/* Título con la palabra acento en itálica dorada, en renglones parejos. Con
-   dry no dibuja: solo mide. Devuelve la línea de base del último renglón. */
+/* Título con la palabra acento en itálica dorada, en renglones parejos. Con dry no dibuja: solo mide. Devuelve la
+   línea de base del último renglón. */
 function title(ctx: Ctx, env: Env, text: string, accent: string | undefined, x: number, y: number, maxWidth: number, size: number, align: "left" | "right" = "left", dry = false) {
   const normal = `800 ${size}px ${env.display}`;
   const italic = `italic 600 ${size}px ${env.italic}`;
@@ -279,8 +275,7 @@ function footer(ctx: Ctx, env: Env, w: number, h: number, m: number) {
   ctx.restore();
 }
 
-/* Portada del perfil: el texto va a la derecha porque la foto tapa la
-   esquina de abajo a la izquierda */
+/* Portada del perfil: el texto va a la derecha porque la foto tapa la esquina de abajo a la izquierda */
 function drawBanner(ctx: Ctx, env: Env, art: GuideArtwork, w: number, h: number) {
   backdrop(ctx, w, h);
   const right = w - 96;
@@ -309,9 +304,8 @@ function drawCover(ctx: Ctx, env: Env, art: GuideArtwork, w: number, h: number) 
   wordmark(ctx, env, w - 72, 112, 38, "right");
 }
 
-/* Logo cuadrado: la «B» del ícono sin sus esquinas redondeadas ni su borde
-   claro, sobre el mismo degradé diagonal extendido a todo el cuadrado, así
-   LinkedIn lo recorta limpio */
+/* Logo cuadrado: la «B» del ícono sin sus esquinas redondeadas ni su borde claro, sobre el mismo degradé diagonal
+   extendido a todo el cuadrado, así LinkedIn lo recorta limpio. */
 function drawLogo(ctx: Ctx, env: Env, w: number, h: number) {
   const src = env.icon.naturalWidth || 256;
   const crop = Math.round(src * 0.094);
@@ -342,9 +336,8 @@ function drawPost(ctx: Ctx, env: Env, art: GuideArtwork, w: number, h: number) {
   const max = w - m * 2;
   if (art.kicker) kicker(ctx, env, art.kicker, m, 150);
   const lines = art.lines ?? [];
-  /* Los bloques cortos se centran entre la volanta y la línea del pie, para
-     que la pieza no quede vacía abajo. block(top, dry) dibuja desde top (o
-     solo mide) y devuelve su alto. */
+  /* Los bloques cortos se centran entre la volanta y la línea del pie para que la pieza no quede vacía abajo.
+     block(top, dry) dibuja desde top (o solo mide) y devuelve su alto. */
   const zoneTop = 214;
   const zoneBottom = h - m - 64 - 36 - 72;
   const centered = (block: (top: number, dry: boolean) => number) => {

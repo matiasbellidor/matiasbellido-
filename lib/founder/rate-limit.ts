@@ -1,15 +1,11 @@
 import "server-only";
 
-/* Límite de intentos del PIN. Es BEST-EFFORT: los contadores viven en la
-   memoria de la función. En Vercel cada instancia serverless tiene su propia
-   memoria y la pierde en cada arranque en frío, así que alguien que reparte
-   intentos entre instancias consigue más de los que dice este archivo. Para
-   un límite robusto hay que guardar los contadores en un almacén compartido
-   (Upstash Redis o Vercel KV) con la misma lógica.
-
-   Con un PIN de 4 números (10.000 combinaciones), el límite por IP, el tope
-   global y la demora creciente vuelven muy lento probar todas, pero no lo
-   hacen imposible: por eso la guía no tiene nada que no se pueda publicar. */
+/* Límite de intentos del PIN, best-effort: los contadores viven en la memoria de la función y en Vercel cada
+   instancia serverless tiene la suya y la pierde en cada arranque en frío, así que repartir intentos entre
+   instancias da más de los que dice este archivo. Un límite robusto necesita un almacén compartido (Upstash Redis
+   o Vercel KV) con la misma lógica.
+   Con un PIN de 4 números (10.000 combinaciones), el límite por IP, el tope global y la demora creciente vuelven
+   muy lento probarlas todas pero no imposible: por eso la guía no tiene nada que no se pueda publicar. */
 
 const WINDOW_MS = 15 * 60 * 1000;
 const MAX_PER_IP = 5;

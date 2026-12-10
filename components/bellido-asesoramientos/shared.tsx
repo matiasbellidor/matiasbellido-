@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
-/* Piezas compartidas del hub /bellido-asesoramientos. Copy en t.hub
-   (LanguageContext); el material visual sale de fitness.css y hub.css. */
+/* Piezas compartidas del hub /bellido-asesoramientos. Copy en t.hub (LanguageContext); el material visual sale de
+   fitness.css y hub.css. */
 
 /* Secciones numeradas 01–05, en el orden de la página */
 export const HUB_SECTIONS = ["inicio", "nosotros", "metodo", "servicios", "contacto"] as const;
@@ -12,9 +12,8 @@ export const pad = (n: number) => String(n).padStart(2, "0");
 
 export const HUB_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-/* Índice de la sección actual: la última cuyo borde de arriba ya pasó el 35 %
-   de la pantalla (la misma regla que el menú de /educativo). Los bordes se
-   miden una vez y de nuevo solo cuando algo cambia de tamaño. */
+/* Índice de la sección actual: la última cuyo borde de arriba ya pasó el 35 % de la pantalla (la regla del menú de
+   /educativo). Los bordes se miden una vez y de nuevo solo cuando algo cambia de tamaño. */
 export function useActiveSection(ids: readonly string[]) {
   const [active, setActive] = useState(0);
   const key = ids.join(",");
@@ -61,11 +60,9 @@ export function useActiveSection(ids: readonly string[]) {
   return active;
 }
 
-/* Entradas al hacer scroll sin una instancia de Framer Motion por bloque: un
-   solo IntersectionObserver para toda la página marca data-in y el CSS
-   (.hub-reveal en hub.css) hace el fundido. Así la hidratación es más liviana.
-   Solo se ocultan con <html class="hub-js"> (lo pone el layout): sin JS, todo
-   se ve. Con "reducir movimiento" queda solo el fundido. */
+/* Entradas al scroll sin una instancia de Framer Motion por bloque: un solo IntersectionObserver marca data-in y
+   el CSS (.hub-reveal en hub.css) hace el fundido. Solo se ocultan con <html class="hub-js"> (lo pone el layout):
+   sin JS todo se ve. Con "reducir movimiento" queda solo el fundido. */
 let revealObserver: IntersectionObserver | null = null;
 
 function observeReveal(el: Element) {

@@ -8,19 +8,15 @@ import { ArtworkCard } from "./Artwork";
 import { ExperienceReference, Reference } from "./Reference";
 
 /* Vista de la guía privada. El contenido llega por props desde el servidor
-   (app/bellido-asesoramientos/founder/page.tsx) en los dos idiomas, y acá se
-   elige con el idioma del sitio. Este archivo no trae ningún texto de la
-   guía: solo la arma.
-   Estructura: 4 pestañas (el índice principal). Cada pestaña tiene secciones
-   con su propio color de fondo, para ver de un vistazo cuándo se cambia de
-   sección, y cada sección tiene bloques (tarjetas). El mismo color identifica
-   a la sección en el índice de la pestaña, en el menú lateral y en su franja.
-   El cian queda para la pestaña activa y las acciones. */
+   (app/bellido-asesoramientos/founder/page.tsx) en los dos idiomas y se elige con el idioma del sitio; este
+   archivo no trae ningún texto de la guía. Estructura: 4 pestañas, cada una con secciones de su propio color (para
+   ver de un vistazo cuándo se cambia de sección) y bloques en tarjetas. El mismo color identifica a la sección en
+   el índice de la pestaña, en el menú lateral y en su franja; el cian queda para la pestaña activa y las acciones. */
 
 type Ui = (typeof founderLockText)[keyof typeof founderLockText];
 
-/* Colores de sección: fondo, línea e ink (texto y detalles). Contraste del ink
-   sobre el fondo de 7 a 8:1 y del texto atenuado sobre la tarjeta de 5:1 */
+/* Colores de sección: fondo, línea e ink (texto y detalles). Contraste del ink sobre el fondo de 7 a 8:1 y del
+   texto atenuado sobre la tarjeta de 5:1 */
 const TONES: Record<BandTone, { bg: string; edge: string; ink: string }> = {
   gold: { bg: "#2A220D", edge: "rgba(212,182,108,0.30)", ink: "#D4B66C" },
   violet: { bg: "#231B4A", edge: "rgba(185,168,255,0.30)", ink: "#B9A8FF" },
@@ -34,8 +30,8 @@ const toneStyle = (tone: BandTone): CSSProperties =>
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/* «verificá en LinkedIn» (dorado) y los pendientes [TODO] y [TAGUEAR EQUIPO]
-   (naranja) se resaltan para encontrarlos de un vistazo */
+/* «verificá en LinkedIn» (dorado) y los pendientes [TODO] y [TAGUEAR EQUIPO] (naranja) se resaltan para
+   encontrarlos de un vistazo */
 const MARKS = /(verificá en LinkedIn|verify in LinkedIn|\[TODO[^\]]*\]|\[TAGUEAR EQUIPO\])/;
 
 function withMarks(text: string): ReactNode {
@@ -73,14 +69,15 @@ export default function FounderGuide({ guide }: { guide: FounderGuideContent }) 
     } catch {
       /* Sin red igual se sale: la cookie vence sola a las 12 h */
     }
-    /* La landing es un HTML estático: navegación completa (con router, Next pediría su versión de React y recibiría un 404) */
+    /* La landing es un HTML estático: navegación completa (con router, Next pediría su versión de React y
+       recibiría un 404) */
     window.location.replace("/bellido-asesoramientos");
   };
 
   const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Cambia de pestaña y deja la URL con su id (#experiencia) para volver o
-     compartir el enlace. replaceState no dispara hashchange. */
+  /* Cambia de pestaña y deja la URL con su id (#experiencia) para volver o compartir el enlace. replaceState no
+     dispara hashchange. */
   const selectTab = (id: string, scroll = false) => {
     setTabId(id);
     try {
@@ -93,8 +90,8 @@ export default function FounderGuide({ guide }: { guide: FounderGuideContent }) 
     }
   };
 
-  /* Un enlace con #id de una pestaña, de una sección o de un bloque abre la
-     pestaña que lo tiene (y baja hasta ahí si es de otra pestaña) */
+  /* Un enlace con #id de una pestaña, de una sección o de un bloque abre la pestaña que lo tiene (y baja hasta ahí
+     si es de otra pestaña) */
   useEffect(() => {
     const apply = () => {
       let id = "";
@@ -127,8 +124,8 @@ export default function FounderGuide({ guide }: { guide: FounderGuideContent }) 
     el.scrollIntoView();
   }, [tabId]);
 
-  /* El encabezado fijo mide 56 px: sin esto, al enfocar con teclado un elemento
-     de arriba de la pantalla quedaría tapado */
+  /* El encabezado fijo mide 56 px: sin esto, al enfocar con teclado un elemento de arriba de la pantalla quedaría
+     tapado */
   useEffect(() => {
     const root = document.documentElement;
     const previous = root.style.scrollPaddingTop;
@@ -213,8 +210,8 @@ export default function FounderGuide({ guide }: { guide: FounderGuideContent }) 
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-fg-soft">{g.subtitle}</p>
         <p className="mt-3 max-w-3xl text-sm text-fg-muted">{withMarks(g.checked)}</p>
 
-        {/* Pestañas: son el índice principal. Los cuadritos de color de cada
-            una son sus secciones, con el mismo color que tienen abajo. */}
+        {/* Pestañas: son el índice principal. Los cuadritos de color de cada una son sus secciones, con el mismo
+           color que tienen abajo. */}
         <div role="tablist" aria-label={ui.tabs} className="mt-10 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
           {g.tabs.map((item, i) => {
             const selected = item.id === tab.id;
@@ -285,8 +282,8 @@ export default function FounderGuide({ guide }: { guide: FounderGuideContent }) 
   );
 }
 
-/* Menú lateral (desde lg): las cuatro pestañas y, abierta la activa, sus
-   secciones con su color. La que se está leyendo queda marcada. */
+/* Menú lateral (desde lg): las cuatro pestañas y, abierta la activa, sus secciones con su color. La que se está
+   leyendo queda marcada. */
 function Menu({ tabs, tabId, activeBand, onSelect, sources }: { tabs: GuideTab[]; tabId: string; activeBand: string | null; onSelect: (id: string) => void; sources: string }) {
   return (
     <ol className="space-y-3 text-sm">
@@ -374,8 +371,8 @@ function TabPanel({ tab, ui }: { tab: GuideTab; ui: Ui }) {
   );
 }
 
-/* Una sección: franja con su color de fondo. En el celular ocupa todo el
-   ancho de la pantalla, así el cambio de color marca el cambio de sección. */
+/* Una sección: franja con su color de fondo. En el celular ocupa todo el ancho de la pantalla, así el cambio de
+   color marca el cambio de sección. */
 function Band({ band, n, ui }: { band: GuideBand; n: number; ui: Ui }) {
   const artworks = band.artworks ?? [];
   const isPosts = artworks.some((a) => a.kind === "post");
@@ -488,9 +485,9 @@ function Block({ block, number, ui }: { block: GuideBlock; number: string; ui: U
   );
 }
 
-/* Experiencia: el esquema de cómo quedaría la sección y, por cargo, la
-   descripción lista para copiar con sus aptitudes sugeridas. `copyCompanies`
-   limita de qué empresas se muestran los textos (sin él, todas; con [], ninguna). */
+/* Experiencia: el esquema de cómo quedaría la sección y, por cargo, la descripción lista para copiar con sus
+   aptitudes sugeridas. copyCompanies limita de qué empresas se muestran los textos (sin él, todas; con [],
+   ninguna). */
 function ExperienceBlock({ data, ui }: { data: GuideExperience; ui: Ui }) {
   const roles = data.companies
     .filter((company) => !data.copyCompanies || data.copyCompanies.includes(company.company))

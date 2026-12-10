@@ -1,13 +1,12 @@
 "use client";
 
-import { motion, useScroll, useSpring } from "framer-motion";
+import { m, useScroll, useSpring } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { HUB_SECTIONS, pad, useActiveSection } from "./shared";
 
-/* Índice numerado 01–05 que sigue al scroll (desde lg, al costado derecho):
-   el número de la sección actual en dorado y una línea de progreso que se
-   llena (scaleY). El nombre se ve solo en pantallas anchas, donde no tapa el
-   contenido; igual es parte del nombre accesible de cada link. */
+/* Índice 01–05 que sigue al scroll (desde lg, a la derecha): número de la sección actual en dorado y línea de
+   progreso (scaleY).
+   El nombre solo se ve en pantallas anchas, pero es parte del nombre accesible de cada link. */
 export default function HubIndex() {
   const { t } = useLanguage();
   const labels = t.hub.nav.indexLabels;
@@ -19,7 +18,7 @@ export default function HubIndex() {
     <nav aria-label={t.hub.nav.index} className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 lg:block xl:right-8">
       <ol className="relative flex flex-col items-end gap-4 pr-4">
         <span aria-hidden="true" className="absolute bottom-1 right-0 top-1 w-px overflow-hidden bg-white/10">
-          <motion.span style={{ scaleY: progress }} className="block h-full w-full origin-top bg-[#C9A961]" />
+          <m.span style={{ scaleY: progress }} className="block h-full w-full origin-top bg-[#C9A961]" />
         </span>
         {HUB_SECTIONS.map((id, i) => {
           const isActive = i === active;

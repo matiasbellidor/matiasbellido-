@@ -3,14 +3,13 @@
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { ExternalLink, Eye, X } from "lucide-react";
 import { Emoji } from "./emoji";
 import { translations, useLanguage } from "@/context/LanguageContext";
 import { EASE, FitnessSection, Reveal, type FitnessAssets } from "./shared";
 import logo from "@/app/icon.png";
-/* Logos de las instituciones (144x144, círculo blanco). Importados: el link
-   lleva una huella del contenido. */
+/* Logos de las instituciones (144x144, círculo blanco). Importados: el link lleva una huella del contenido. */
 import ifbbLogo from "@/public/logos/ifbb-academy.png";
 import issaLogo from "@/public/logos/issa.png";
 
@@ -31,8 +30,8 @@ const words = (s: string) =>
     .split(/[^a-z0-9]+/)
     .filter(Boolean);
 
-/* Imagen del visor: los mismos valores en el visor y en la precarga, así
-   next/image arma el mismo link y la segunda vez sale de la caché */
+/* Imagen del visor: los mismos valores en el visor y en la precarga, así next/image arma el mismo link y la
+   segunda vez sale de la caché */
 const VIEWER_W = 1600;
 const VIEWER_H = 1131;
 const VIEWER_SIZES = "(max-width: 896px) 100vw, 864px";
@@ -41,17 +40,12 @@ const VIEWER_QUALITY = 85;
 /* Palabras que no sirven para distinguir una certificación de otra */
 const STOPWORDS = new Set(["and", "y", "de", "of", "the", "en", "in"]);
 
-/* Qué archivo de public/fitness/Certificados va con cada certificación.
-   El nombre del archivo tiene que tener la entidad (la primera palabra:
-   "IFBB", "ISSA") y gana la certificación con más palabras del título en
-   común. Así "IFBB Certified Personal Trainer.png" va con "IFBB Academy —
-   Personal Trainer / Bodybuilding Instructor" (comparten personal y trainer)
-   y no con "ISSA — Certified Personal Trainer" (otra entidad). Cada archivo
-   va con una sola certificación: primero los pares con más palabras en
-   común. Sin archivo, la certificación se muestra igual pero no se abre.
-   Cada certificación trae sus nombres en los dos idiomas (mismo orden en
-   es y en): "IFBB Nutrición Deportiva.jpg" o "IFBB Sports Nutrition.jpg"
-   sirven igual, se vea la página en español o en inglés. */
+/* Qué archivo de public/fitness/Certificados va con cada certificación: el nombre debe tener la entidad (la
+   primera palabra: "IFBB", "ISSA") y gana la que comparte más palabras del título ("IFBB Certified Personal
+   Trainer.png" va con "IFBB Academy — Personal Trainer…" y no con "ISSA — Certified Personal Trainer"). Cada
+   archivo va con una sola certificación, empezando por los pares con más palabras en común. Sin archivo, la
+   certificación se muestra igual pero no se abre. Los nombres sirven en español o en inglés (mismo orden en es y
+   en). */
 function matchCertificates(certs: string[][], files: Certificate[]): (Certificate | null)[] {
   const pairs: { ci: number; fi: number; score: number }[] = [];
   certs.forEach((names, ci) => {
@@ -78,13 +72,10 @@ function matchCertificates(certs: string[][], files: Certificate[]): (Certificat
   return matched;
 }
 
-/* Quién soy + certificaciones. Las certificaciones son la señal de
-   autoridad de la sección: chips sobrios con la entidad arriba y el
-   título abajo, textuales (t.fitness.about.certs, "Entidad — Título").
-   Todas se pueden abrir: una imagen se ve en un visor encima de la página
-   (no se sale de la landing); un PDF se abre en otra pestaña. Si todavía no
-   hay archivo en public/fitness/Certificados, el visor muestra "ERROR 404"
-   hasta que se suba: entonces sale la imagen, sin tocar código. */
+/* Quién soy + certificaciones, la señal de autoridad de la sección: chips sobrios con la entidad arriba y el
+   título abajo (t.fitness.about.certs, "Entidad — Título"). Una imagen se abre en un visor encima de la página; un
+   PDF, en otra pestaña. Sin archivo en public/fitness/Certificados, el visor muestra "ERROR 404" hasta que se
+   suba. */
 export default function FitnessAbout({ photo, certificates }: { photo: string | null; certificates: Certificate[] }) {
   const { t } = useLanguage();
   const a = t.fitness.about;
@@ -95,10 +86,8 @@ export default function FitnessAbout({ photo, certificates }: { photo: string | 
     certificates,
   );
 
-  /* Precarga: cuando la sección está a 800 px de entrar, se piden en segundo
-     plano las MISMAS imágenes que va a mostrar el visor (mismo sizes, quality
-     y ancho → el mismo link de next/image). Al tocar una certificación ya
-     está en caché. */
+  /* Precarga: con la sección a 800 px de entrar se piden en segundo plano las mismas imágenes del visor (mismo
+     sizes, quality y ancho, o sea el mismo link de next/image); al tocar una certificación ya está en caché. */
   const sectionRef = useRef<HTMLDivElement>(null);
   const [warm, setWarm] = useState(false);
   useEffect(() => {
@@ -161,8 +150,8 @@ export default function FitnessAbout({ photo, certificates }: { photo: string | 
             ))}
           </Reveal>
 
-          {/* data-step: parada extra de la navegación con flechas (SectionStepper),
-              para que se vean los certificados antes de pasar a Resultados */}
+          {/* data-step: parada extra de la navegación con flechas (SectionStepper), para que se vean los
+             certificados antes de pasar a Resultados */}
           <div data-step="">
           <h3 className="mt-12 text-sm font-semibold uppercase tracking-[0.2em] text-fg-muted">{a.certsTitle}</h3>
           <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -197,7 +186,7 @@ export default function FitnessAbout({ photo, certificates }: { photo: string | 
               );
               const clickable = "fit-surface fit-focus rounded-2xl p-4 flex h-full w-full items-start gap-3 text-left transition-colors can-hover:hover:border-cyan/50 touch-manipulation";
               return (
-                <motion.li
+                <m.li
                   key={cert}
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -214,7 +203,7 @@ export default function FitnessAbout({ photo, certificates }: { photo: string | 
                       {body}
                     </button>
                   )}
-                </motion.li>
+                </m.li>
               );
             })}
           </ul>
@@ -227,12 +216,10 @@ export default function FitnessAbout({ photo, certificates }: { photo: string | 
   );
 }
 
-/* Certificado que todavía no se subió. Un diploma en blanco:
-   doble marco punteado como el de un diploma, un "404" cuyo 0 es un disco de
-   pesas que gira despacio (solo transform; quieto con "reducir movimiento"), el
-   texto y, como sello, el logo de Bellido todavía sin firmar. Colores de la
-   marca (celeste y azul eléctrico sobre la superficie plana), sin vidrio:
-   no se toca. En el celular deja de ser apaisado para que el texto entre. */
+/* Certificado todavía no subido: un diploma en blanco con doble marco punteado, un "404" cuyo 0 es un disco de
+   pesas que gira despacio (solo transform; quieto con "reducir movimiento"), el texto y el logo de Bellido como
+   sello sin firmar. Colores de la marca sobre la superficie plana, sin vidrio. En el celular deja de ser apaisado
+   para que el texto entre. */
 function WeightPlate({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 100 100" className={className} aria-hidden="true" fill="none">
@@ -248,8 +235,8 @@ function WeightPlate({ className = "" }: { className?: string }) {
   );
 }
 
-/* Los "4": degradé del color del texto al celeste de la marca (variables de
-   globals.css; Tailwind no tiene from-fg/to-fg-muted y quedaban invisibles) */
+/* Los "4": degradé del color del texto al celeste de la marca (variables de globals.css; Tailwind no tiene
+   from-fg/to-fg-muted y quedaban invisibles) */
 const DIGIT_STYLE = { backgroundImage: "linear-gradient(180deg, var(--fg) 35%, rgb(var(--accent-cyan) / 0.75))" } as const;
 
 function CertMissing() {
@@ -278,12 +265,10 @@ function CertMissing() {
   );
 }
 
-/* Visor del certificado: la imagen entera, encima de la página. Mismo
-   comportamiento que el carrito: foco en "cerrar", Escape o tocar afuera
-   cierran, la página no scrollea abajo y al cerrar el foco vuelve a la
-   certificación que se abrió. Va en un portal a <body>: dentro de la
-   sección, un ancestro con transform (las animaciones de entrada) haría que
-   el `fixed` se ubique respecto de él y no de la pantalla. */
+/* Visor del certificado: la imagen entera, encima de la página. Como el carrito: foco en "cerrar", Escape o tocar
+   afuera cierran, la página no scrollea y al cerrar el foco vuelve a la certificación. Va en un portal a <body>:
+   dentro de la sección, un ancestro con transform (las animaciones de entrada) haría que fixed se ubique respecto
+   de él y no de la pantalla. */
 function CertificateViewer({ cert, onClose }: { cert: { label: string; url: string | null } | null; onClose: () => void }) {
   const { t } = useLanguage();
   const a = t.fitness.about;
@@ -293,8 +278,8 @@ function CertificateViewer({ cert, onClose }: { cert: { label: string; url: stri
   const open = cert !== null;
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  /* Hasta que la imagen llega se ve un lugar del tamaño del diploma que late
-     suave (con la precarga casi nunca se llega a ver) */
+  /* Hasta que la imagen llega se ve un lugar del tamaño del diploma que late suave (con la precarga casi nunca se
+     llega a ver) */
   const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
 
   useEffect(() => {
@@ -323,9 +308,9 @@ function CertificateViewer({ cert, onClose }: { cert: { label: string; url: stri
   return createPortal(
     <AnimatePresence>
       {cert && (
-        <motion.div className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-8" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+        <m.div className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-8" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
           <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
-          <motion.div
+          <m.div
             role="dialog"
             aria-modal="true"
             aria-labelledby="cert-title"
@@ -369,8 +354,8 @@ function CertificateViewer({ cert, onClose }: { cert: { label: string; url: stri
                 <CertMissing />
               )}
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>,
     document.body,

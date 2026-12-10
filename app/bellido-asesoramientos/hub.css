@@ -1,12 +1,7 @@
-/* ═════════════════════════════════════════════════════════════
-   /bellido-asesoramientos — hub de marca
-
-   Casi negro (#050505), cian y dorado (#C9A961) solo como acentos.
-   Todo lo que se mueve anima transform u opacity. Lo de la primera
-   pantalla (intro, titular, bajada) es CSS: arranca con el primer
-   pintado y no depende de cuándo cargue el JS.
-   Con "reducir movimiento" no hay intro, ni revelados, ni ticker.
-   ═════════════════════════════════════════════════════════════ */
+/* Hub de marca (/bellido-asesoramientos): casi negro (#050505), con cian y dorado (#C9A961) solo como acentos.
+   Todo lo que se mueve anima transform u opacity. Lo de la primera pantalla (intro, titular, bajada) es CSS:
+   arranca con el primer pintado y no depende de cuándo cargue el JS. Con "reducir movimiento" no hay intro, ni
+   revelados, ni ticker. */
 
 .hub {
   background: #050505;
@@ -24,7 +19,7 @@
   font-style: italic;
 }
 
-/* ── Fondo de la página: se pinta una vez ── */
+/* Fondo de la página: se pinta una vez. */
 .hub-backdrop {
   position: fixed;
   inset: 0;
@@ -45,7 +40,7 @@
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
-/* ── Capas del hero (se mueven con el scroll desde HubHero) ── */
+/* Capas del hero (se mueven con el scroll desde HubHero). */
 .hub-glow {
   position: absolute;
   border-radius: 9999px;
@@ -71,11 +66,9 @@
   will-change: transform;
 }
 
-/* ── Intro 0 → 100 % ──
-   Solo con <html data-hub-intro="play"> (lo pone el script del layout la
-   primera vez en la sesión y sin "reducir movimiento"). El contador es un
-   entero animado con @property: sin JS. Sin soporte de @property salta de
-   0 a 100, y la intro igual se va a tiempo. */
+/* Intro 0 → 100 %: solo con <html data-hub-intro="play"> (lo pone el script del layout la primera vez en la sesión
+   y sin "reducir movimiento"). El contador es un entero animado con @property, sin JS; sin soporte de @property
+   salta de 0 a 100 y la intro igual se va a tiempo. */
 .hub-intro {
   display: none;
 }
@@ -144,8 +137,7 @@ html[data-hub-intro="play"] .hub-intro {
   }
 }
 
-/* ── Titular: cada línea sube desde atrás de una máscara ──
-   Con intro, arrancan mientras la cortina se va. */
+/* Titular: cada línea sube desde atrás de una máscara; con intro, arrancan mientras la cortina se va. */
 .hub-line {
   display: block;
   overflow: hidden;
@@ -201,7 +193,7 @@ html[data-hub-intro="play"] .hub-header-in {
   }
 }
 
-/* ── Entradas al hacer scroll (HubReveal / useReveal en shared.tsx) ── */
+/* Entradas al hacer scroll (HubReveal / useReveal en shared.tsx). */
 .hub-reveal {
   transition:
     opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
@@ -245,9 +237,8 @@ html.hub-js .hub-pills:not([data-in]) > li {
   transform: translateY(16px);
 }
 
-/* ── Ticker de palabras clave ──
-   La lista va dos veces: al llegar a -50 % está donde empezó. Se pausa con
-   el botón y fuera de pantalla (data-playing="false"). */
+/* Ticker de palabras clave: la lista va dos veces y al llegar a -50 % está donde empezó. Se pausa con el botón y
+   fuera de pantalla (data-playing="false"). */
 .hub-marquee {
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);

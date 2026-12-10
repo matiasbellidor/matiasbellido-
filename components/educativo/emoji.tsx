@@ -17,13 +17,10 @@ import classicalBuilding from "@/public/educativo/emojis/classical-building.png"
 import construction from "@/public/educativo/emojis/construction.png";
 import magnifier from "@/public/educativo/emojis/magnifier.png";
 
-/* Emojis de Apple (iOS 18.4, © Apple Inc.) como imagen, igual que en /fitness:
-   todo ícono que ilustra un contenido es uno de estos; los controles (menú,
-   idioma, flechas, acordeón) y los ✓ de las listas siguen con lucide.
-   El mismo concepto lleva el mismo emoji en toda la página: lo que quedó
-   flojo es 🧱, el diagnóstico 🔍, lo que viene 📅.
-   Para sumar uno: PNG de 160 px en public/educativo/emojis/ (receta
-   "receta-emojis-de-apple" en el vault) e importalo acá. */
+/* Emojis de Apple (iOS 18.4, © Apple Inc.) como imagen, igual que en /fitness: todo ícono que ilustra un contenido
+   es uno de estos; los controles (menú, idioma, flechas, acordeón) y los ✓ de las listas siguen con lucide. El
+   mismo concepto lleva el mismo emoji en toda la página (🧱, diagnóstico 🔍, lo que viene 📅). Para sumar uno: PNG
+   de 160 px en public/educativo/emojis/ e importarlo acá. */
 const EMOJI = {
   abacus, // 🧮
   anxious, // 😰
@@ -44,8 +41,8 @@ const EMOJI = {
 
 export type EmojiName = keyof typeof EMOJI;
 
-/* Decorativo (alt vacío): el texto de al lado ya dice lo mismo. width 56 está
-   en imageSizes (next.config.js): sirve 56 px en 1x y 112 px en 2x y 3x. */
+/* Decorativo (alt vacío): el texto de al lado ya dice lo mismo. width 56 está en imageSizes (next.config.js):
+   sirve 56 px en 1x y 112 px en 2x y 3x. */
 export function Emoji({ name, className = "w-7 h-7", eager = false }: { name: EmojiName; className?: string; eager?: boolean }) {
   return (
     <Image

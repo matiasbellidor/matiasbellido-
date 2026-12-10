@@ -6,12 +6,10 @@ import { SITE_URL } from "@/lib/site";
 /* Mismo material que /fitness y /educativo (vidrio, CTA, foco, marca en Cinzel) */
 import "../fitness/fitness.css";
 import "./hub.css";
+import MotionFull from "@/components/MotionFull";
 
-/* Títulos del hub en Plus Jakarta Sans. El texto corrido sigue en Inter
-   (layout raíz) y "BELLIDO" en Cinzel, como en el resto de Bellido
-   Asesoramientos. Solo se carga en esta ruta.
-   La itálica va aparte y sin precarga: la usa una sola palabra del titular,
-   así no le saca ancho de banda a lo que hace falta para el primer pintado. */
+/* Títulos del hub en Plus Jakarta Sans; el texto sigue en Inter y "BELLIDO" en Cinzel. Solo se carga en esta ruta.
+   La itálica va aparte y sin precarga: la usa una sola palabra del titular. */
 const display = Plus_Jakarta_Sans({
   subsets: ["latin"],
   style: "normal",
@@ -53,10 +51,8 @@ export const metadata: Metadata = {
   },
 };
 
-/* Antes del primer pintado: siempre oscuro, la marca "hub-js" (con JS, las
-   entradas al hacer scroll arrancan ocultas) y, la primera vez en la sesión
-   (sin "reducir movimiento"), marca el <html> para que se vea la intro.
-   Para volver a verla: abrir la URL con ?intro. */
+/* Antes del primer pintado: fuerza oscuro, marca "hub-js" (con JS, las entradas del scroll arrancan ocultas) y, la
+   primera vez en la sesión y sin "reducir movimiento", pide la intro (?intro la repite). */
 const BOOT = `try{var d=document.documentElement;d.classList.add("dark","hub-js");var s=sessionStorage,p=location.pathname.replace(/\\/$/,"")==="/bellido-asesoramientos",f=location.search.indexOf("intro")>-1;if(p&&(f||!s.getItem("hub-intro-seen"))&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.setAttribute("data-hub-intro","play");s.setItem("hub-intro-seen","1")}}catch(e){}`;
 
 export default function BellidoAsesoramientosLayout({ children }: { children: React.ReactNode }) {
@@ -65,7 +61,7 @@ export default function BellidoAsesoramientosLayout({ children }: { children: Re
     <div className={`${display.variable} ${displayItalic.variable} hub`}>
       <script dangerouslySetInnerHTML={{ __html: BOOT }} />
       <ForceDark />
-      {children}
+      <MotionFull>{children}</MotionFull>
     </div>
   );
 }

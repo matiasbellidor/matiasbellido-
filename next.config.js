@@ -1,3 +1,5 @@
+const STATIC_CACHE = [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // El build no corre tsc ni ESLint: `npx tsc --noEmit` se corre a mano
@@ -34,14 +36,15 @@ const nextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
         ],
       },
-      // Archivos fijos de la landing estática (fuente, íconos, three.js y Lenis). Sin
-      // hash en el nombre, así que no van "immutable": una semana de caché y, vencida,
-      // el navegador usa la copia guardada mientras revalida. Antes se revalidaban en
-      // cada visita (max-age=0), una ida y vuelta más por archivo en el celular.
-      {
-        source: "/bellido-asesoramientos/:dir(fonts|img|vendor)/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
-      },
+      // Archivos fijos que el navegador pide directo (fuentes, íconos, three.js y Lenis de
+      // la landing, y la B de la intro). Sin hash en el nombre, así que no van "immutable":
+      // una semana de caché y, vencida, el navegador usa la copia guardada mientras
+      // revalida. Antes se revalidaban en cada visita (max-age=0), una ida y vuelta más por
+      // archivo en el celular.
+      { source: "/bellido-asesoramientos/:dir(fonts|img|vendor)/:path*", headers: STATIC_CACHE },
+      { source: "/fitness/fonts/:path*", headers: STATIC_CACHE },
+      { source: "/fonts/:path*", headers: STATIC_CACHE },
+      { source: "/bellido-b.webp", headers: STATIC_CACHE },
     ];
   },
   async rewrites() {

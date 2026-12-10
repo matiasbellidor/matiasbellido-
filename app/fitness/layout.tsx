@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
 import { preload } from "react-dom";
 import "./fitness.css";
+import MotionFull from "@/components/MotionFull";
 
-/* Tipografía de marca, solo para "BELLIDO" (header, hero y pie): Cinzel,
-   capitales romanas estilo Trajan, como el logo de Bellido Asesoramientos.
-   Debajo va
-   "ASESORAMIENTOS" en Inter espaciada, igual que en el logo, así la página
-   sigue con dos familias. El texto corrido sigue en Inter (layout raíz).
-   Se declara en fitness.css (@font-face "Bellido Cinzel", archivos en
-   public/fitness/fonts) y acá solo se precarga el archivo latin, para que
-   el nombre aparezca con su fuente desde el primer pintado. */
+/* Cinzel solo para "BELLIDO" (header, hero y pie), como el logo; "ASESORAMIENTOS" va en Inter.
+   Se declara en fitness.css y acá solo se precarga el latin, para que el nombre salga con su fuente desde el
+   primer pintado. */
 const BRAND_FONT = "/fitness/fonts/cinzel-latin.woff2";
 
 /* Metadata propia de /fitness (reemplaza la del portfolio en esta ruta).
@@ -39,5 +35,5 @@ export const metadata: Metadata = {
 
 export default function FitnessLayout({ children }: { children: React.ReactNode }) {
   preload(BRAND_FONT, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
-  return <>{children}</>;
+  return <MotionFull>{children}</MotionFull>;
 }
