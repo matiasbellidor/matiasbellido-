@@ -690,6 +690,7 @@ type Dict = {
     title: string;
     digitalSubtitle: string;
     businessSubtitle: string;
+    picantehacka: ProjectItem;
     agrocow: ProjectItem;
     symbiosis: ProjectItem & { comingSoonLabel: string; clickHint: string };
     zira: ProjectItem;
@@ -1053,6 +1054,17 @@ export const translations: Record<Lang, Dict> = {
       title: "Proyectos",
       digitalSubtitle: "Soluciones Digitales & IA",
       businessSubtitle: "Operaciones de Negocio",
+
+      // Fuente: README de matiasbellidor/picante-hacka. El portero es sombra por defecto (solo registra); no
+      // prometer que desvía siempre.
+      picantehacka: {
+        date: "Dic 2026",
+        category: "Hackathon · Seguridad Web",
+        badge: "Picanthon",
+        title: "Picante Hacka",
+        desc: "En Picanthon, el hackathon de seguridad web de Picante, armé con mi equipo una tienda online en Flask con 10 funciones de ecommerce y la atacamos nosotros mismos antes que lo hiciera cualquier otro.\n\nEl portero\n• Un proxy vigila cada visita y, ante señales claras de ataque (inyección SQL, XSS, rutas trampa como /.env, escaneos automatizados), la desvía a una copia idéntica de la tienda con datos inventados.\n• La copia queda como evidencia: clientes, pedidos y reseñas falsos, nunca la base real.\n\nLas defensas\n• Cobertura del Top 10 de OWASP: control de acceso por dueño de sesión, cookies firmadas, consultas parametrizadas, cabeceras de seguridad, límite de intentos de login y verificación de firma en el webhook de pago.\n• 356 tests automatizados, más un script que verifica el despliegue en producción.",
+        tags: ["Python", "Flask", "SQLite", "OWASP Top 10"],
+      },
 
       // Fuente: README de Goat-Builders/agrocow. Es un prototipo sin métricas de precisión: no agregar cifras ni
       // promesas que el código no cumple.
@@ -2355,6 +2367,15 @@ export const translations: Record<Lang, Dict> = {
       title: "Projects",
       digitalSubtitle: "Digital Solutions & AI",
       businessSubtitle: "Business Ops & Logic Models",
+
+      picantehacka: {
+        date: "Dec 2026",
+        category: "Hackathon · Web Security",
+        badge: "Picanthon",
+        title: "Picante Hacka",
+        desc: "At Picanthon, Picante's web security hackathon, I built an online store in Flask with 10 e-commerce features with my team, and we attacked it ourselves before anyone else could.\n\nThe gatekeeper\n• A proxy watches every visit and, on clear signs of an attack (SQL injection, XSS, trap paths like /.env, automated scans), diverts it to an identical copy of the store seeded with fake data.\n• The copy stays as evidence: fake customers, orders, and reviews, never the real database.\n\nThe defenses\n• OWASP Top 10 coverage: session-owner access control, signed cookies, parameterized queries, security headers, login rate limiting, and signature verification on the payment webhook.\n• 356 automated tests, plus a script that checks the production deployment.",
+        tags: ["Python", "Flask", "SQLite", "OWASP Top 10"],
+      },
 
       agrocow: {
         date: "Nov 2026",

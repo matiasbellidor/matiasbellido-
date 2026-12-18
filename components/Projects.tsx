@@ -8,9 +8,11 @@ import { Lock, X, Mail, Languages, Code2, Briefcase, ExternalLink, FileText, Cro
 /* Imágenes importadas (no la ruta como texto): el link lleva una huella del contenido y next/image nunca sirve una
    versión vieja de su caché */
 import githubLogo from "@/public/logos/github.png";
+import linkedinLogo from "@/public/logos/linkedin.png";
 import agrocowLogo from "@/public/logos/agrocow.png";
 import nexstockLogo from "@/public/logos/nexstock.png";
 import powerpointLogo from "@/public/logos/powerpoint.png";
+import picanteHackaCover from "@/public/projects/Imagenes/picante-hacka-cover.webp";
 import agrocowCover from "@/public/projects/Imagenes/agrocow-cover.webp";
 import ziraCover from "@/public/projects/Imagenes/zira-cover.webp";
 import oneiricCover from "@/public/projects/Imagenes/OneiricAi.png";
@@ -41,6 +43,8 @@ const NEXSTOCK_PROPOSAL_PDF = "/projects/Imagenes/Propuesta - NexStock.pdf";
 const NEXSTOCK_PRESENTATION_PPT = "/projects/Imagenes/Presentacion - NexStock.pdf";
 const AGROCOW_GITHUB_URL = "https://github.com/Goat-Builders/agrocow";
 const AGROCOW_LANDING_URL = "https://agrocow.vercel.app/#1";
+const PICANTE_HACKA_GITHUB_URL = "https://github.com/matiasbellidor/picante-hacka";
+const PICANTE_HACKA_LINKEDIN_URL = "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539781582811979776/";
 
 // Tarjetas del modal "Mis Asesoramientos"
 const SERVICE_CARD =
@@ -63,12 +67,15 @@ type ProposalOption = { href: string; label: string; sub: string; logo?: StaticI
 
 // El orden de cada arreglo es el de la página (sus textos están en LanguageContext)
 const digitalProjectsMeta: ProjectMeta[] = [
+  { id: "picantehacka", image: picanteHackaCover, proposalUrl: "", imageBg: "#07080b" },
   { id: "agrocow", image: agrocowCover, proposalUrl: "", imageBg: "#17201d" },
   { id: "zira", image: ziraCover, proposalUrl: ZIRA_GITHUB_URL, imageBg: "#020203" },
-  { id: "oneiric", image: oneiricCover, proposalUrl: ONEIRIC_PROPOSAL_URL, imageBg: "#05091a" },
   { id: "nexstock", image: nexstockCover, proposalUrl: "", imageBg: "#f6f8f8" },
-  { id: "nutriops", image: nutriopsCover, proposalUrl: NUTRIOPS_PROPOSAL_URL, imageBg: "#edebe9" },
+  // Pedido de Matías (2026-12-18): Budgents entre los primeros 6 por importancia; oneiric se queda arriba
+  // ("los colores quedan mejor" en esta fila) y nutriops pasa al desplegable "Ver más proyectos"
+  { id: "oneiric", image: oneiricCover, proposalUrl: ONEIRIC_PROPOSAL_URL, imageBg: "#05091a" },
   { id: "budgents", image: budgentsCover, proposalUrl: BUDGENTS_PROPOSAL_URL, imageBg: "linear-gradient(#212327, #0d0e12)" },
+  { id: "nutriops", image: nutriopsCover, proposalUrl: NUTRIOPS_PROPOSAL_URL, imageBg: "#edebe9" },
   // Desenfocada desde el archivo: un blur de CSS había que repintarlo en cada cuadro de la entrada
   { id: "symbiosis", image: symbiosisCover, proposalUrl: "", comingSoon: true, imageBg: "linear-gradient(#161b20, #020305)" },
 ];
@@ -227,6 +234,7 @@ export default function Projects() {
   const gridNear = useInView(gridRef, { once: true, margin: "800px 0px 800px 0px" });
 
   const projectContentMap: Record<string, typeof t.projects.oneiric> = {
+    picantehacka: t.projects.picantehacka,
     agrocow: t.projects.agrocow,
     symbiosis: t.projects.symbiosis,
     zira: t.projects.zira,
@@ -243,6 +251,13 @@ export default function Projects() {
 
   // Proyectos con más de un material: "Propuesta" abre un modal para elegir
   const proposalOptions: Record<string, { title: string; options: ProposalOption[] }> = {
+    picantehacka: {
+      title: "Picante Hacka",
+      options: [
+        { href: PICANTE_HACKA_GITHUB_URL, label: lang === "es" ? "Repositorio en GitHub" : "GitHub repository", sub: lang === "es" ? "Código y documentación" : "Code and documentation", logo: githubLogo },
+        { href: PICANTE_HACKA_LINKEDIN_URL, label: lang === "es" ? "Publicación en LinkedIn" : "LinkedIn post", sub: lang === "es" ? "Anuncio del equipo" : "Team announcement", logo: linkedinLogo },
+      ],
+    },
     agrocow: {
       title: "AgroCow",
       options: [
