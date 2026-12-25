@@ -17,7 +17,6 @@ type ProjectItem = {
   badge?: string;
   desc: string;
   tags: string[];
-  links?: { github?: string; review?: string; demo?: string };
 };
 
 type ExperienceItem = {
@@ -138,7 +137,7 @@ type FitnessCartDict = {
   /** Se suman al mensaje del comprobante. Empiezan con un espacio. {code} / {name} */
   extrasCode: string;
   extrasReferrer: string;
-  units: { month: string; once: string };
+  units: { month: string };
 };
 
 type FitnessDict = {
@@ -149,7 +148,6 @@ type FitnessDict = {
     cta: string;
     menu: string;
     close: string;
-    home: string;
     /** aria-label del botón de idioma: dice a qué idioma cambia */
     lang: string;
     /** El otro idioma, en ese idioma: la opción del menú en el celular */
@@ -370,7 +368,6 @@ type EducativoDict = {
     cta: string;
     menu: string;
     close: string;
-    home: string;
     lang: string;
     langOther: string;
   };
@@ -576,7 +573,6 @@ type HubDict = {
     menu: string;
     close: string;
     lang: string;
-    langOther: string;
     /** Índice numerado 01–05 que sigue al scroll (escritorio) */
     index: string;
     indexLabels: string[];
@@ -711,9 +707,6 @@ type Dict = {
     eyebrow: string;
     title: string;
     desc: string;
-    emailLabel: string;
-    locationLabel: string;
-    location: string;
     role: string;
     tagline: string;
     rights: string;
@@ -1094,10 +1087,6 @@ export const translations: Record<Lang, Dict> = {
         title: "ZIRA - Agente de Conciliación Financiera con IA",
         desc: "Desarrollado en 24 horas durante el Aleph Hackathon. ZIRA es un agente de IA que recibe comprobantes desde una carpeta local y ejecuta OCR y matching 100% on-device contra un CSV bancario. Prioriza alertar anomalías antes que fallar en silencio, garantizando la privacidad total de los datos financieros sensibles mediante tecnología descentralizada QVAC.",
         tags: ["QVAC SDK", "Python", "Local UI"],
-        links: {
-          github: "", // TODO: pegar la URL del repo de GitHub (ya cubierto por el botón Propuesta)
-          review: "", // TODO: pegar la URL del post/review
-        },
       },
 
       oneiric: {
@@ -1167,9 +1156,6 @@ export const translations: Record<Lang, Dict> = {
       eyebrow: "Contacto",
       title: "Colaboremos",
       desc: "Abierto a colaboraciones, eventos y conversaciones sobre IA, Data y Emprendimientos.",
-      emailLabel: "Email",
-      locationLabel: "Ubicación",
-      location: "CABA, Argentina",
       role: "Actuario & Data Analyst",
       tagline: "IA, Automatización y Estrategia de Negocios",
       rights: "© 2026 Matías Rodrigo Bellido. Todos los derechos reservados.",
@@ -1230,7 +1216,6 @@ export const translations: Record<Lang, Dict> = {
         cta: "Escribime",
         menu: "Abrir menú",
         close: "Cerrar menú",
-        home: "Ir al inicio de la página",
         lang: "Cambiar el idioma a inglés",
         langOther: "English",
       },
@@ -1580,7 +1565,7 @@ export const translations: Record<Lang, Dict> = {
         finalPrice: "Precio con descuento",
         extrasCode: " Código de descuento: {code}.",
         extrasReferrer: " Me recomendó: {name}.",
-        units: { month: "por mes", once: "pago único" },
+        units: { month: "por mes" },
       },
       affiliates: {
         eyebrow: "Afiliados",
@@ -1690,7 +1675,6 @@ export const translations: Record<Lang, Dict> = {
         cta: "Escribime",
         menu: "Abrir menú",
         close: "Cerrar menú",
-        home: "Ir al inicio de la página",
         lang: "Cambiar el idioma a inglés",
         langOther: "English",
       },
@@ -1969,7 +1953,6 @@ export const translations: Record<Lang, Dict> = {
         menu: "Abrir menú",
         close: "Cerrar menú",
         lang: "Cambiar el idioma a inglés",
-        langOther: "English",
         index: "Índice de la página",
         indexLabels: ["Inicio", "Nosotros", "Método", "Servicios", "Contacto"],
       },
@@ -2403,10 +2386,6 @@ export const translations: Record<Lang, Dict> = {
         title: "ZIRA - AI Financial Reconciliation Agent",
         desc: "Built in 24 hours at the Aleph Hackathon. ZIRA is an AI agent that receives receipts from a local folder and runs OCR and matching 100% on-device against a bank CSV. It prioritizes alerting anomalies over failing silently, guaranteeing total privacy of sensitive financial data through decentralized QVAC technology.",
         tags: ["QVAC SDK", "Python", "Local UI"],
-        links: {
-          github: "", // TODO: paste the GitHub repo URL (already covered by the Proposal button)
-          review: "", // TODO: paste the review/post URL
-        },
       },
 
       oneiric: {
@@ -2473,9 +2452,6 @@ export const translations: Record<Lang, Dict> = {
       eyebrow: "Contact",
       title: "Let's Collaborate",
       desc: "Open to collaborations, events, and conversations about AI, Data, and Entrepreneurship.",
-      emailLabel: "Email",
-      locationLabel: "Location",
-      location: "Buenos Aires, Argentina",
       role: "Actuary & Data Analyst",
       tagline: "AI, Automation, and Business Strategy",
       rights: "© 2026 Matías Rodrigo Bellido. All rights reserved.",
@@ -2532,7 +2508,6 @@ export const translations: Record<Lang, Dict> = {
         cta: "Message me",
         menu: "Open menu",
         close: "Close menu",
-        home: "Go to the top of the page",
         lang: "Switch language to Spanish",
         langOther: "Español",
       },
@@ -2865,7 +2840,7 @@ export const translations: Record<Lang, Dict> = {
         finalPrice: "Discounted price",
         extrasCode: " Discount code: {code}.",
         extrasReferrer: " Recommended by: {name}.",
-        units: { month: "per month", once: "one-time payment" },
+        units: { month: "per month" },
       },
       affiliates: {
         eyebrow: "Affiliates",
@@ -2973,7 +2948,6 @@ export const translations: Record<Lang, Dict> = {
         cta: "Message me",
         menu: "Open menu",
         close: "Close menu",
-        home: "Go to the top of the page",
         lang: "Switch language to Spanish",
         langOther: "Español",
       },
@@ -3252,7 +3226,6 @@ export const translations: Record<Lang, Dict> = {
         menu: "Open menu",
         close: "Close menu",
         lang: "Switch the language to Spanish",
-        langOther: "Español",
         index: "Page index",
         indexLabels: ["Home", "About", "Method", "Services", "Contact"],
       },
@@ -3381,7 +3354,6 @@ export const founderLockText = {
     sources: "Fuentes",
     copy: "Copiar",
     copied: "Copiado",
-    index: "Índice",
     tabs: "Pestañas de la guía",
     inTab: "En esta pestaña",
     backToIndex: "Volver al índice",
@@ -3392,7 +3364,6 @@ export const founderLockText = {
     preparing: "Preparando…",
     caption: "Texto para publicar",
     lang: "Cambiar el idioma a inglés",
-    langOther: "English",
   },
   en: {
     button: "Founder access",
@@ -3413,7 +3384,6 @@ export const founderLockText = {
     sources: "Sources",
     copy: "Copy",
     copied: "Copied",
-    index: "Index",
     tabs: "Guide tabs",
     inTab: "In this tab",
     backToIndex: "Back to the index",
@@ -3424,7 +3394,6 @@ export const founderLockText = {
     preparing: "Preparing…",
     caption: "Caption to post",
     lang: "Switch the language to Spanish",
-    langOther: "Español",
   },
 };
 // FOUNDER-LOCK:END
