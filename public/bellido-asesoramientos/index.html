@@ -29,15 +29,8 @@
      sitio (localStorage "lang" = "es" | "en", ver context/LanguageContext.tsx) -->
 <script>try{var l=localStorage.getItem("lang");if(l==="es"||l==="en")document.documentElement.lang=l}catch(e){}</script>
 <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
-<!-- three r143 y Lenis servidos desde el propio sitio (copias fijas con sus hashes en
-     vendor/README.md): sin CDN de terceros que pueda cambiar el código. three va
-     minificado (152 KB con gzip en vez de 237 KB); el original queda al lado. -->
-<script type="importmap">
-{ "imports": {
-  "three": "/bellido-asesoramientos/vendor/three/build/three.module.min.js",
-  "three/examples/jsm/": "/bellido-asesoramientos/vendor/three/examples/jsm/"
-}}
-</script>
+<!-- three r143 y Lenis se sirven desde el propio sitio, sin CDN de terceros que pueda cambiar
+     el código. Versiones, hashes y cómo se arman: vendor/README.md -->
 <style>
 :root{
   --bg:#04060f; --ink:#f3f6ff; --muted:#9aa6c4; --muted-2:#6b7796;
@@ -1003,7 +996,7 @@ html.no-webgl body{background:radial-gradient(90% 55% at 50% 108%, rgba(58,108,2
 
 <!-- Lenis (scroll suave), salvo con "reducir movimiento" -->
 <script type="module">
-import Lenis from '/bellido-asesoramientos/vendor/lenis/lenis.mjs';
+import Lenis from '/bellido-asesoramientos/vendor/lenis/lenis.min.js';
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const lenis = new Lenis({ duration: 1.15, smoothWheel: true, touchMultiplier: 1.5 });
   window.__lenis = lenis;
@@ -1047,20 +1040,12 @@ const webglAvailable = () => {
 
 const bootScene = async () => {
   if (!canvas || !webglAvailable()) return fallback('WebGL unavailable');
-  let mods;
+  let three;
   try {
-    mods = await Promise.all([
-      import('three'),
-      import('three/examples/jsm/postprocessing/EffectComposer.js'),
-      import('three/examples/jsm/postprocessing/RenderPass.js'),
-      import('three/examples/jsm/postprocessing/UnrealBloomPass.js'),
-      import('three/examples/jsm/postprocessing/ShaderPass.js'),
-      import('three/examples/jsm/shaders/GammaCorrectionShader.js'),
-      import('three/examples/jsm/shaders/CopyShader.js'),
-      import('three/examples/jsm/controls/OrbitControls.js'),
-    ]);
+    /* Solo las piezas de three que usa la escena: si suma otra, agregarla en scripts/landing-vendor.mjs */
+    three = await import('/bellido-asesoramientos/vendor/three/three-r143.min.js');
   } catch (e) { return fallback(e); }
-  try { startScene(mods); } catch (e) { fallback(e); }
+  try { startScene(three); } catch (e) { fallback(e); }
 };
 /* La escena arranca con la página ya cargada y el navegador libre: el texto, los botones
    y el primer pintado no esperan a three.js ni a compilar los shaders */
@@ -1068,9 +1053,10 @@ const whenIdle = (fn) => ('requestIdleCallback' in window ? window.requestIdleCa
 if (document.readyState === 'complete') whenIdle(bootScene);
 else window.addEventListener('load', () => whenIdle(bootScene), { once: true });
 
-function startScene([THREE, { EffectComposer }, { RenderPass }, { UnrealBloomPass }, { ShaderPass }, { GammaCorrectionShader }, { CopyShader }, { OrbitControls }]) {
+function startScene(THREE) {
+  const { EffectComposer, RenderPass, UnrealBloomPass, ShaderPass, GammaCorrectionShader, CopyShader } = THREE;
   const CONFIG = {
-    glowColor:'#3a6cff', glowIntensity:3.35, spin:0.03, autoRotate:0,
+    glowColor:'#3a6cff', glowIntensity:3.35, spin:0.03,
     bgColor:'#040a1e', flameColor:'#3a6cff', flameColor2:'#c1faff', flameAmt:0.15,
     atmoColor:'#9fc4ff', atmoCount: LITE ? 200 : 320, atmoSize:22, atmoSpeed:0.8,
     starColor:'#cfe0ff', starCount: LITE ? 1000 : 1400, starSize:1.6, starFlicker:1,
@@ -1192,17 +1178,6 @@ float snoise(vec3 v){
   finalPass.uniforms.bloomTexture.value = bloomComposer.renderTarget1.texture;
   finalPass.uniforms.torusTexture.value = torusComposer.renderTarget1.texture;
   finalComposer.addPass(finalPass);
-
-  const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.06;
-  controls.enablePan = false;
-  controls.enabled = false;
-  controls.autoRotate = true;
-  controls.autoRotateSpeed = CONFIG.autoRotate;
-  controls.minDistance = 3.5;
-  controls.maxDistance = 16;
-  controls.target.set(0, 0, 0);
 
   /* ── Capítulos del scroll ──
      Cada capítulo es una forma. El logo baja por la página: en cada sección se
@@ -1789,7 +1764,6 @@ float snoise(vec3 v){
     starMat.uniforms.uTime.value += dt;
 
     glowMesh.quaternion.copy(camera.quaternion);
-    controls.update();
 
     camera.layers.set(LAYERS.TORUS_SCENE);
     torusComposer.render();
