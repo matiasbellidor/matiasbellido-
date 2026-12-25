@@ -1,3 +1,5 @@
+const path = require("path");
+
 const STATIC_CACHE = [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }];
 
 /** @type {import('next').NextConfig} */
@@ -12,6 +14,18 @@ const nextConfig = {
     deviceSizes: [360, 414, 512, 640, 768, 1024, 1280, 1920],
     imageSizes: [56, 96, 112, 256, 384],
     minimumCacheTTL: 60 * 60 * 24 * 30,
+  },
+  // Saca del JS la miniatura borrosa que Next guarda junto a cada imagen importada (el porqué, en el loader). La única
+  // que se usa es la de profile.webp, con placeholder="blur" en el hero de /educativo: para usar "blur" en otra imagen
+  // hay que exceptuarla acá (si falta, el dev avisa con un error).
+  webpack(config) {
+    config.module.rules.push({
+      test: /\.(png|jpe?g|webp|avif)$/i,
+      exclude: path.join(__dirname, "public/projects/Imagenes/profile.webp"),
+      enforce: "post",
+      loader: path.join(__dirname, "scripts/sin-miniatura.cjs"),
+    });
+    return config;
   },
   // /bellido-asesoramientos es una página estática de un solo archivo
   // (public/bellido-asesoramientos/index.html). Va en beforeFiles para ganarle al
