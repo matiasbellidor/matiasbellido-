@@ -6,7 +6,6 @@ import { SITE_URL } from "@/lib/site";
 /* Mismo material que /fitness y /educativo (vidrio, CTA, foco, marca en Cinzel) */
 import "../fitness/fitness.css";
 import "./hub.css";
-import MotionFull from "@/components/MotionFull";
 
 /* Títulos del hub en Plus Jakarta Sans; el texto sigue en Inter y "BELLIDO" en Cinzel. Solo se carga en esta ruta.
    La itálica va aparte y sin precarga: la usa una sola palabra del titular. */
@@ -61,7 +60,7 @@ export default function BellidoAsesoramientosLayout({ children }: { children: Re
     <div className={`${display.variable} ${displayItalic.variable} hub`}>
       <script dangerouslySetInnerHTML={{ __html: BOOT }} />
       <ForceDark />
-      <MotionFull>{children}</MotionFull>
+      {children}
     </div>
   );
 }
