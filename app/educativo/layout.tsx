@@ -5,7 +5,7 @@ import { preload } from "react-dom";
 import "../fitness/fitness.css";
 import MotionFull from "@/components/MotionFull";
 
-const BRAND_FONT = "/fitness/fonts/cinzel-latin.woff2";
+const BRAND_FONT = "/fitness/fonts/cinzel-bellido.woff2";
 
 /* Metadata propia de /educativo (reemplaza la del portfolio en esta ruta) */
 const TITLE = "Bellido Asesoramientos · Asesoramiento Educativo";

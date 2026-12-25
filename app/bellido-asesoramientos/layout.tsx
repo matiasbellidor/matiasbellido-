@@ -24,7 +24,7 @@ const displayItalic = Plus_Jakarta_Sans({
   preload: false,
 });
 
-const BRAND_FONT = "/fitness/fonts/cinzel-latin.woff2";
+const BRAND_FONT = "/fitness/fonts/cinzel-bellido.woff2";
 
 const TITLE = "Bellido Asesoramientos · Fitness y Educativo";
 const DESCRIPTION =

@@ -4,9 +4,9 @@ import "./fitness.css";
 import MotionFull from "@/components/MotionFull";
 
 /* Cinzel solo para "BELLIDO" (header, hero y pie), como el logo; "ASESORAMIENTOS" va en Inter.
-   Se declara en fitness.css y acá solo se precarga el latin, para que el nombre salga con su fuente desde el
-   primer pintado. */
-const BRAND_FONT = "/fitness/fonts/cinzel-latin.woff2";
+   Se declara en fitness.css y acá solo se precarga el archivo con las letras de "BELLIDO", para que el nombre salga
+   con su fuente desde el primer pintado. */
+const BRAND_FONT = "/fitness/fonts/cinzel-bellido.woff2";
 
 /* Metadata propia de /fitness (reemplaza la del portfolio en esta ruta).
    El layout raíz sigue aplicando: fuente base, tema, idioma y favicon. */
