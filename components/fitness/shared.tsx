@@ -99,7 +99,7 @@ export const LEAD_CODE = "BELLIDO10OFF";
 /* Interruptor de la oferta de 10 % OFF por email. En false se apagan juntos la tarjeta flotante, el atajo de
    Afiliados, el link de privacidad del pie y la vista previa ?oferta; el código sigue en el repo. Para activarla:
    true (y conectar LEAD_FORM antes de publicar). */
-const LEADS_ENABLED = false;
+export const LEADS_ENABLED = false;
 export const LEADS_READY = LEADS_ENABLED && (LEAD_FORM !== null || process.env.NODE_ENV === "development");
 /* Vista previa en el sitio publicado con el formulario sin conectar: /fitness?oferta muestra la oferta (con un
    aviso de que el email no se guarda). Los visitantes comunes no la ven hasta que LEAD_FORM esté cargado. */

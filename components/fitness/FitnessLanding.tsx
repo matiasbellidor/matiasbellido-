@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import dynamic from "next/dynamic";
 import { MotionConfig } from "framer-motion";
 import IntroLoader from "@/components/IntroLoader";
 import PauseOffscreenGradients from "@/components/PauseOffscreenGradients";
@@ -17,11 +18,13 @@ import FitnessPlans from "./FitnessPlans";
 import { FitnessAffiliates, FitnessInfoproducts } from "./FitnessOffers";
 import FitnessFinalCta from "./FitnessFinalCta";
 import FitnessCart from "./FitnessCart";
-import LeadOffer from "./LeadOffer";
 import SectionStepper from "@/components/SectionStepper";
 import { CartProvider } from "./cart";
-import type { FitnessAssets } from "./shared";
+import { LEADS_ENABLED, type FitnessAssets } from "./shared";
 import profilePhoto from "@/public/projects/Imagenes/profile.webp";
+
+/* Apagada (LEADS_ENABLED) no viaja con la página; prendida se baja aparte, sin frenar la carga. */
+const LeadOffer = dynamic(() => import("./LeadOffer"), { ssr: false });
 
 /* Foto del Hero del portfolio, respaldo mientras falten las de /fitness.
    Importada: el link cambia si cambia la foto (sin versión vieja en caché). */
@@ -85,7 +88,7 @@ export default function FitnessLanding({ assets }: { assets: FitnessAssets }) {
         {/* Carrito: botón flotante + panel de compra con Mercado Pago */}
         <FitnessCart />
         {/* 10 % OFF a cambio del email: tarjeta chica que aparece sola unos segundos después de entrar */}
-        <LeadOffer />
+        {LEADS_ENABLED && <LeadOffer />}
       </main>
       </CartProvider>
     </MotionConfig>
