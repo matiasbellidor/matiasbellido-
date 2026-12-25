@@ -50,8 +50,8 @@ const nextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
         ],
       },
-      // Archivos fijos que el navegador pide directo (fuentes, íconos, three.js y Lenis de
-      // la landing, y la B de la intro). Sin hash en el nombre, así que no van "immutable":
+      // Archivos fijos que el navegador pide directo (fuentes, íconos, three.js, Lenis y la B de
+      // la landing, la B de la intro y el logo de Arcos Dorados). Sin hash en el nombre, así que no van "immutable":
       // una semana de caché y, vencida, el navegador usa la copia guardada mientras
       // revalida. Antes se revalidaban en cada visita (max-age=0), una ida y vuelta más por
       // archivo en el celular.
@@ -59,6 +59,8 @@ const nextConfig = {
       { source: "/fitness/fonts/:path*", headers: STATIC_CACHE },
       { source: "/fonts/:path*", headers: STATIC_CACHE },
       { source: "/bellido-b.webp", headers: STATIC_CACHE },
+      { source: "/logo-icon.png", headers: STATIC_CACHE },
+      { source: "/projects/Imagenes/arcosdorados.svg", headers: STATIC_CACHE },
     ];
   },
   async rewrites() {
