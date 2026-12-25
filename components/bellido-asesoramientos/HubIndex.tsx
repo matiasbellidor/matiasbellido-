@@ -1,7 +1,7 @@
 "use client";
 
 import { m, useScroll, useSpring } from "framer-motion";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/hub";
 import { HUB_SECTIONS, pad, useActiveSection } from "./shared";
 
 /* Índice 01–05 que sigue al scroll (desde lg, a la derecha): número de la sección actual en dorado y línea de

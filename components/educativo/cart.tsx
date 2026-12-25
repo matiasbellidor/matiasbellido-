@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Check } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/educativo";
 /* Los mismos códigos de descuento de /fitness (importados tal cual, sin copiarlos) */
 import { DISCOUNT_CODES, isValidCode } from "@/components/fitness/shared";
 import { Emoji } from "./emoji";

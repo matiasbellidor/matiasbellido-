@@ -5,10 +5,10 @@ import Image from "next/image";
 import { m, AnimatePresence, useInView } from "framer-motion";
 import Section from "./Section";
 import { Briefcase, GraduationCap, Award, X, Languages, ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/portfolio";
 import { useModal } from "@/context/ModalContext";
 
-/* Logo de cada experiencia según su campo logo (LanguageContext), no por posición: sacar o reordenar una tarjeta
+/* Logo de cada experiencia según su campo logo (context/copy/portfolio.ts), no por posición: sacar o reordenar una tarjeta
    no corre los de las demás. Tutor Académico usa el ícono de Bellido Asesoramientos (B blanca sobre cuadrado
    negro): el anterior tenía el nombre en letra fina y no se leía a 56 px. */
 const EXPERIENCE_LOGOS: Record<"bellido" | "arcos" | "someclub" | "fiat" | "apolo", string> = {
@@ -21,7 +21,7 @@ const EXPERIENCE_LOGOS: Record<"bellido" | "arcos" | "someclub" | "fiat" | "apol
   apolo: "/projects/Imagenes/fundacionapolo.png",
 };
 
-// Logos en el mismo orden que experience.education (LanguageContext)
+// Logos en el mismo orden que experience.education (context/copy/portfolio.ts)
 const educationLogos = [
   "/projects/Imagenes/UBA.jpg",
   "/projects/Imagenes/STJ.png",

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, m, useScroll, useSpring } from "framer-motion";
 import { Languages, Menu, X } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/fitness";
 import { BrandName, WhatsAppButton } from "./shared";
 /* El mismo ícono del Header del portfolio y del favicon */
 import logo from "@/app/icon.png";

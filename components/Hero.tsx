@@ -10,7 +10,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { Sparkles, ArrowDown, MapPin } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/portfolio";
 
 /* Google Maps de Buenos Aires: el mismo link que tenía la tarjeta de ubicación del pie */
 const MAPS_URL =
@@ -22,7 +22,7 @@ import profilePhoto from "@/public/projects/Imagenes/profile.webp";
 /* Inclinación máxima de la foto en grados */
 const TILT_MAX = 9;
 
-/* Lo que va entre **dobles asteriscos** en LanguageContext se resalta con el color de acento (los índices impares
+/* Lo que va entre **dobles asteriscos** en el copy se resalta con el color de acento (los índices impares
    son lo capturado). */
 function withHighlights(text: string) {
   return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>

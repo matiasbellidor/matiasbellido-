@@ -27,7 +27,7 @@ import bellidoIcon from "@/app/icon.png";
 import Section from "./Section";
 import AsesoramientoAnimation from "./AsesoramientoAnimation";
 import { useHasFinePointer } from "./Magnetic";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/portfolio";
 import { useModal } from "@/context/ModalContext";
 
 const BUDGENTS_PROPOSAL_URL = "/projects/Imagenes/Budgents.pdf";
@@ -65,7 +65,7 @@ type ProjectMeta = {
 /** Opción del modal de "Propuesta" en los proyectos con más de un material */
 type ProposalOption = { href: string; label: string; sub: string; logo: StaticImageData };
 
-// El orden de cada arreglo es el de la página (sus textos están en LanguageContext)
+// El orden de cada arreglo es el de la página (sus textos están en context/copy/portfolio.ts)
 const digitalProjectsMeta: ProjectMeta[] = [
   { id: "picantehacka", image: picanteHackaCover, proposalUrl: "", imageBg: "#07080b" },
   { id: "agrocow", image: agrocowCover, proposalUrl: "", imageBg: "#17201d" },

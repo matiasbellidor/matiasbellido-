@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 import Image from "next/image";
 import { m, useReducedMotion } from "framer-motion";
 import { ArrowRight, FileText } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/portfolio";
 import CVModal from "@/components/CVModal";
 import ContactForm from "@/components/ContactForm";
 import ContactNotice from "@/components/ContactNotice";

@@ -4,7 +4,7 @@ import { useRef, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/hub";
 import { HubEmoji, type HubEmojiName } from "./emoji";
 
 const DOOR_EMOJIS: HubEmojiName[] = ["weightlifter", "book"];

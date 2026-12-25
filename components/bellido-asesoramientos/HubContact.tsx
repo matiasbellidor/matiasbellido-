@@ -5,7 +5,7 @@ import Image, { type StaticImageData } from "next/image";
 import { m, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type PanInfo } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Magnetic, { useHasFinePointer } from "@/components/Magnetic";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/hub";
 import { useGmailLink, whatsappUrl } from "@/components/fitness/shared";
 import { LINKEDIN_URL } from "@/components/educativo/data";
 /* Logos de las apps tal cual, sin círculo ni fondo blanco (regla de Matías) */

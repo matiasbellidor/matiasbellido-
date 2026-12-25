@@ -5,7 +5,8 @@ import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { m, useAnimationControls, useReducedMotion } from "framer-motion";
 import { Delete, Lock, X } from "lucide-react";
-import { founderLockText, useLanguage } from "@/context/LanguageContext";
+import { useLang } from "@/context/LanguageContext";
+import { founderLockText } from "@/context/copy/founderLock";
 
 /* Modal del PIN: 4 casillas (una por número) y un teclado numérico en pantalla. Escribir avanza solo, Backspace
    vuelve, las flechas mueven, pegar "1234" reparte los números y al completar se envía. El código se valida solo
@@ -22,7 +23,7 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 type Status = "idle" | "checking" | "error" | "done";
 
 export default function PinDialog({ onClose }: { onClose: () => void }) {
-  const { lang } = useLanguage();
+  const { lang } = useLang();
   const ui = founderLockText[lang];
   const router = useRouter();
   const reduced = useReducedMotion();

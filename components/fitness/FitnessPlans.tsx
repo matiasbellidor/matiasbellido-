@@ -4,7 +4,7 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, m, useInView, useReducedMotion } from "framer-motion";
 import { Check, Minus } from "lucide-react";
 import { Emoji } from "./emoji";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/fitness";
 import { EASE, FitnessSection, Reveal, SectionHeading, WhatsAppButton, formatARS } from "./shared";
 import { AddToCartButton } from "./cart";
 

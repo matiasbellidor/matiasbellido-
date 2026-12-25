@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/portfolio";
 /* Emoji de Apple literal al tema (apretón de manos = conectar) y el PNG de la app */
 import handshake from "@/public/fitness/emojis/handshake.png";
 import linkedinLogo from "@/public/logos/linkedin.png";

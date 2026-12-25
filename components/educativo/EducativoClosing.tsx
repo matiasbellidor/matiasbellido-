@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/educativo";
 import { FitnessSection, Reveal, SectionHeading, WhatsAppButton, useGmailLink, whatsappUrl } from "@/components/fitness/shared";
 import BrandHubLink from "@/components/bellido-asesoramientos/BrandHubLink";
 import { Emoji, type EmojiName } from "./emoji";

@@ -3,7 +3,7 @@
 import { m, useReducedMotion } from "framer-motion";
 import { BarChart3, Code2, Compass, Mic, type LucideIcon } from "lucide-react";
 import Section from "./Section";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/portfolio";
 
 /* Curva de easing del resto de la página (Hero, Habilidades) */
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];

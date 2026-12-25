@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/fitness";
 import { Emoji, type EmojiName } from "./emoji";
 import { FitnessSection, Reveal, SectionHeading } from "./shared";
 

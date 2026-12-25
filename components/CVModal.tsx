@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { m, AnimatePresence } from "framer-motion";
 import { Download, X } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/portfolio";
 import { useModal } from "@/context/ModalContext";
 
 /* Vista previa y descarga del CV en el idioma elegido. Son dos PDF en /public (uno por idioma): para actualizarlos

@@ -4,7 +4,7 @@ import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import Image from "next/image";
 import { m } from "framer-motion";
 
-/* Piezas compartidas de la landing /fitness. El copy vive en LanguageContext (t.fitness); acá solo hay estructura,
+/* Piezas compartidas de la landing /fitness. El copy vive en context/copy/fitness.ts (t.fitness); acá solo hay estructura,
    estilos y el link de WhatsApp. Los materiales (.liquid-glass, .liquid-cta, .fit-surface) están en
    app/fitness/fitness.css. */
 

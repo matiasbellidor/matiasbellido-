@@ -5,7 +5,7 @@ import { useReducedMotion } from "framer-motion";
 import { Pause, Play, Rotate3d } from "lucide-react";
 /* El mismo ícono del Header y del favicon: su PNG es la textura de la cara frontal */
 import logo from "@/app/icon.png";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/portfolio";
 import { B_OUTLINE } from "./bLogoShape";
 import type { BScene } from "./bScene";
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
-/* Piezas compartidas del hub /bellido-asesoramientos. Copy en t.hub (LanguageContext); el material visual sale de
+/* Piezas compartidas del hub /bellido-asesoramientos. Copy en t.hub (context/copy/hub.ts); el material visual sale de
    fitness.css y hub.css. */
 
 /* Secciones numeradas 01–05, en el orden de la página */

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
 import { m, useMotionValue, useSpring, useMotionTemplate, useReducedMotion } from "framer-motion";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/educativo";
 import { useHasFinePointer } from "@/components/Magnetic";
 import { BrandName, SecondaryLink, WhatsAppButton } from "@/components/fitness/shared";
 /* La foto inicial del portfolio (la misma del Hero de /), importada: el link cambia si cambia la foto. 1254 ×

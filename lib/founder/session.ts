@@ -1,7 +1,7 @@
 import "server-only";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
-/* Sesión del acceso privado (función temporal, ver FOUNDER-LOCK en context/LanguageContext.tsx). El PIN y el
+/* Sesión del acceso privado (función temporal, ver context/copy/founderLock.ts). El PIN y el
    secreto solo existen como variables de entorno del servidor: nunca llegan al navegador ni al repo. La cookie
    guarda v1.<vencimiento>.<firma>; la firma es HMAC-SHA256 con FOUNDER_COOKIE_SECRET, así que sin el secreto no se
    puede fabricar una cookie ni estirar su vencimiento. */

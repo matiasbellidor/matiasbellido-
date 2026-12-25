@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, m, useScroll, useSpring } from "framer-motion";
 import { Languages, Menu, X } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/hub";
 import { BrandName } from "@/components/fitness/shared";
 import logo from "@/app/icon.png";
 import { HUB_SECTIONS, useActiveSection } from "./shared";

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { Check, Copy, Minus, Plus, ShoppingCart, Trash2, X } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/fitness";
 import { useCart, type CartStep } from "./cart";
 import { formatARS, MERCADO_PAGO, PURCHASE_FORM_URL, WhatsAppButton, isSubscriptionOnly, purchaseFormUrl, readLeadEmail } from "./shared";
 

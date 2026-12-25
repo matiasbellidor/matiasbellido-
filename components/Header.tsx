@@ -5,7 +5,7 @@ import { m, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, X, Languages, Sun, Moon } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/portfolio";
 import { useModal } from "@/context/ModalContext";
 /* El mismo archivo que usa el favicon de la pestaña */
 import logo from "@/app/icon.png";

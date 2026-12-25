@@ -3,7 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { Check, Copy } from "lucide-react";
 import Image from "next/image";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/portfolio";
 /* Importados (no "/logos/…" como texto): el link lleva una huella del contenido, así un logo nuevo con el mismo
    nombre se ve al toque */
 import gmailLogo from "@/public/logos/gmail.png";

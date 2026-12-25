@@ -3,7 +3,8 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { translations as fitnessCopy } from "@/context/copy/fitness";
+import { useLanguage } from "@/context/copy/hub";
 import { PACKS, formatPrice } from "@/components/educativo/data";
 import { HubEmoji, type HubEmojiName } from "./emoji";
 import { HubReveal, SectionLabel } from "./shared";
@@ -27,7 +28,7 @@ export default function HubServices() {
   const s = t.hub.services;
 
   /* «Desde» de cada área, con los datos reales de cada landing */
-  const groups = t.fitness.plans.groups;
+  const groups = fitnessCopy[lang].fitness.plans.groups;
   const fitnessPacks = minPrice(groups.find((g) => g.id === "packs")?.plans.map((p) => p.price) ?? []);
   const fitnessOnline = minPrice(groups.find((g) => g.id === "planes")?.plans.map((p) => p.price) ?? []);
   const eduPacks = minPrice(PACKS.filter((p) => p.group === "packs").map((p) => p.price));

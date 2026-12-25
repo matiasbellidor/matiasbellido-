@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, m } from "framer-motion";
 import { ExternalLink, Eye, X } from "lucide-react";
 import { Emoji } from "./emoji";
-import { translations, useLanguage } from "@/context/LanguageContext";
+import { translations, useLanguage } from "@/context/copy/fitness";
 import { EASE, FitnessSection, Reveal, type FitnessAssets } from "./shared";
 import logo from "@/app/icon.png";
 /* Logos de las instituciones (144x144, círculo blanco). Importados: el link lleva una huella del contenido. */

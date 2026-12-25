@@ -3,10 +3,11 @@
 import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { Lock } from "lucide-react";
-import { founderLockText, useLanguage } from "@/context/LanguageContext";
+import { useLang } from "@/context/LanguageContext";
+import { founderLockText } from "@/context/copy/founderLock";
 
-/* Candado del pie de /bellido-asesoramientos, función temporal: para quitarla, ver el bloque FOUNDER-LOCK de
-   context/LanguageContext.tsx. Casi invisible a propósito: ícono de 15 px al 20 % de opacidad, sin fondo, borde,
+/* Candado del pie de /bellido-asesoramientos, función temporal: para quitarla, ver
+   context/copy/founderLock.ts. Casi invisible a propósito: ícono de 15 px al 20 % de opacidad, sin fondo, borde,
    texto ni tooltip, con zona táctil de 32 × 32 px y visible con el foco del teclado. NEXT_PUBLIC_FOUNDER_ENABLED
    distinto de "true" lo saca. El modal se baja recién al abrirlo (o antes, al pasar el mouse o el foco). */
 
@@ -15,7 +16,7 @@ const loadDialog = () => import("./PinDialog");
 const PinDialog = dynamic(loadDialog, { ssr: false });
 
 export default function FounderLock({ className = "" }: { className?: string }) {
-  const { lang } = useLanguage();
+  const { lang } = useLang();
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   if (!ENABLED) return null;

@@ -1,7 +1,7 @@
 "use client";
 
 import { m } from "framer-motion";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/fitness";
 import { Emoji, type EmojiName } from "./emoji";
 import { EASE, FitnessSection, Reveal } from "./shared";
 

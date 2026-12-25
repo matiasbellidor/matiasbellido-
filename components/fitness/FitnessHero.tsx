@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
 import { m, useMotionValue, useSpring, useMotionTemplate, useReducedMotion } from "framer-motion";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/fitness";
 import { useHasFinePointer } from "@/components/Magnetic";
 import { Emoji, type EmojiName } from "./emoji";
 import { BrandName, SecondaryLink, WhatsAppButton } from "./shared";

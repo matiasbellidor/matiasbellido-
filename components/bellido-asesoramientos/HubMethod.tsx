@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { m } from "framer-motion";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/hub";
 import { HubEmoji, type HubEmojiName } from "./emoji";
 import { HUB_EASE, HubReveal, pad, SectionLabel } from "./shared";
 

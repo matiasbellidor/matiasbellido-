@@ -5,7 +5,7 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { m } from "framer-motion";
 import { ArrowRight, Check, ChevronDown, List, Pause, Play } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/educativo";
 import { EASE, FitnessSection, Reveal, SectionHeading, WhatsAppButton } from "@/components/fitness/shared";
 import { Emoji, type EmojiName } from "./emoji";
 import subjectStyles from "./subjects.module.css";

@@ -1,6 +1,6 @@
 ---
 name: bellido-educativo
-description: Cómo editar la landing /educativo de Bellido Asesoramientos (clases particulares; app/educativo, components/educativo, t.educativo en LanguageContext y components/educativo/data.ts) sin alargarla ni volverla genérica, con las reglas de Matías (propuesta corta, slang argentino leve, nada con doble sentido, nada del portfolio, solo datos reales). Usala SIEMPRE que se toque /educativo, "la propuesta educativa", "la página de clases", los packs o precios de clases, los links de la tienda, los palacios de estudio (Macro, Análisis Estadístico), las preguntas frecuentes o el botón educativo del modal de Asesoramientos, aunque el pedido no diga "skill" ni "educativo".
+description: Cómo editar la landing /educativo de Bellido Asesoramientos (clases particulares; app/educativo, components/educativo, t.educativo en context/copy/educativo.ts y components/educativo/data.ts) sin alargarla ni volverla genérica, con las reglas de Matías (propuesta corta, slang argentino leve, nada con doble sentido, nada del portfolio, solo datos reales). Usala SIEMPRE que se toque /educativo, "la propuesta educativa", "la página de clases", los packs o precios de clases, los links de la tienda, los palacios de estudio (Macro, Análisis Estadístico), las preguntas frecuentes o el botón educativo del modal de Asesoramientos, aunque el pedido no diga "skill" ni "educativo".
 ---
 
 # Landing /educativo (Bellido Asesoramientos · clases particulares)
@@ -16,7 +16,7 @@ Propuesta de clases particulares de Matías. Tiene un solo objetivo: que la pers
 | Qué | Dónde |
 |---|---|
 | Ruta y metadata (título, SEO, script que fuerza oscuro) | `app/educativo/layout.tsx`, `app/educativo/page.tsx` |
-| Todo el copy (es y en, voseo) | `context/LanguageContext.tsx` → `t.educativo` (tipo `EducativoDict`) |
+| Todo el copy (es y en, voseo) | `context/copy/educativo.ts` → `t.educativo` (tipo `EducativoDict`) |
 | Precios, links de la tienda, formulario, links de los palacios, LinkedIn | `components/educativo/data.ts` |
 | Carrito (mismo flujo que /fitness) | `components/educativo/cart.tsx` (estado, `AddToCartButton`) y `EducativoCart.tsx` (botón flotante y panel) |
 | Secciones | `components/educativo/Educativo*.tsx` |
@@ -65,4 +65,4 @@ Estas salieron de correcciones suyas sobre esta misma página; cada una tiene su
 2. Funcional, contra el dev de :3000: `PLAYWRIGHT_DIR=<node_modules con playwright> node .claude/skills/bellido-educativo/scripts/check-educativo.cjs`. Revisa orden de secciones, menú, foto, precios es/en, botones de compra, palacios, FAQ, afiliados, contacto, 21 años, que no haya proyectos ni "Para padres", axe WCAG 2.1 AA, consola limpia y la navegación desde el modal del portfolio. Deja capturas por sección en `OUT` (por defecto, una carpeta temporal). Si cambiás la estructura a propósito, actualizá el script en el mismo cambio.
 3. Responsive: `MSYS_NO_PATHCONV=1 PAGES="/educativo" ORIGIN=http://localhost:3000 PLAYWRIGHT_DIR=… node .claude/skills/bellido-fitness/scripts/audit-responsive.cjs` (13 anchos, 320 a 1920 px).
 4. Mirá las capturas de 375 y 1440 px una por una. En las capturas por elemento el header `fixed` aparece encima del título: es la captura, no la página.
-5. Para commitear: este repo tiene trabajo pendiente de otras sesiones en `LanguageContext.tsx`. Commiteá solo lo tuyo (`git stash create` antes de editar + `git diff <foto> -- archivo | git apply --cached`), con rutas explícitas (nunca `git add -A`) y `git -c user.name="Matías Rodrigo Bellido" commit`. Push solo si Matías lo pide en ese mensaje.
+5. Para commitear: este repo tiene trabajo pendiente de otras sesiones en `context/copy/`. Commiteá solo lo tuyo (`git stash create` antes de editar + `git diff <foto> -- archivo | git apply --cached`), con rutas explícitas (nunca `git add -A`) y `git -c user.name="Matías Rodrigo Bellido" commit`. Push solo si Matías lo pide en ese mensaje.

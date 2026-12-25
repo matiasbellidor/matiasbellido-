@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, m, useInView, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/educativo";
 import { useHasFinePointer } from "@/components/Magnetic";
 import { EASE, Reveal } from "@/components/fitness/shared";
 import { Emoji, type EmojiName } from "./emoji";

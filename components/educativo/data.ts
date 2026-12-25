@@ -1,4 +1,4 @@
-import type { EducativoPackId } from "@/context/LanguageContext";
+import type { EducativoPackId } from "@/context/copy/educativo";
 
 /* Precios y links de /educativo, que se actualizan a mano. Los precios copian los de la tienda online y no se
    sincronizan solos. La descripción de cada pack vive en t.educativo.packs.descriptions[id] (español e inglés).

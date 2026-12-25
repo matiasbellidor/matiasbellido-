@@ -2,7 +2,8 @@
 
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { ArrowUp, Check, Copy, Languages, Lock } from "lucide-react";
-import { founderLockText, useLanguage } from "@/context/LanguageContext";
+import { useLang } from "@/context/LanguageContext";
+import { founderLockText } from "@/context/copy/founderLock";
 import type { BandTone, FounderGuideContent, GuideBand, GuideBlock, GuideBullet, GuideExample, GuideExperience, GuideTab } from "@/lib/founder/types";
 import { ArtworkCard } from "./Artwork";
 import { ExperienceReference, Reference } from "./Reference";
@@ -47,7 +48,7 @@ function withMarks(text: string): ReactNode {
 }
 
 export default function FounderGuide({ guide }: { guide: FounderGuideContent }) {
-  const { lang, setLang } = useLanguage();
+  const { lang, setLang } = useLang();
   const g = guide[lang];
   const ui = founderLockText[lang];
   const [locking, setLocking] = useState(false);

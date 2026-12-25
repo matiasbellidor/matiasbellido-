@@ -2,7 +2,7 @@
 
 import { m } from "framer-motion";
 import { Check, Minus } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/educativo";
 import { EASE, FitnessSection, Reveal, SectionHeading, WhatsAppButton } from "@/components/fitness/shared";
 import { Emoji } from "./emoji";
 import { AddToCartButton } from "./cart";

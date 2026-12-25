@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Keyb
 import { useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, ImageIcon, Pause, Play } from "lucide-react";
 import { Emoji } from "./emoji";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/fitness";
 import { Reveal, SectionHeading, type FitnessAssets } from "./shared";
 
 /* Resultados: comparadores antes/después, centrados. La barra se mueve sola (centro → derecha → izquierda →

@@ -3,7 +3,7 @@
 import { useEffect, useId, useState } from "react";
 import { m } from "framer-motion";
 import { Check } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/fitness";
 import { EASE, FitnessSection, Reveal, SectionHeading, WhatsAppButton, formatARS, isValidCode, openLeadOffer, useLeadsReady } from "./shared";
 import { AddToCartButton, cleanCode, cleanName, useCart } from "./cart";
 import { Emoji, type EmojiName } from "./emoji";

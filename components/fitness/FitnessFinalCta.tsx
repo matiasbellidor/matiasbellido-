@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/fitness";
 import { PURCHASE_FORM_URL, Reveal, WhatsAppButton, openLeadOffer, purchaseFormUrl, readLeadEmail, useGmailLink, useLeadsReady, whatsappUrl } from "./shared";
 import BrandHubLink from "@/components/bellido-asesoramientos/BrandHubLink";
 

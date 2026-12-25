@@ -3,7 +3,7 @@
 import { useRef, type PointerEvent as ReactPointerEvent } from "react";
 import Image from "next/image";
 import { m, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/hub";
 import { BrandName } from "@/components/fitness/shared";
 import logo from "@/app/icon.png";
 import { HubEmoji, type HubEmojiName } from "./emoji";

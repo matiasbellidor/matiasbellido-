@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/hub";
 import { BrandName } from "@/components/fitness/shared";
 import FounderLock from "@/components/founder-lock/FounderLock";
 import logo from "@/app/icon.png";
@@ -42,7 +42,7 @@ export default function HubFooter() {
           <p className="text-center text-sm text-fg-muted md:text-left">
             © {new Date().getFullYear()} {f.rights}
           </p>
-          <FounderLock className="absolute bottom-3 right-3 md:static" />{/* candado del acceso privado, temporal: ver FOUNDER-LOCK en LanguageContext */}
+          <FounderLock className="absolute bottom-3 right-3 md:static" />{/* candado del acceso privado, temporal: ver context/copy/founderLock.ts */}
         </div>
       </div>
     </footer>

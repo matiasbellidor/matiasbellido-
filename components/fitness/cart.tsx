@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Check } from "lucide-react";
 import { Emoji } from "./emoji";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/fitness";
 import { DISCOUNT_CODES, codeAppliesTo, isValidCode } from "./shared";
 
 /* Carrito de /fitness: planes, packs, clases presenciales e infoproductos. Se guarda en localStorage para

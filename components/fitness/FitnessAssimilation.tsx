@@ -2,7 +2,7 @@
 
 import { m } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/fitness";
 import { EASE, FitnessSection, SectionHeading } from "./shared";
 
 /* Asimilación del deportista (PDF): los tres primeros meses como una línea de tiempo */

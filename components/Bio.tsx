@@ -4,7 +4,7 @@ import { m, useReducedMotion } from "framer-motion";
 import { Quote } from "lucide-react";
 import Section from "./Section";
 import DropInText from "@/components/DropInText";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/copy/portfolio";
 
 /* Curva de easing premium (la misma del Hero) */
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];

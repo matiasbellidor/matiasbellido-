@@ -18,7 +18,7 @@ Para cualquier cambio en `/fitness` (textos, planes, fotos, diseño, secciones) 
 - `node scripts/fitness-photos.mjs`: regenera las copias `-hd` de las fotos de `/fitness`.
 
 ## Convenciones
-- Todo el copy vive en `context/LanguageContext.tsx`, bloques `es` y `en`, con voseo. Si cambiás uno, cambiá el otro.
+- Todo el copy vive en `context/copy/`, un archivo por parte del sitio (`portfolio` es la home; `fitness`, `educativo`, `hub`, `founderLock`), bloques `es` y `en`, con voseo. Si cambiás uno, cambiá el otro. Van separados para que cada página baje solo sus textos: un componente importa `useLanguage` del archivo de su página. `context/LanguageContext.tsx` solo guarda el idioma elegido.
 - En el portfolio, el título de Matías es siempre "Data Analyst" (nunca "Data Scientist").
 - Un cambio en `tailwind.config.ts` no lo toma el `next dev` que ya está corriendo: reinicialo o usá CSS de la ruta.
 - El repo es público: nada de rutas personales, tokens ni datos de terceros en código o comentarios.
