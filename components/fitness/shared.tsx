@@ -10,7 +10,7 @@ import { m } from "framer-motion";
 
 /* Número de Bellido Asesoramientos (el mismo del PDF de la propuesta). wa.me necesita el número en formato
    internacional, sin "+" ni espacios. */
-export const WHATSAPP_NUMBER = "5491168300606";
+const WHATSAPP_NUMBER = "5491168300606";
 
 export const whatsappUrl = (message: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -21,7 +21,7 @@ export const whatsappUrl = (message: string) =>
    si a los 2 s la página sigue visible y con foco (no tiene la app), abre su app de mail con mailto:.
    El HTML del servidor trae el link de la compu y en el celular se cambia al montar. Los de celular no se pueden
    probar sin un teléfono real: si cambian, probarlos en uno. */
-export const gmailWebUrl = (to: string) => `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}`;
+const gmailWebUrl = (to: string) => `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}`;
 
 type MailPlatform = "desktop" | "android" | "ios";
 
@@ -99,7 +99,7 @@ export const LEAD_CODE = "BELLIDO10OFF";
 /* Interruptor de la oferta de 10 % OFF por email. En false se apagan juntos la tarjeta flotante, el atajo de
    Afiliados, el link de privacidad del pie y la vista previa ?oferta; el código sigue en el repo. Para activarla:
    true (y conectar LEAD_FORM antes de publicar). */
-export const LEADS_ENABLED = false;
+const LEADS_ENABLED = false;
 export const LEADS_READY = LEADS_ENABLED && (LEAD_FORM !== null || process.env.NODE_ENV === "development");
 /* Vista previa en el sitio publicado con el formulario sin conectar: /fitness?oferta muestra la oferta (con un
    aviso de que el email no se guarda). Los visitantes comunes no la ven hasta que LEAD_FORM esté cargado. */
@@ -232,17 +232,9 @@ export function Reveal({
 
 /* Contenedor de sección. Escala de 4/8 px: gutter 16/24/64, 64 px entre secciones en mobile y 96 px en desktop
    (más aire entre que dentro). */
-export function FitnessSection({
-  id,
-  children,
-  className = "",
-}: {
-  id: string;
-  children: ReactNode;
-  className?: string;
-}) {
+export function FitnessSection({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <section id={id} className={`px-4 sm:px-6 md:px-16 py-16 md:py-24 ${className}`}>
+    <section id={id} className="px-4 sm:px-6 md:px-16 py-16 md:py-24">
       <div className="max-w-6xl mx-auto">{children}</div>
     </section>
   );
@@ -292,7 +284,7 @@ export function WhatsAppButton({
   message: string;
   label: string;
   size?: "sm" | "md" | "lg";
-  labelFrom?: "sm" | "min400";
+  labelFrom?: "min400";
   variant?: "primary" | "quiet";
   className?: string;
 }) {
@@ -315,8 +307,8 @@ export function WhatsAppButton({
     // < sm: menos aire para que "Message me on WhatsApp" entre a 320 px
     lg: { box: "h-14 pl-2 pr-5 sm:pr-8 text-base md:text-lg gap-2 sm:gap-3", logo: 40 },
   }[size];
-  const hideLabel = labelFrom === "sm" ? "hidden sm:inline" : labelFrom === "min400" ? "hidden min-[400px]:inline" : "";
-  const iconOnly = labelFrom === "sm" ? "max-sm:pr-1" : labelFrom === "min400" ? "max-[399px]:pr-1" : "";
+  const hideLabel = labelFrom ? "hidden min-[400px]:inline" : "";
+  const iconOnly = labelFrom ? "max-[399px]:pr-1" : "";
 
   return (
     <a
@@ -340,11 +332,11 @@ export function WhatsAppButton({
 }
 
 /* Botón secundario (anclas, sin WhatsApp): plano, de menor peso que el CTA. */
-export function SecondaryLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
+export function SecondaryLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a
       href={href}
-      className={`fit-surface fit-focus inline-flex h-14 items-center justify-center rounded-full px-8 text-base font-medium text-fg transition-colors hover:border-cyan/50 hover:text-cyan touch-manipulation ${className}`}
+      className="fit-surface fit-focus inline-flex h-14 items-center justify-center rounded-full px-8 text-base font-medium text-fg transition-colors hover:border-cyan/50 hover:text-cyan touch-manipulation"
     >
       {children}
     </a>

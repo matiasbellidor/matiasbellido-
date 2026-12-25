@@ -57,7 +57,7 @@ type CartContextValue = {
 const CartContext = createContext<CartContextValue | null>(null);
 
 /* Catálogo en el idioma actual. Los ids son estables (ver FitnessPlan.id). */
-export function useCatalog(): Record<string, Product> {
+function useCatalog(): Record<string, Product> {
   const { t } = useLanguage();
   const f = t.fitness;
   return useMemo(() => {

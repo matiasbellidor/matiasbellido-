@@ -14,7 +14,6 @@ import abacus from "@/public/educativo/emojis/abacus.png";
 import anxious from "@/public/educativo/emojis/anxious.png";
 import brick from "@/public/educativo/emojis/brick.png";
 import classicalBuilding from "@/public/educativo/emojis/classical-building.png";
-import construction from "@/public/educativo/emojis/construction.png";
 import magnifier from "@/public/educativo/emojis/magnifier.png";
 
 /* Emojis de Apple (iOS 18.4, © Apple Inc.) como imagen, igual que en /fitness: todo ícono que ilustra un contenido
@@ -30,7 +29,6 @@ const EMOJI = {
   calendar, // 📅
   cart, // 🛒
   classicalBuilding, // 🏛️
-  construction, // 🏗️
   hourglass, // ⏳
   magnifier, // 🔍
   moneyBag, // 💰
@@ -43,14 +41,13 @@ export type EmojiName = keyof typeof EMOJI;
 
 /* Decorativo (alt vacío): el texto de al lado ya dice lo mismo. width 56 está en imageSizes (next.config.js):
    sirve 56 px en 1x y 112 px en 2x y 3x. */
-export function Emoji({ name, className = "w-7 h-7", eager = false }: { name: EmojiName; className?: string; eager?: boolean }) {
+export function Emoji({ name, className = "w-7 h-7" }: { name: EmojiName; className?: string }) {
   return (
     <Image
       src={EMOJI[name]}
       alt=""
       width={56}
       height={56}
-      loading={eager ? "eager" : undefined}
       draggable={false}
       data-emoji={name}
       className={`shrink-0 select-none ${className}`}

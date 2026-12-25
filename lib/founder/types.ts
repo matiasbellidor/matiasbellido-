@@ -73,7 +73,7 @@ export type GuideBlock = {
 /* Piezas con la identidad de la marca que la guía dibuja en el navegador (canvas, al tamaño exacto) y se descargan
    como PNG */
 export type ArtworkKind = "banner" | "cover" | "logo" | "post";
-export type PostLayout = "hero" | "steps" | "services" | "quote" | "stat";
+type PostLayout = "hero" | "steps" | "services" | "quote" | "stat";
 
 export type GuideArtwork = {
   id: string;
@@ -138,7 +138,7 @@ export type GuideTab = {
   bands: GuideBand[];
 };
 
-export type GuideContent = {
+type GuideContent = {
   title: string;
   subtitle: string;
   checked: string;

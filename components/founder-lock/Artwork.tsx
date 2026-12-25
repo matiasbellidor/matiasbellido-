@@ -8,7 +8,7 @@ import { ARTWORK_SIZE, downloadCanvas, loadArtworkEnv, renderArtwork } from "./a
 type Ui = { download: string; preparing: string; caption: string; copy: string; copied: string };
 
 /* Canvas que dibuja una pieza al tamaño real y se muestra escalado */
-export function ArtworkCanvas({ art, className = "", onReady }: { art: GuideArtwork; className?: string; onReady?: (canvas: HTMLCanvasElement) => void }) {
+export function ArtworkCanvas({ art, onReady }: { art: GuideArtwork; onReady?: (canvas: HTMLCanvasElement) => void }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [w, h] = ARTWORK_SIZE[art.kind];
 
@@ -32,7 +32,7 @@ export function ArtworkCanvas({ art, className = "", onReady }: { art: GuideArtw
       height={h}
       role="img"
       aria-label={[art.label, art.title].filter(Boolean).join(": ")}
-      className={`block h-auto w-full ${className}`}
+      className="block h-auto w-full"
       style={{ aspectRatio: `${w} / ${h}` }}
     />
   );

@@ -26,7 +26,7 @@ const EMPTY: CartState = { lines: [], step: "cart", code: "" };
 const MAX_CLASSES = 30;
 
 /* El código se escribe en mayúsculas, solo letras, números y guiones */
-export const cleanCode = (v: string) => v.toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 24);
+const cleanCode = (v: string) => v.toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 24);
 
 export type Product = { id: string; name: string; price: number; unit: string; maxQty: number; monthly: boolean };
 
@@ -56,7 +56,7 @@ type CartContextValue = {
 const CartContext = createContext<CartContextValue | null>(null);
 
 /* Catálogo desde data.ts (precios) con la unidad en el idioma actual */
-export function useCatalog(): Record<string, Product> {
+function useCatalog(): Record<string, Product> {
   const { t } = useLanguage();
   const units = t.educativo.cart.units;
   return useMemo(() => {

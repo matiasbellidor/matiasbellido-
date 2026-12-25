@@ -8,7 +8,7 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 export const FOUNDER_COOKIE = "bellido_founder";
 /* La cookie solo viaja a la guía (y a los pedidos internos de Next para esa ruta), no al resto del sitio */
-export const FOUNDER_COOKIE_PATH = "/bellido-asesoramientos/founder";
+const FOUNDER_COOKIE_PATH = "/bellido-asesoramientos/founder";
 export const SESSION_SECONDS = 12 * 60 * 60;
 
 const secret = () => process.env.FOUNDER_COOKIE_SECRET ?? "";

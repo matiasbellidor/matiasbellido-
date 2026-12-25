@@ -63,7 +63,7 @@ type ProjectMeta = {
 };
 
 /** Opción del modal de "Propuesta" en los proyectos con más de un material */
-type ProposalOption = { href: string; label: string; sub: string; logo?: StaticImageData; Icon?: typeof FileText };
+type ProposalOption = { href: string; label: string; sub: string; logo: StaticImageData };
 
 // El orden de cada arreglo es el de la página (sus textos están en LanguageContext)
 const digitalProjectsMeta: ProjectMeta[] = [
@@ -570,18 +570,10 @@ export default function Projects() {
               <h3 id="proposal-options-title" className="font-display text-2xl md:text-3xl font-bold text-center mb-2 px-8 text-cyan">{optionsProject.title}</h3>
               <p className="text-center text-fg-soft text-sm mb-6">{lang === "es" ? "Accedé a los materiales del proyecto:" : "Access the project materials:"}</p>
               <div className="space-y-3">
-                {optionsProject.options.map(({ href, label, sub, logo, Icon }) => (
+                {optionsProject.options.map(({ href, label, sub, logo }) => (
                   <a key={href} href={href} target="_blank" rel="noopener noreferrer"
                     className="group flex min-h-[68px] items-center gap-3.5 rounded-2xl border border-cyan/20 bg-cyan/[0.04] px-3.5 py-3 transition-[transform,background-color,border-color,box-shadow] duration-200 ease-out can-hover:hover:-translate-y-0.5 can-hover:hover:border-cyan/50 can-hover:hover:bg-cyan/[0.08] can-hover:hover:shadow-glow active:scale-[0.98] motion-reduce:transform-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan touch-manipulation">
-                    {logo ? (
-                      <Image src={logo} alt="" width={88} height={88} className="h-11 w-11 shrink-0 rounded-full shadow-[0_2px_8px_rgb(0_0_0/0.3)]" />
-                    ) : (
-                      Icon && (
-                        <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-cyan/15">
-                          <Icon className="h-5 w-5 text-cyan" />
-                        </span>
-                      )
-                    )}
+                    <Image src={logo} alt="" width={88} height={88} className="h-11 w-11 shrink-0 rounded-full shadow-[0_2px_8px_rgb(0_0_0/0.3)]" />
                     <div className="min-w-0 flex-1">
                       <p className="text-[15px] font-semibold leading-tight text-fg">{label}</p>
                       <p className="mt-0.5 text-xs text-fg-muted">{sub}</p>
