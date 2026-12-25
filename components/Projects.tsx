@@ -501,8 +501,8 @@ export default function Projects() {
                  con la X */}
               <h3 className="font-display text-xl sm:text-2xl md:text-3xl font-bold text-center mb-4 sm:mb-6 px-8 sm:px-10 text-cyan">{lang === "es" ? "Mis Asesoramientos" : "My Services"}</h3>
               {/* Arriba de las dos tarjetas: la página principal de la marca, con el mismo estilo que las opciones
-                 de AgroCow (logo, título, descripción y flecha) */}
-              <Link
+                 de AgroCow (logo, título, descripción y flecha). <a> y no <Link>: es un HTML estático (ver Footer) */}
+              <a
                 href={ASESORAMIENTOS_HUB_PAGE}
                 onClick={() => setCanvaModalOpen(false)}
                 className="group mb-3 flex min-h-[68px] items-center gap-3.5 rounded-2xl border border-cyan/20 bg-cyan/[0.04] px-3.5 py-3 text-left transition-[transform,background-color,border-color,box-shadow] duration-200 ease-out can-hover:hover:-translate-y-0.5 can-hover:hover:border-cyan/50 can-hover:hover:bg-cyan/[0.08] can-hover:hover:shadow-glow active:scale-[0.98] motion-reduce:transform-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan touch-manipulation sm:mb-4"
@@ -515,7 +515,7 @@ export default function Projects() {
                 <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-cyan/10 text-fg-muted transition-colors can-hover:group-hover:bg-cyan/20 can-hover:group-hover:text-cyan">
                   <ArrowRight className="h-4 w-4" />
                 </span>
-              </Link>
+              </a>
               {/* En el celular la franja de la animación (.service-band) se achica para que entren las dos tarjetas */}
               <div className="grid gap-3 sm:gap-4 sm:grid-cols-2">
                 {/* Cierra el modal al navegar: si no, quedan el scroll trabado y el Header oculto */}
