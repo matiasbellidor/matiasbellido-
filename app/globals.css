@@ -10,8 +10,6 @@
   --fg-soft: #374151;
   --fg-muted: #4b5563;
   --fg-faint: #6b7280;
-  --border-soft: rgba(21, 128, 61, 0.18);
-  --border-strong: rgba(21, 128, 61, 0.4);
   --glass-bg-1: rgba(21, 128, 61, 0.05);
   --glass-bg-2: rgba(21, 128, 61, 0.02);
   --glass-border: rgba(21, 128, 61, 0.25);
@@ -40,8 +38,6 @@
   --fg-soft: rgba(255, 255, 255, 0.7);
   --fg-muted: rgba(255, 255, 255, 0.5);
   --fg-faint: rgba(255, 255, 255, 0.3);
-  --border-soft: rgba(0, 229, 255, 0.15);
-  --border-strong: rgba(0, 229, 255, 0.4);
   --glass-bg-1: rgba(255, 255, 255, 0.04);
   --glass-bg-2: rgba(255, 255, 255, 0.01);
   --glass-border: rgba(0, 229, 255, 0.15);
