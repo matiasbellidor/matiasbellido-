@@ -9,30 +9,46 @@ import { useLanguage } from "@/context/copy/portfolio";
 /* Curva de easing premium (la misma del Hero) */
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
+/* Largo de un texto en caracteres visibles: NFC junta la tilde con su letra («á» cuenta 1) */
+const labelLength = (label: string) => Array.from(label.normalize("NFC")).length;
+
+/* Copia ordenada de la más larga a la más corta. sort es estable: a igual largo queda el orden del copy. */
+const byLengthDesc = (list: readonly string[]) => [...list].sort((a, b) => labelLength(b) - labelLength(a));
+
+/* En el celular, Data & Analytics va en dos columnas de unos 117 px de texto (~16 caracteres a 14 px). Una habilidad
+   más larga ocupa la fila entera: en media columna «Análisis exploratorio (EDA)» se partía en tres renglones. */
+const PHONE_COLUMN_CHARS = 16;
+
 export default function Bio() {
   const { t, lang } = useLanguage();
   const reduced = !!useReducedMotion();
 
+  /* Las listas salen del copy del idioma activo y se ordenan acá, al mostrarlas: de la más larga a la más corta,
+     así el orden queda bien en español y en inglés (los textos miden distinto) y al sumar habilidades nuevas */
+  /* Data & Analytics tiene el triple de habilidades que las demás: ocupa toda la fila y reparte su lista. Desde sm,
+     en columnas de CSS (se llenan de arriba abajo: cada columna sigue de la más larga a la más corta). En el
+     celular, en una grilla de dos: las largas ocupan la fila entera y las cortas van de a dos, de izquierda a
+     derecha. Las otras tres tarjetas van en una fila abajo. Con las cuatro en una fila, las tarjetas 2 a 4 se
+     estiraban al alto de la primera y quedaban con más de la mitad vacía. Professional ocupa las dos columnas en
+     tablet, donde va sola en su fila. */
   const skillCategories = [
     {
       number: "01",
       title: t.bio.categories.data,
-      skills: ["Python", "R", "SQL", "Excel", "Power BI", "Looker Studio (Data Studio)"],
+      skills: byLengthDesc(t.bio.skills.data),
+      card: "sm:col-span-2 lg:col-span-3",
+      list: "grid grid-cols-2 gap-x-6 sm:block sm:columns-2 sm:gap-x-8 lg:columns-3 xl:columns-4",
+      phoneGrid: true,
     },
-    {
-      number: "02",
-      title: t.bio.categories.ai,
-      skills: ["N8N & Make", "APIs / Webhooks"],
-    },
-    {
-      number: "03",
-      title: t.bio.categories.dev,
-      skills: ["Git / GitHub", "Obsidian", "Microsoft Office", "Notion"],
-    },
+    { number: "02", title: t.bio.categories.ai, skills: byLengthDesc(t.bio.skills.ai), card: "", list: "", phoneGrid: false },
+    { number: "03", title: t.bio.categories.dev, skills: byLengthDesc(t.bio.skills.dev), card: "", list: "", phoneGrid: false },
     {
       number: "04",
       title: t.bio.categories.prof,
-      skills: [t.bio.englishSkill, "Data Storytelling", "Design Thinking", t.bio.agileSkill, t.bio.publicSpeakingSkill],
+      skills: byLengthDesc(t.bio.skills.prof),
+      card: "sm:col-span-2 lg:col-span-1",
+      list: "sm:columns-2 sm:gap-x-8 lg:columns-1",
+      phoneGrid: false,
     },
   ];
 
@@ -61,26 +77,38 @@ export default function Bio() {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: "-80px" }}
-        className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-x-8 gap-y-12 mb-24"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5 sm:gap-y-8 mb-24"
       >
+        {/* Cada categoría en una tarjeta con el vidrio del tema y el título en el acento (azul en claro, celeste en
+           oscuro). Sueltas sobre el fondo se veían grises. */}
         {skillCategories.map((category) => (
-          <m.div key={category.title} variants={fadeUp} data-step-row="">
+          <m.div
+            key={category.title}
+            variants={fadeUp}
+            data-step-row=""
+            className={`rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg-1)] p-5 sm:p-6 shadow-[var(--glass-shadow)] ${category.card}`}
+          >
             <div className="mb-5">
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-sm font-mono text-cyan/60">{category.number}</span>
+                <span className="text-sm font-mono text-cyan dark:text-cyan/60">{category.number}</span>
                 <div className="h-px flex-1 bg-gradient-to-r from-cyan/40 to-transparent" />
               </div>
-              <h3 className="text-lg font-semibold text-fg tracking-wide uppercase">
+              <h3 className="text-lg font-semibold text-cyan tracking-wide uppercase">
                 {category.title}
               </h3>
             </div>
 
             {/* Lista con punto y no píldoras: una píldora con un texto largo ("Metodologías Ágiles (Kanban,
                Scrum)") pasaba a dos líneas y se veía como un bulto junto a píldoras de una palabra. En una lista
-               cualquier largo se acomoda igual (mismo punto + texto que Experiencia y Servicios). */}
-            <ul className="space-y-2.5">
+               cualquier largo se acomoda igual (mismo punto + texto que Experiencia y Servicios).
+               mb-2.5 por ítem y no space-y: con columnas, el margen de arriba corría el primer ítem de cada columna
+               (el de abajo se pierde en el corte). -mb-2.5 en la lista compensa el del último. */}
+            <ul className={`-mb-2.5 ${category.list}`}>
               {category.skills.map((skill) => (
-                <li key={skill} className="group/item flex items-start gap-3 text-sm md:text-base text-fg-soft leading-relaxed">
+                <li
+                  key={skill}
+                  className={`group/item flex items-start gap-3 mb-2.5 break-inside-avoid text-sm md:text-base text-[var(--fg)] dark:text-[var(--fg-soft)] leading-relaxed ${category.phoneGrid && labelLength(skill) > PHONE_COLUMN_CHARS ? "col-span-2" : ""}`}
+                >
                   <div className="w-1.5 h-1.5 rounded-full bg-cyan shrink-0 mt-2 transition-transform duration-300 ease-out motion-reduce:transition-none can-hover:group-hover/item:scale-125" />
                   {/* Mismo subrayado que las viñetas de Servicios: crece de izquierda a derecha solo debajo del
                      texto (can-hover: no queda pegado en el celular) */}

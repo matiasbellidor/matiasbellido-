@@ -4,25 +4,33 @@
 
 /* LIGHT MODE (default) */
 :root {
-  --bg: #ffffff;
-  --bg-alt: #f1f5f9;
-  --fg: #1a1a1a;
-  --fg-soft: #374151;
-  --fg-muted: #4b5563;
-  --fg-faint: #6b7280;
-  --glass-bg-1: rgba(21, 128, 61, 0.05);
-  --glass-bg-2: rgba(21, 128, 61, 0.02);
-  --glass-border: rgba(21, 128, 61, 0.25);
-  --glass-hover-border: rgba(21, 128, 61, 0.55);
-  --glass-shadow: 0 4px 24px rgba(21, 128, 61, 0.1);
-  --gradient-start: #166534;
-  --gradient-mid: #15803d;
-  --gradient-end: #14532d;
-  --grid-line: rgba(21, 128, 61, 0.06);
-  --grid-glow: rgba(21, 128, 61, 0.07);
-  --accent-cyan: 21 128 61; /* Forest Green 700 — formato RGB para soportar /alpha */
-  --accent-electric: 22 101 52; /* Green 800 (botón principal) */
-  --nav-border-bottom: rgba(21, 128, 61, 0.3);
+  /* Sin blanco puro: el fondo blanco cansaba la vista. --bg es la superficie que flota (modales, barras, avisos),
+     un poco más clara que el fondo de la página (--sb-*). */
+  --bg: #eef1f5;
+  --bg-alt: #dfe4eb;
+  /* Texto en la escala pizarra (gris con un toque de azul marino), del más fuerte al más suave. El gris neutro de
+     antes se veía apagado sobre el fondo celeste. */
+  --fg: #0f172a;
+  --fg-soft: #1e293b;
+  --fg-muted: #334155;
+  --fg-faint: #475569;
+  /* Tarjetas y menú en vidrio gris perla, apenas más claro que el fondo: separa las capas sin brillar como el blanco.
+     El texto de cuerpo (#1E293B) queda en 12,8:1 sobre la tarjeta. */
+  --glass-bg-1: rgba(243, 246, 249, 0.7);
+  --glass-bg-2: rgba(243, 246, 249, 0.44);
+  --glass-border: rgba(15, 23, 42, 0.1);
+  --glass-hover-border: rgba(29, 78, 216, 0.4);
+  --glass-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+  --gradient-start: #0f172a;
+  --gradient-mid: #1d4ed8;
+  --gradient-end: #2563eb;
+  --grid-line: rgba(29, 78, 216, 0.06);
+  --grid-glow: rgba(37, 99, 235, 0.07);
+  /* Un solo azul limpio: #2563EB para el relleno de los botones (texto blanco 5,2:1) y #1D4ED8 para textos, bordes
+     y fondos suaves de los botones secundarios (6,7:1 sobre blanco). Formato RGB para soportar /alpha. */
+  --accent-cyan: 29 78 216;
+  --accent-electric: 37 99 235;
+  --nav-border-bottom: rgba(29, 78, 216, 0.25);
   --aurora-opacity: 0.4;
   --modal-overlay-bg: rgba(15, 23, 42, 0.45);
   /* Resplandor que sigue al cursor (CursorGlow): centro y borde, sobre el color de acento */
@@ -61,10 +69,12 @@
    primer color y las otras dos con opacity. En la primera mitad del recorrido aparece .sb-b sobre .sb-a (a → b); en
    la segunda queda .sb-b entera y aparece .sb-c encima (b → c). Con animation-timeline: scroll() lo hace el
    compositor: sin JS y sin repintar la pantalla en cada cuadro. Los colores salen de variables por tema. */
+/* Tema claro: gris azulado suave (#E2E7ED → #D6DFEB → #DCE2EA). El casi blanco anterior (#F8FAFC) cansaba la vista;
+   con el texto en pizarra oscura, el cuerpo sigue sobre 10:1 y el más tenue sobre 5,6:1 en todo el recorrido. */
 :root {
-  --sb-a: 248 250 252;
-  --sb-b: 205 222 240;
-  --sb-c: 214 219 226;
+  --sb-a: 226 231 237;
+  --sb-b: 214 223 235;
+  --sb-c: 220 226 234;
 }
 
 .dark {

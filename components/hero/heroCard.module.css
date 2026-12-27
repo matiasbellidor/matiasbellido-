@@ -1,0 +1,75 @@
+/* Capa de giro: la única que rota en Y (la inclinación va en la capa de arriba). Grilla de una celda: las dos caras
+   se apilan ahí, así la tarjeta mide lo mismo de los dos lados y no se mueve nada al girar. */
+.flip {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.flip[data-flipped="true"] {
+  transform: rotateY(180deg);
+}
+
+.face {
+  grid-area: 1 / 1;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  /* Safari ignora backface-visibility en caras con backdrop-filter (.glass): la cara que se va pasa a opacity 0
+     justo a mitad del giro (90°, de canto) y la que llega aparece en ese mismo instante */
+  transition: opacity 0s linear 0.3s;
+}
+
+.back {
+  transform: rotateY(180deg);
+  opacity: 0;
+}
+
+.flip[data-flipped="true"] .front {
+  opacity: 0;
+}
+
+.flip[data-flipped="true"] .back {
+  opacity: 1;
+}
+
+/* La cara oculta no recibe clics (además de inert, que pone el componente) */
+.flip[data-flipped="true"] .front,
+.flip[data-flipped="false"] .back {
+  pointer-events: none;
+}
+
+/* Ícono de la esquina de la foto: una sola vuelta en Y, como la tarjeta, a los 1,8 s (el texto del Hero termina de
+   aparecer cerca de 1,3 s). Una vez y nada más: un movimiento que se repite distrae. */
+.hintIcon {
+  animation: hintTurn 0.8s cubic-bezier(0.77, 0, 0.175, 1) 1.8s 1 both;
+}
+
+@keyframes hintTurn {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+/* Reducir movimiento: sin giro, las caras se funden en el lugar */
+@media (prefers-reduced-motion: reduce) {
+  .hintIcon {
+    animation: none;
+  }
+
+  .flip,
+  .flip[data-flipped="true"] {
+    transform: none;
+    transition: none;
+  }
+
+  .back {
+    transform: none;
+  }
+
+  .face {
+    transition: opacity 0.3s ease;
+  }
+}

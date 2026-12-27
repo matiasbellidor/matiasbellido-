@@ -1,0 +1,30 @@
+/* Datos de contacto que comparten el pie, el modal del CV y la tarjeta del Hero. */
+
+export const LINKEDIN_URL = "https://www.linkedin.com/in/matiasbellido";
+
+/* Un CV por idioma en /public: para actualizarlo se reemplaza el archivo con el mismo nombre */
+export const CV_FILES = {
+  es: "Matias_Bellido_Data_Analytics_CV.ES.pdf",
+  en: "Matias_Bellido_Data_Analytics_CV.EN.pdf",
+} as const;
+
+/* Motivo del formulario de Contacto. Cada uno arma su propio asunto y su propio comienzo del mail. */
+export type ContactReason = "project" | "partnership";
+
+let pending: ContactReason | null = null;
+const listeners = new Set<(reason: ContactReason) => void>();
+
+/** Deja un motivo elegido en el formulario de Contacto (lo usa la barra que aparece después de la tarjeta) */
+export function preselectContactReason(reason: ContactReason) {
+  pending = reason;
+  listeners.forEach((listener) => listener(reason));
+}
+
+/** El formulario se suscribe al montarse; si el motivo se eligió antes, lo recibe en el acto */
+export function subscribeContactReason(listener: (reason: ContactReason) => void) {
+  if (pending) listener(pending);
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}

@@ -78,6 +78,26 @@ type Copy = {
     desc: string;
     ctaProjects: string;
     ctaAbout: string;
+    /** Tarjeta de la foto que se da vuelta (components/hero/): frente, reverso y etiquetas para lectores de pantalla */
+    card: {
+      flipLabel: string;
+      backLabel: string;
+      name: string;
+      role: string;
+      pitch: string;
+      question: string;
+      recruiter: string;
+      project: string;
+      browsing: string;
+      outsideHint: string;
+    };
+    /** Barra que aparece abajo después de elegir en la tarjeta: la acción final de cada camino */
+    intents: {
+      close: string;
+      recruiter: { title: string; cv: string; linkedin: string; write: string };
+      project: { title: string; cta: string };
+      browsing: { title: string; projects: string; linkedin: string };
+    };
   };
   /** Sección Servicios del inicio (components/Services.tsx): 4 tarjetas con ícono por posición (Compass,
       BarChart3, Code2, Mic) y viñetas de la más larga a la más corta. */
@@ -96,10 +116,14 @@ type Copy = {
       dev: string;
       prof: string;
     };
-    englishSkill: string;
-    /** Metodologías Ágiles (Kanban, Scrum): el ejemplo entre paréntesis queda igual en los dos idiomas */
-    agileSkill: string;
-    publicSpeakingSkill: string;
+    /** Lista de cada tarjeta, una por idioma. El orden de acá no importa: Bio.tsx las ordena al mostrarlas, de la
+        más larga a la más corta. Para sumar una habilidad, agregala en es y en. */
+    skills: {
+      data: string[];
+      ai: string[];
+      dev: string[];
+      prof: string[];
+    };
     manifesto: string;
   };
   experience: {
@@ -173,6 +197,9 @@ type Copy = {
       subject: string;
       greeting: string;
       emailLine: string;
+      /** Motivo opcional: si se elige, el mail sale con su asunto, su primera línea y su placeholder */
+      reasonLabel: string;
+      reasons: Record<"project" | "partnership", { label: string; subject: string; intro: string; placeholder: string }>;
     };
   };
 };
@@ -199,6 +226,24 @@ export const translations: Record<Lang, Copy> = {
       desc: "Estudiante de **Actuario** (FCE-⁠UBA), con foco en **Data Analysis** e IA aplicada. Construyo soluciones que convierten datos complejos en decisiones claras.",
       ctaProjects: "Ver Proyectos",
       ctaAbout: "Sobre mí",
+      card: {
+        flipLabel: "Dar vuelta la tarjeta de Matías Rodrigo Bellido",
+        backLabel: "Volver a la foto",
+        name: "Matías Rodrigo Bellido",
+        role: "Actuario (UBA) · Data · AI",
+        pitch: "Analizo datos con rigor actuarial y automatizo procesos críticos con IA para ahorrar tiempo y costos.",
+        question: "¿Qué te trae por acá?",
+        recruiter: "Soy reclutador",
+        project: "Quiero ayuda en un proyecto",
+        browsing: "Solo curioseando",
+        outsideHint: "Tocá afuera para volver",
+      },
+      intents: {
+        close: "Cerrar",
+        recruiter: { title: "Para reclutadores", cv: "Ver CV", linkedin: "LinkedIn", write: "Escribime" },
+        project: { title: "¿Alguno de estos servicios te sirve?", cta: "Contame tu proyecto" },
+        browsing: { title: "Seguí recorriendo", projects: "Ver proyectos", linkedin: "Seguime en LinkedIn" },
+      },
     },
     services: {
       eyebrow: "Services",
@@ -236,9 +281,12 @@ export const translations: Record<Lang, Copy> = {
         dev: "Development & Tools",
         prof: "Professional",
       },
-      englishSkill: "Inglés C1",
-      agileSkill: "Metodologías Ágiles (Kanban, Scrum)",
-      publicSpeakingSkill: "Oratoria",
+      skills: {
+        data: ["Python", "R", "SQL", "Excel", "Power BI", "DAX", "Looker Studio", "Pandas", "NumPy", "Scikit-learn", "Inferencia estadística", "Análisis exploratorio (EDA)"],
+        ai: ["N8N & Make", "APIs / Webhooks", "RAG", "Agentic AI"],
+        dev: ["Git / GitHub", "PostgreSQL", "MySQL", "Notion"],
+        prof: ["Inglés C1", "Data Storytelling", "Metodologías Ágiles (Kanban, Scrum)", "Oratoria", "Comunicación con perfiles no técnicos"],
+      },
       manifesto:
         "Decidí estudiar Actuario por varias razones. Una es el desafío de cursar una carrera exigente como Ciencias Actuariales; otra, la posibilidad de aprender a usar y comprender herramientas estadísticas que me sirvan para cualquier proyecto que emprenda. La mirada analítica que me aporta la carrera es algo que agradezco.",
     },
@@ -629,6 +677,21 @@ export const translations: Record<Lang, Copy> = {
         subject: "Consulta desde el portfolio",
         greeting: "Hola Matías,",
         emailLine: "Mi email:",
+        reasonLabel: "Motivo (opcional)",
+        reasons: {
+          project: {
+            label: "Necesito ayuda con un proyecto",
+            subject: "Portfolio · Ayuda con un proyecto",
+            intro: "Te escribo porque necesito ayuda con un proyecto.",
+            placeholder: "Contame qué necesitás, con qué datos contás y para cuándo lo querés.",
+          },
+          partnership: {
+            label: "Quiero proponerte una sociedad",
+            subject: "Portfolio · Propuesta de sociedad",
+            intro: "Te escribo para proponerte una sociedad.",
+            placeholder: "Contame la idea, en qué etapa está y qué rol te imaginás para mí.",
+          },
+        },
       },
     },
   },
@@ -651,6 +714,24 @@ export const translations: Record<Lang, Copy> = {
       desc: "**Actuarial Science** student (FCE-⁠UBA), focused on **Data Analysis** and applied AI. I build solutions that turn complex data into clear decisions.",
       ctaProjects: "View Projects",
       ctaAbout: "About me",
+      card: {
+        flipLabel: "Flip Matías Rodrigo Bellido's card",
+        backLabel: "Back to the photo",
+        name: "Matías Rodrigo Bellido",
+        role: "Actuary (UBA) · Data · AI",
+        pitch: "I analyze data with actuarial rigor and automate critical processes with AI to save time and costs.",
+        question: "What brings you here?",
+        recruiter: "I'm a recruiter",
+        project: "I want help with a project",
+        browsing: "Just browsing",
+        outsideHint: "Tap outside to go back",
+      },
+      intents: {
+        close: "Close",
+        recruiter: { title: "For recruiters", cv: "View CV", linkedin: "LinkedIn", write: "Get in touch" },
+        project: { title: "Does one of these services fit?", cta: "Tell me about your project" },
+        browsing: { title: "Keep exploring", projects: "View projects", linkedin: "Follow me on LinkedIn" },
+      },
     },
     services: {
       eyebrow: "Services",
@@ -688,9 +769,12 @@ export const translations: Record<Lang, Copy> = {
         dev: "Development & Tools",
         prof: "Professional",
       },
-      englishSkill: "C1 English",
-      agileSkill: "Agile Methodologies (Kanban, Scrum)",
-      publicSpeakingSkill: "Public Speaking",
+      skills: {
+        data: ["Python", "R", "SQL", "Excel", "Power BI", "DAX", "Looker Studio", "Pandas", "NumPy", "Scikit-learn", "Statistical Inference", "Exploratory Data Analysis (EDA)"],
+        ai: ["N8N & Make", "APIs / Webhooks", "RAG", "Agentic AI"],
+        dev: ["Git / GitHub", "PostgreSQL", "MySQL", "Notion"],
+        prof: ["C1 English", "Data Storytelling", "Agile (Kanban, Scrum)", "Public Speaking", "Communication with non-technical stakeholders"],
+      },
       manifesto:
         "I decided to study Actuarial Science for several reasons. One is the challenge of taking on a degree as demanding as this one; another is the chance to learn how to use and understand statistical tools that will help me in any project I take on. I'm grateful for the analytical mindset the degree gives me.",
     },
@@ -1069,6 +1153,21 @@ export const translations: Record<Lang, Copy> = {
         subject: "Inquiry from your portfolio",
         greeting: "Hi Matías,",
         emailLine: "My email:",
+        reasonLabel: "Reason (optional)",
+        reasons: {
+          project: {
+            label: "I need help with a project",
+            subject: "Portfolio · Help with a project",
+            intro: "I'm reaching out because I need help with a project.",
+            placeholder: "Tell me what you need, what data you have and when you need it.",
+          },
+          partnership: {
+            label: "I want to propose a partnership",
+            subject: "Portfolio · Partnership proposal",
+            intro: "I'm reaching out to propose a partnership.",
+            placeholder: "Tell me the idea, what stage it's at and what role you see for me.",
+          },
+        },
       },
     },
   },

@@ -9,6 +9,7 @@ import CVModal from "@/components/CVModal";
 import ContactForm from "@/components/ContactForm";
 import ContactNotice from "@/components/ContactNotice";
 import FooterBMark from "@/components/footer/FooterBMark";
+import { LINKEDIN_URL } from "@/lib/contact";
 /* Logos importados (no "/logos/…" como texto): el link lleva una huella del contenido, así un logo nuevo con el
    mismo nombre se ve al toque */
 import gmailLogo from "@/public/logos/gmail.png";
@@ -21,10 +22,9 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const EMAIL = "rbellidomatias@gmail.com";
 
-/* Enlaces del pie, el único lugar del sitio con las redes: para cambiar un destino se toca solo la constante y el
-   resto del pie la lee. El mail sale de EMAIL (arriba). */
+/* Enlaces del pie: para cambiar un destino se toca solo la constante y el resto del pie la lee. El mail sale de
+   EMAIL (arriba); LinkedIn, de lib/contact.ts (lo comparte con la barra del Hero). */
 const GITHUB_URL = "https://github.com/matiasbellidor"; // GitHub (perfil)
-const LINKEDIN_URL = "https://www.linkedin.com/in/matiasbellido"; // LinkedIn (perfil)
 const WHATSAPP_URL = "https://wa.me/message/RRG5RHLSINR3M1"; // WhatsApp (link directo)
 /* Bellido Asesoramientos es HTML estático servido por un rewrite de next.config.js
    (public/bellido-asesoramientos/index.html): los links van con <a> y no con <Link>, que intentaría precargarlo

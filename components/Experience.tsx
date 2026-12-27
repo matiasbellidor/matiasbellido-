@@ -13,9 +13,9 @@ import { useModal } from "@/context/ModalContext";
    negro): el anterior tenía el nombre en letra fina y no se leía a 56 px. */
 const EXPERIENCE_LOGOS: Record<"bellido" | "arcos" | "someclub" | "fiat" | "apolo", string> = {
   bellido: "/logo-icon.png",
-  /* SVG (logo oficial, dominio público en Wikimedia Commons, marca registrada): el PNG pasaba por next/image a 112
-     px en AVIF y los trazos finos se ablandaban */
-  arcos: "/projects/Imagenes/arcosdorados.svg",
+  /* Isotipo actual (M blanca con los trazos en círculo, fondo amarillo), el que pidió Matías, recortado al 76 % del
+     cuadro original para que el logo se lea a 56 px. 256 px: next/image baja de ahí a 112 para pantallas 2x. */
+  arcos: "/projects/Imagenes/arcosdorados-logo.png",
   someclub: "/projects/Imagenes/SOMECLUB.webp",
   fiat: "/projects/Imagenes/fiat.png",
   apolo: "/projects/Imagenes/fundacionapolo.png",
@@ -381,7 +381,7 @@ export default function Experience() {
                             className={`absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full ${r.current ? "bg-cyan shadow-[0_0_10px_rgba(0,229,255,0.5)]" : "bg-cyan/40"}`}
                           />
                           <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 mb-1 min-w-0">
-                            <p className="text-xs uppercase tracking-[0.1em] sm:tracking-[0.2em] text-cyan/80 font-mono">{r.period}</p>
+                            <p className="text-xs uppercase tracking-[0.1em] sm:tracking-[0.2em] text-cyan dark:text-cyan/80 font-mono">{r.period}</p>
                             {r.current && (
                               <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-gradient-to-r from-cyan/15 to-electric/10 border border-cyan/30 text-[10px] font-semibold uppercase tracking-wider text-cyan">
                                 {t.experience.current}
@@ -459,7 +459,7 @@ export default function Experience() {
                   </div>
                   <div className="flex-1 min-w-0">
                     {/* tracking menor en mobile: "ABR 2024 - ACTUALIDAD" entra en una línea */}
-                    <p className="text-xs uppercase tracking-[0.1em] sm:tracking-[0.2em] text-cyan/80 mb-1 font-mono">{item.period}</p>
+                    <p className="text-xs uppercase tracking-[0.1em] sm:tracking-[0.2em] text-cyan dark:text-cyan/80 mb-1 font-mono">{item.period}</p>
                     <h4 className="font-display text-lg md:text-xl font-bold text-fg leading-tight">{item.role}</h4>
                     <p className="text-base text-cyan">{item.company}</p>
                   </div>
@@ -502,7 +502,7 @@ export default function Experience() {
 
         {/* Counter: tarjetas visibles "X / N" (o "X–Y / N" si se ven varias) + fin */}
         <div className="text-center mt-3">
-          <p data-counter className="text-xs text-cyan/60 uppercase tracking-wider font-mono">
+          <p data-counter className="text-xs text-cyan dark:text-cyan/60 uppercase tracking-wider font-mono">
             {view.first === view.last ? view.last + 1 : `${view.first + 1}–${view.last + 1}`} / {totalCards}
             {isAtEnd && (
               <span className="ml-3 text-cyan">
@@ -556,7 +556,7 @@ export default function Experience() {
                     <Image src={educationLogos[i]} alt={item.institution} fill sizes="96px" className="object-contain" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs uppercase tracking-[0.2em] text-cyan/80 mb-2.5 font-mono">{item.period}</p>
+                    <p className="text-xs uppercase tracking-[0.2em] text-cyan dark:text-cyan/80 mb-2.5 font-mono">{item.period}</p>
                     <h4 className="font-display text-xl md:text-2xl font-bold text-fg mb-1.5">{item.institution}</h4>
                     <p className="text-base md:text-lg text-cyan">{item.degree}</p>
                   </div>
@@ -581,7 +581,7 @@ export default function Experience() {
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={(e) => e.stopPropagation()}
-                              className="py-1.5 -mb-1.5 ml-[18px] inline-block rounded text-xs uppercase tracking-wider text-cyan/80 hover:text-cyan transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
+                              className="py-1.5 -mb-1.5 ml-[18px] inline-block rounded text-xs uppercase tracking-wider text-cyan dark:text-cyan/80 dark:hover:text-cyan transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
                             >
                               {lang === "es" ? "Ver Proyecto →" : "View Project →"}
                             </a>
@@ -598,7 +598,7 @@ export default function Experience() {
                       e.stopPropagation();
                       setExpandedIdx(i);
                     }}
-                    className="mt-4 rounded text-xs uppercase tracking-wider text-cyan/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
+                    className="mt-4 rounded text-xs uppercase tracking-wider text-cyan dark:text-cyan/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
                   >
                     {item.clickHint ?? (lang === "es" ? "Leer más →" : "Read more →")}
                   </button>
@@ -647,7 +647,7 @@ export default function Experience() {
                   className={`glass rounded-xl p-6 ${SNAP_SLIDE} ${gi > 0 ? SNAP_SLIDE_READY : ""}`}
                 >
                   <div className="flex items-center gap-2 mb-4">
-                    <span className="text-xs font-mono text-cyan/60">{String(gi + 1).padStart(2, "0")}</span>
+                    <span className="text-xs font-mono text-cyan dark:text-cyan/60">{String(gi + 1).padStart(2, "0")}</span>
                     <h4 className="text-sm font-semibold uppercase tracking-wider text-cyan">{group.category}</h4>
                   </div>
                   <ul className="space-y-3">
@@ -678,7 +678,7 @@ export default function Experience() {
                   className={`glass rounded-xl p-6 flex flex-col flex-grow ${SNAP_SLIDE} ${SNAP_SLIDE_READY}`}
                 >
                   <div className="flex items-center gap-2 mb-4">
-                    <span className="text-xs font-mono text-cyan/60">{String(gi + 1).padStart(2, "0")}</span>
+                    <span className="text-xs font-mono text-cyan dark:text-cyan/60">{String(gi + 1).padStart(2, "0")}</span>
                     <h4 className="text-sm font-semibold uppercase tracking-wider text-cyan">{group.category}</h4>
                   </div>
                   <ul className="space-y-3 md:columns-2 md:gap-x-8">
@@ -727,7 +727,7 @@ export default function Experience() {
                           <Image src={expandedLogo} alt={expandedEdu.institution} fill sizes="112px" className="object-contain" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-xs uppercase tracking-[0.2em] text-cyan/80 mb-2 font-mono">{expandedEdu.period}</p>
+                          <p className="text-xs uppercase tracking-[0.2em] text-cyan dark:text-cyan/80 mb-2 font-mono">{expandedEdu.period}</p>
                           <h3 className="font-display text-2xl md:text-4xl font-bold text-fg mb-2 leading-tight">{expandedEdu.institution}</h3>
                           <p className="text-base md:text-lg text-cyan">{expandedEdu.degree}</p>
                         </div>
@@ -761,7 +761,7 @@ export default function Experience() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={(e) => e.stopPropagation()}
-                                className="py-1.5 mt-0.5 -mb-1.5 ml-4 inline-block rounded text-xs uppercase tracking-wider text-cyan/80 hover:text-cyan transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
+                                className="py-1.5 mt-0.5 -mb-1.5 ml-4 inline-block rounded text-xs uppercase tracking-wider text-cyan dark:text-cyan/80 dark:hover:text-cyan transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
                               >
                                 {lang === "es" ? "Ver Proyecto →" : "View Project →"}
                               </a>

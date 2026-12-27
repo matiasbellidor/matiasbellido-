@@ -141,9 +141,11 @@ function ProposalButton({ projectId, url, lang, onAsesoramientosClick, onOptions
 
   if (isAsesoramientos) return <AsesoramientosProposalButton label={label} onClick={handleClick} />;
 
+  /* Tema claro: vidrio oscuro neutro con texto blanco (7:1 aun sobre una portada blanca), sin azul. La única propuesta
+     azul es la de Bellido Asesoramientos: si estas también lo eran, la apagaban. */
   return (
     <button onClick={handleClick}
-      className="absolute top-3 right-3 z-30 flex items-center gap-1.5 px-3 py-2 rounded-full bg-electric/20 backdrop-blur-sm text-cyan border border-cyan/40 text-xs can-hover:hover:bg-electric/40 transition-all touch-manipulation">
+      className="absolute top-3 right-3 z-30 flex items-center gap-1.5 px-3 py-2 rounded-full bg-black/65 text-white border border-white/25 dark:bg-electric/20 dark:text-cyan dark:border-cyan/40 backdrop-blur-sm text-xs can-hover:hover:bg-black/80 dark:can-hover:hover:bg-electric/40 transition-colors duration-200 touch-manipulation">
       <FileText className="relative w-3.5 h-3.5" />
       <span className="relative">{label}</span>
       <ExternalLink className="relative w-3 h-3" />
@@ -151,7 +153,7 @@ function ProposalButton({ projectId, url, lang, onAsesoramientosClick, onOptions
   );
 }
 
-/* La única propuesta destacada: relleno sólido (texto blanco 4,8:1 en oscuro y 7,1:1 en claro), brillo y halo cada
+/* La única propuesta destacada: relleno sólido (texto blanco 4,8:1 en oscuro y 5,2:1 en claro), brillo y halo cada
    ~4 s que corren solo con el botón en pantalla y nunca con "reducir movimiento". Flecha y no link externo: abre
    un modal. */
 function AsesoramientosProposalButton({ label, onClick }: { label: string; onClick: (e: React.MouseEvent) => void }) {
@@ -460,7 +462,7 @@ export default function Projects() {
                         )}
                         <RichDescription text={expandedProject.desc} />
                         <div className="flex flex-wrap gap-3 pt-6 border-t border-cyan/20">
-                          {expandedProject.tags.map((tag: string) => <span key={tag} className="text-xs px-4 py-2 rounded-full bg-electric/10 text-cyan border border-cyan/30">{tag}</span>)}
+                          {expandedProject.tags.map((tag: string) => <span key={tag} className="text-xs px-4 py-2 rounded-full bg-white/85 font-medium text-cyan border border-cyan/30 dark:bg-electric/10 dark:font-normal">{tag}</span>)}
                         </div>
                       </m.div>
                     </AnimatePresence>
@@ -743,7 +745,7 @@ function ProjectCard({ project, index, onClick, lang, onAsesoramientosClick, onO
            en toda la fila */}
         <p className="text-sm text-fg-soft leading-relaxed mb-4 line-clamp-3">{project.desc}</p>
         <div className="mt-auto flex flex-wrap gap-2 pt-3 border-t border-white/5">
-          {project.tags.map((tag) => <span key={tag} className="text-[10px] px-2.5 py-1 rounded-full bg-electric/10 text-cyan border border-cyan/20">{tag}</span>)}
+          {project.tags.map((tag) => <span key={tag} className="text-[10px] px-2.5 py-1 rounded-full bg-white/85 font-medium text-cyan border border-cyan/20 dark:bg-electric/10 dark:font-normal">{tag}</span>)}
         </div>
 
         {/* Botón real: la tarjeta entera se abre con el mouse; esto la abre con teclado y lector de pantalla (un
@@ -754,7 +756,7 @@ function ProjectCard({ project, index, onClick, lang, onAsesoramientosClick, onO
             e.stopPropagation();
             onClick();
           }}
-          className="mt-3 self-start rounded text-xs uppercase tracking-wider text-cyan/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
+          className="mt-3 self-start rounded text-xs uppercase tracking-wider text-cyan dark:text-cyan/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
         >
           {project.clickHint ?? (lang === "es" ? "Leer más →" : "Read more →")}
         </button>

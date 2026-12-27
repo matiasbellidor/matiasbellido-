@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Check, Copy } from "lucide-react";
 import Image from "next/image";
 import { useLanguage } from "@/context/copy/portfolio";
+import { subscribeContactReason, type ContactReason } from "@/lib/contact";
 /* Importados (no "/logos/…" como texto): el link lleva una huella del contenido, así un logo nuevo con el mismo
    nombre se ve al toque */
 import gmailLogo from "@/public/logos/gmail.png";
@@ -30,6 +31,8 @@ const PROVIDERS = {
 
 type Provider = keyof typeof PROVIDERS;
 
+const REASONS: ContactReason[] = ["project", "partnership"];
+
 /* Mismos inputs que el modal de Symbiosis. El radio va aparte: rounded-full en los de una línea, rounded-2xl en el
    textarea. */
 const fieldClass =
@@ -40,6 +43,9 @@ export default function ContactForm({ to }: { to: string }) {
   const { t } = useLanguage();
   const f = t.footer.form;
   const [provider, setProvider] = useState<Provider>("gmail");
+  /* Sin motivo elegido el mail sale con el asunto general; la barra del Hero puede dejar uno elegido */
+  const [reason, setReason] = useState<ContactReason | null>(null);
+  useEffect(() => subscribeContactReason(setReason), []);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -64,8 +70,9 @@ export default function ContactForm({ to }: { to: string }) {
     e.preventDefault();
     if (!message.trim()) return;
 
-    const subject = encodeURIComponent(f.subject);
-    const lines = [f.greeting, "", message.trim(), "", `${f.emailLine} ${email.trim()}`];
+    const chosen = reason ? f.reasons[reason] : null;
+    const subject = encodeURIComponent(chosen ? chosen.subject : f.subject);
+    const lines = [f.greeting, "", ...(chosen ? [chosen.intro, ""] : []), message.trim(), "", `${f.emailLine} ${email.trim()}`];
     if (name.trim()) lines.push("", `- ${name.trim()}`);
     const body = encodeURIComponent(lines.join("\n"));
     const url = PROVIDERS[provider].composeUrl(encodeURIComponent(to), subject, body);
@@ -81,6 +88,30 @@ export default function ContactForm({ to }: { to: string }) {
 
   return (
     <form onSubmit={handleSubmit} className="relative glass rounded-2xl p-5 sm:p-8 text-left space-y-5">
+      {/* Motivo: mismas pills que el selector de proveedor, del mismo ancho; apiladas en mobile (los textos son
+         largos). pr: no pisa el botón de copiar de la esquina. */}
+      <div>
+        <p id="contact-reason" className={`${labelClass} pr-8`}>{f.reasonLabel}</p>
+        <div role="radiogroup" aria-labelledby="contact-reason" className="grid grid-cols-1 sm:grid-cols-2 gap-1 p-1 rounded-3xl sm:rounded-full bg-white/5 border border-cyan/20">
+          {REASONS.map((key) => (
+            <label key={key} className="cursor-pointer">
+              <input
+                id={`contact-reason-${key}`}
+                type="radio"
+                name="reason"
+                value={key}
+                checked={reason === key}
+                onChange={() => setReason(key)}
+                className="peer sr-only"
+              />
+              <span className="flex min-h-10 items-center justify-center px-3 py-2 rounded-full text-center text-sm font-semibold leading-tight text-fg-soft hover:text-cyan transition-all peer-checked:bg-cyan/15 peer-checked:text-cyan peer-checked:ring-1 peer-checked:ring-cyan/50 peer-focus-visible:ring-2 peer-focus-visible:ring-cyan/70">
+                {f.reasons[key].label}
+              </span>
+            </label>
+          ))}
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-4">
         <div>
           <label htmlFor="contact-name" className={labelClass}>{f.nameLabel}</label>
@@ -122,7 +153,7 @@ export default function ContactForm({ to }: { to: string }) {
           maxLength={2000}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder={f.messagePlaceholder}
+          placeholder={reason ? f.reasons[reason].placeholder : f.messagePlaceholder}
           className={`${fieldClass} rounded-2xl resize-none block`}
         />
       </div>

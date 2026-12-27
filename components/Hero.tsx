@@ -1,26 +1,19 @@
 "use client";
 
-import Image from "next/image";
-import { useRef, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
-import {
-  m,
-  useMotionValue,
-  useSpring,
-  useMotionTemplate,
-  useReducedMotion,
-} from "framer-motion";
+import dynamic from "next/dynamic";
+import { useCallback, useState, type CSSProperties } from "react";
 import { Sparkles, ArrowDown, MapPin } from "lucide-react";
 import { useLanguage } from "@/context/copy/portfolio";
 
 /* Google Maps de Buenos Aires: el mismo link que tenía la tarjeta de ubicación del pie */
 const MAPS_URL =
   "https://www.google.com/maps/place/Buenos+Aires/@-34.615796,-58.5156997,12z/data=!3m1!4b1!4m6!3m5!1s0x95bcca3b4ef90cbd:0xa0b3812e88e88e87!8m2!3d-34.6036739!4d-58.3821215!16zL20vMDFseTVt";
-import Magnetic, { useHasFinePointer } from "@/components/Magnetic";
-// Importada: el link lleva una huella del contenido (next/image no sirve una versión vieja)
-import profilePhoto from "@/public/projects/Imagenes/profile.webp";
+import Magnetic from "@/components/Magnetic";
+import HeroCard from "@/components/hero/HeroCard";
+import type { Intent } from "@/components/hero/intents";
 
-/* Inclinación máxima de la foto en grados */
-const TILT_MAX = 9;
+/* La barra recién hace falta después de elegir en la tarjeta: baja en su propio archivo y no pesa en la carga */
+const IntentBar = dynamic(() => import("@/components/hero/IntentBar"), { ssr: false });
 
 /* Lo que va entre **dobles asteriscos** en el copy se resalta con el color de acento (los índices impares
    son lo capturado). */
@@ -43,84 +36,22 @@ const delay = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 
 export default function Hero() {
   const { t } = useLanguage();
-  const fine = useHasFinePointer();
-  const reduced = !!useReducedMotion();
-
-  /* Tilt 3D y glare de la foto. */
-  const photoRef = useRef<HTMLDivElement>(null);
-
-  const rotateX = useMotionValue(0);
-  const rotateY = useMotionValue(0);
-  const springRotateX = useSpring(rotateX, { stiffness: 140, damping: 16, mass: 0.4 });
-  const springRotateY = useSpring(rotateY, { stiffness: 140, damping: 16, mass: 0.4 });
-
-  const glareX = useMotionValue(50);
-  const glareY = useMotionValue(35);
-  const glareOpacity = useMotionValue(0);
-  const springGlareOpacity = useSpring(glareOpacity, { stiffness: 150, damping: 22 });
-  const glareBackground = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0.07) 32%, transparent 58%)`;
-
-  const onPhotoMove = (e: ReactMouseEvent<HTMLDivElement>) => {
-    if (!fine || reduced || !photoRef.current) return;
-    const rect = photoRef.current.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width; // 0 → 1
-    const py = (e.clientY - rect.top) / rect.height; // 0 → 1
-    rotateY.set((px - 0.5) * TILT_MAX * 2);
-    rotateX.set((0.5 - py) * TILT_MAX * 2);
-    glareX.set(px * 100);
-    glareY.set(py * 100);
-    glareOpacity.set(1);
-  };
-
-  const onPhotoLeave = () => {
-    rotateX.set(0);
-    rotateY.set(0);
-    glareOpacity.set(0);
-  };
+  /* Camino elegido en el reverso de la tarjeta: decide qué muestra la barra de abajo */
+  const [intent, setIntent] = useState<Intent | null>(null);
+  /* La barra se monta con el primer camino elegido y queda montada, así su salida también anima */
+  const [barLoaded, setBarLoaded] = useState(false);
+  const choose = useCallback((next: Intent) => {
+    setBarLoaded(true);
+    setIntent(next);
+  }, []);
+  const closeIntent = useCallback(() => setIntent(null), []);
 
   return (
     <section id="home" className="relative min-h-screen flex items-center px-5 sm:px-6 md:px-10 lg:px-16 pt-20 pb-16 sm:py-24">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 lg:gap-12 items-center w-full min-w-0">
-        {/* Columna izquierda: foto con tilt 3D + aurora (las redes viven solo en Contacto, al final del sitio). */}
+        {/* Columna izquierda: la tarjeta de la foto, que se da vuelta (components/hero/) */}
         <div className="hero-photo-in relative flex flex-col items-center">
-          {/* Mobile: 260 px de ancho (con 180 px "se achicó mucho"; antes se había bajado para que los botones
-             entraran en la primera pantalla). Gana la foto. */}
-          <div className="relative w-full max-w-[260px] sm:max-w-sm" style={{ perspective: 1100 }}>
-            {/* Aurora animada (reemplaza al glow estático) */}
-            <div className="aurora-wrap" aria-hidden="true">
-              <span className="aurora-blob aurora-blob-1" />
-              <span className="aurora-blob aurora-blob-2" />
-              <span className="aurora-blob aurora-blob-3" />
-            </div>
-
-            {/* Tarjeta de la foto con tilt 3D */}
-            <m.div
-              ref={photoRef}
-              onMouseMove={onPhotoMove}
-              onMouseLeave={onPhotoLeave}
-              style={{ rotateX: springRotateX, rotateY: springRotateY }}
-              className="relative aspect-[4/5] rounded-2xl overflow-hidden glass shadow-glow-lg will-change-transform"
-            >
-              <Image
-                src={profilePhoto}
-                alt="Matías Bellido"
-                fill
-                priority
-                quality={80}
-                /* En mobile la foto mide 260 px; declarar 240 px hace que las pantallas 3x bajen la de 768w y las
-                   2x la de 512w (nítidas igual), en vez de saltar a 1024w. sm+: 384 px reales. */
-                sizes="(max-width: 640px) 240px, 384px"
-                className="object-cover object-top scale-90"
-              />
-
-              {/* Glare de vidrio que sigue al cursor */}
-              <m.div
-                aria-hidden="true"
-                style={{ background: glareBackground, opacity: springGlareOpacity }}
-                className="absolute inset-0 z-10 pointer-events-none"
-              />
-            </m.div>
-          </div>
+          <HeroCard onChoose={choose} />
         </div>
 
         {/* Columna derecha: textos con entrada escalonada. */}
@@ -191,6 +122,8 @@ export default function Hero() {
           </div>
         </div>
       </div>
+
+      {barLoaded && <IntentBar intent={intent} onClose={closeIntent} />}
     </section>
   );
 }

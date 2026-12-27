@@ -5,13 +5,10 @@ import { m, AnimatePresence } from "framer-motion";
 import { Download, X } from "lucide-react";
 import { useLanguage } from "@/context/copy/portfolio";
 import { useModal } from "@/context/ModalContext";
+import { CV_FILES } from "@/lib/contact";
 
-/* Vista previa y descarga del CV en el idioma elegido. Son dos PDF en /public (uno por idioma): para actualizarlos
-   se reemplaza el archivo con el mismo nombre. */
-const CV_FILES = {
-  es: "Matias_Bellido_Data_Analytics_CV.ES.pdf",
-  en: "Matias_Bellido_Data_Analytics_CV.EN.pdf",
-} as const;
+/* Vista previa y descarga del CV en el idioma elegido. Son dos PDF en /public (uno por idioma), listados en
+   lib/contact.ts: para actualizarlos se reemplaza el archivo con el mismo nombre. */
 
 export default function CVModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t, lang } = useLanguage();

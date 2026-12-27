@@ -10,7 +10,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        /* Variables que cambian con el tema (dark: cyan/azul, light: verde). rgb(var / <alpha>) para que funcionen
+        /* Variables que cambian con el tema (dark: cyan/azul, light: dos azules). rgb(var / <alpha>) para que funcionen
            text-cyan/30, bg-electric/10… */
         electric: "rgb(var(--accent-electric) / <alpha-value>)",
         cyan: "rgb(var(--accent-cyan) / <alpha-value>)",
