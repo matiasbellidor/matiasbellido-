@@ -15,30 +15,36 @@ export const viewport: Viewport = {
 };
 
 /* metadataBase: el dominio real del deploy (lib/site.ts); las rutas hijas resuelven canonical y OG contra él.
-   La imagen para compartir sale de app/opengraph-image.tsx. */
+   Vista previa al compartir (WhatsApp, LinkedIn, X): app/opengraph-image.jpg (1200 × 630, liviana para que
+   WhatsApp la muestre grande) con su texto alternativo en opengraph-image.alt.txt; Next la suma a og:image y a
+   twitter:image. Los textos de OG y X van aparte del título de la pestaña. */
+const SHARE_TITLE = "Matías Rodrigo Bellido · Data Analyst";
+const SHARE_DESCRIPTION =
+  "Estudiante de Actuario (FCE-UBA) con foco en Data Analysis e IA aplicada. Founder & Data Analyst de Bellido Asesoramientos desde 2023. Proyectos, experiencia y CV.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
   title: "Matías Bellido — Actuario & Data Analyst",
-  description: "Portfolio profesional de Matías Bellido. Actuario, Data Analyst y emprendedor enfocado en soluciones digitales y gestión estratégica.",
+  description: SHARE_DESCRIPTION,
   icons: {
     icon: "/icon.png",
     shortcut: "/icon.png",
     apple: "/icon.png",
   },
   openGraph: {
-    title: "Matías Bellido — Actuario & Data Analyst",
-    description: "Portfolio profesional de Matías Bellido. Actuario, Data Analyst y emprendedor enfocado en soluciones digitales y gestión estratégica.",
+    title: SHARE_TITLE,
+    description: SHARE_DESCRIPTION,
     url: "/",
-    siteName: "Portfolio Bellido",
+    siteName: "Matías Rodrigo Bellido",
     locale: "es_AR",
     alternateLocale: ["en_US"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Matías Bellido — Actuario & Data Analyst",
-    description: "Portfolio profesional de Matías Bellido.",
+    title: SHARE_TITLE,
+    description: SHARE_DESCRIPTION,
   },
 };
 
