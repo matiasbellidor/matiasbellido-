@@ -30,6 +30,11 @@ const config: Config = {
        can-hover:hover:shadow-glow */
     plugin(({ addVariant }) => {
       addVariant("can-hover", "@media (hover: hover) and (pointer: fine)");
+      /* Reverso de la tarjeta del Hero según el ancho de la tarjeta, no el de la pantalla (contenedor hero-card en
+         HeroCard.tsx). card-lg: la tarjeta grande de 384 px. card-narrow: celulares de 320 px, donde la tarjeta no
+         llega a 320 px. En tablet la tarjeta mide unos 323 px aunque la pantalla sea grande. */
+      addVariant("card-lg", "@container hero-card (min-width: 24rem)");
+      addVariant("card-narrow", "@container hero-card (max-width: 19.99rem)");
     }),
   ],
 };

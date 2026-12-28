@@ -134,15 +134,17 @@ export default function HeroCard({ onChoose }: { onChoose: (intent: Intent) => v
   };
 
   return (
-    /* Mobile: 260 px de ancho (con 180 px "se achicó mucho"); sm+: 384 px. data-no-step: SectionStepper no toma
-       este clic como "ir a la sección siguiente". */
+    /* Celular: 320 px de ancho y 400 de alto (4:5, como en la compu). Con 260 px el reverso no entraba en el 4:5 y
+       estiraba la foto a 260 × 409 ("se ve muy estrecha"). sm+: 384 px. Es el contenedor hero-card: el reverso
+       elige su letra según este ancho (card-lg y card-narrow, en tailwind.config.ts). data-no-step: SectionStepper
+       no toma este clic como "ir a la sección siguiente". */
     <div
       ref={rootRef}
       onPointerMove={onTiltMove}
       onPointerLeave={onTiltLeave}
       onClick={onCardClick}
       data-no-step
-      className="relative w-full max-w-[260px] sm:max-w-sm cursor-pointer"
+      className="relative w-full max-w-[320px] sm:max-w-sm cursor-pointer [container-type:inline-size] [container-name:hero-card]"
       style={{ perspective: 1100 }}
     >
       {/* Aurora animada detrás de la tarjeta */}
@@ -158,14 +160,15 @@ export default function HeroCard({ onChoose }: { onChoose: (intent: Intent) => v
       >
         <div data-flipped={flipped} className={styles.flip}>
           {/* Frente: la foto de siempre. Toda la foto es un botón: un toque en cualquier parte, Enter o Espacio la dan
-             vuelta. self-stretch: en el celular el reverso pide unos 30 px más que el 4:5 y el frente se estira con
-             él, así las dos caras miden lo mismo. */}
+             vuelta. self-start: la foto queda siempre en 4:5 y nunca se estira. El reverso entra en ese alto en
+             todos los anchos medidos; si en una pantalla más angosta pidiera más, la celda crece y queda aire debajo
+             de la foto, sin deformarla. */}
           <button
             ref={frontRef}
             type="button"
             aria-label={c.flipLabel}
             {...inertWhen(flipped)}
-            className={`${styles.face} ${styles.front} relative block aspect-[4/5] w-full self-stretch cursor-pointer rounded-2xl overflow-hidden glass shadow-glow-lg touch-manipulation focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan`}
+            className={`${styles.face} ${styles.front} relative block aspect-[4/5] w-full self-start cursor-pointer rounded-2xl overflow-hidden glass shadow-glow-lg touch-manipulation focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan`}
           >
             <Image
               src={profilePhoto}
@@ -173,9 +176,10 @@ export default function HeroCard({ onChoose }: { onChoose: (intent: Intent) => v
               fill
               priority
               quality={80}
-              /* En mobile la foto mide 260 px; declarar 240 px hace que las pantallas 3x bajen la de 768w y las
-                 2x la de 512w (nítidas igual), en vez de saltar a 1024w. sm+: 384 px reales. */
-              sizes="(max-width: 640px) 240px, 384px"
+              /* En el celular la foto se ve de 288 px (320 con scale-90): las pantallas 2x bajan la de 640w y las 3x
+                 la de 1024w. Con 256 px declarados bajaban 512w y 768w (17 y 36 KB menos) y se veía más blanda.
+                 sm+: 384 px reales. */
+              sizes="(max-width: 640px) 288px, 384px"
               className="object-cover object-top scale-90"
             />
 

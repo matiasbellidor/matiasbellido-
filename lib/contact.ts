@@ -14,15 +14,20 @@ export type ContactReason = "project" | "partnership";
 let pending: ContactReason | null = null;
 const listeners = new Set<(reason: ContactReason) => void>();
 
-/** Deja un motivo elegido en el formulario de Contacto (lo usa la barra que aparece después de la tarjeta) */
+/** Deja un motivo elegido en el formulario de Contacto (lo usa la barra que aparece después de la tarjeta). Si el
+    formulario todavía no está montado, queda guardado hasta que se suscriba. */
 export function preselectContactReason(reason: ContactReason) {
-  pending = reason;
-  listeners.forEach((listener) => listener(reason));
+  if (listeners.size) listeners.forEach((listener) => listener(reason));
+  else pending = reason;
 }
 
-/** El formulario se suscribe al montarse; si el motivo se eligió antes, lo recibe en el acto */
+/** El formulario se suscribe al montarse; si el motivo se eligió antes, lo recibe en el acto y se borra: así, si la
+    persona lo desmarca, no vuelve a aparecer cuando el formulario se monta de nuevo */
 export function subscribeContactReason(listener: (reason: ContactReason) => void) {
-  if (pending) listener(pending);
+  if (pending) {
+    listener(pending);
+    pending = null;
+  }
   listeners.add(listener);
   return () => {
     listeners.delete(listener);

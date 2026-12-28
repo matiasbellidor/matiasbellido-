@@ -88,27 +88,28 @@ export default function ContactForm({ to }: { to: string }) {
 
   return (
     <form onSubmit={handleSubmit} className="relative glass rounded-2xl p-5 sm:p-8 text-left space-y-5">
-      {/* Motivo: mismas pills que el selector de proveedor, del mismo ancho; apiladas en mobile (los textos son
-         largos). pr: no pisa el botón de copiar de la esquina. */}
+      {/* Motivo opcional: dos botones que se prenden y se apagan (aria-pressed). Tocar el elegido lo apaga y el mail
+         vuelve al asunto general; con radios, una vez elegido no se podía desmarcar. Mismas pills que el selector
+         de proveedor, del mismo ancho; apiladas en mobile (los textos son largos). pr: no pisa el botón de copiar de
+         la esquina. */}
       <div>
         <p id="contact-reason" className={`${labelClass} pr-8`}>{f.reasonLabel}</p>
-        <div role="radiogroup" aria-labelledby="contact-reason" className="grid grid-cols-1 sm:grid-cols-2 gap-1 p-1 rounded-3xl sm:rounded-full bg-white/5 border border-cyan/20">
-          {REASONS.map((key) => (
-            <label key={key} className="cursor-pointer">
-              <input
+        <div role="group" aria-labelledby="contact-reason" className="grid grid-cols-1 sm:grid-cols-2 gap-1 p-1 rounded-3xl sm:rounded-full bg-white/5 border border-cyan/20">
+          {REASONS.map((key) => {
+            const on = reason === key;
+            return (
+              <button
+                key={key}
                 id={`contact-reason-${key}`}
-                type="radio"
-                name="reason"
-                value={key}
-                checked={reason === key}
-                onChange={() => setReason(key)}
-                className="peer sr-only"
-              />
-              <span className="flex min-h-10 items-center justify-center px-3 py-2 rounded-full text-center text-sm font-semibold leading-tight text-fg-soft hover:text-cyan transition-all peer-checked:bg-cyan/15 peer-checked:text-cyan peer-checked:ring-1 peer-checked:ring-cyan/50 peer-focus-visible:ring-2 peer-focus-visible:ring-cyan/70">
+                type="button"
+                aria-pressed={on}
+                onClick={() => setReason(on ? null : key)}
+                className={`flex w-full min-h-10 items-center justify-center px-3 py-2 rounded-full text-center text-sm font-semibold leading-tight touch-manipulation transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan/70 ${on ? "bg-cyan/15 text-cyan ring-1 ring-cyan/50" : "text-fg-soft can-hover:hover:text-cyan"}`}
+              >
                 {f.reasons[key].label}
-              </span>
-            </label>
-          ))}
+              </button>
+            );
+          })}
         </div>
       </div>
 
