@@ -477,15 +477,16 @@ export default function Experience() {
         {/* touch-action pan-x pan-y: el navegador decide por la dirección del gesto (con pan-x solo se trababa el
            vertical). overflow-y-hidden + pb-6 -mb-4: la fila no scrollea en vertical mientras las tarjetas entran
            con y: 20. scroll-pl-* = px-*: el snap alinea cada tarjeta con el margen de la sección.
-           Todas las tarjetas miden lo mismo, la más alta: la fila las estira (align-items: stretch, sin JS). Antes
-           era items-start y se igualaban midiendo, porque una tarjeta abierta crecía sola; ya no se abren. */}
+           Desde md todas las tarjetas miden lo mismo, la más alta: la fila las estira (align-items: stretch, sin JS).
+           En el celular (una tarjeta por vez) cada una mide lo que necesita (items-start): estiradas, la de Bellido
+           Asesoramientos, que tiene solo los títulos y "Ver logros", dejaba un hueco grande antes del botón. */}
         {/* Región con foco: se recorre con las flechas del teclado (axe: scrollable-region-focusable) */}
         <div ref={carouselRef}
           data-carousel
           tabIndex={0}
           role="region"
           aria-label={t.experience.experienceTitle}
-          className="flex gap-6 overflow-x-auto overflow-y-hidden snap-x snap-proximity no-scrollbar pb-6 -mb-4 -mx-5 px-5 scroll-pl-5 sm:-mx-6 sm:px-6 sm:scroll-pl-6 md:-mx-16 md:px-16 md:scroll-pl-16"
+          className="flex items-start md:items-stretch gap-6 overflow-x-auto overflow-y-hidden snap-x snap-proximity no-scrollbar pb-6 -mb-4 -mx-5 px-5 scroll-pl-5 sm:-mx-6 sm:px-6 sm:scroll-pl-6 md:-mx-16 md:px-16 md:scroll-pl-16"
           style={{
             touchAction: "pan-x pan-y",
             overscrollBehaviorX: "contain",
