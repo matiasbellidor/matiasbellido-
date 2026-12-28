@@ -6,6 +6,7 @@ import { Download, X } from "lucide-react";
 import { useLanguage } from "@/context/copy/portfolio";
 import { useModal } from "@/context/ModalContext";
 import { CV_FILES } from "@/lib/contact";
+import { useScrollLock } from "@/lib/scrollLock";
 
 /* Vista previa y descarga del CV en el idioma elegido. Son dos PDF en /public (uno por idioma), listados en
    lib/contact.ts: para actualizarlos se reemplaza el archivo con el mismo nombre. */
@@ -18,15 +19,14 @@ export default function CVModal({ open, onClose }: { open: boolean; onClose: () 
 
   /* Oculta el header, bloquea el scroll de fondo y cierra con Esc (mismo comportamiento que los modales de
      Proyectos) */
+  useScrollLock(open);
   useEffect(() => {
     if (!open) return;
     setGlobalModalOpen(true);
-    document.body.style.overflow = "hidden";
     const onEsc = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onEsc);
     return () => {
       setGlobalModalOpen(false);
-      document.body.style.overflow = "";
       window.removeEventListener("keydown", onEsc);
     };
   }, [open, onClose, setGlobalModalOpen]);

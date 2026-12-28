@@ -23,12 +23,22 @@ type ExperienceItem = {
   role: string;
   company: string;
   type: string;
-  desc: string;
+  /** Descripción en un párrafo, en viñetas (bullets, alineadas a la izquierda) o las dos: desc arriba, como frase de
+      apertura, y las viñetas debajo (Arcos Dorados). Una viñeta "Título: texto" va con el título en negrita */
+  desc?: string;
+  bullets?: string[];
   tags: string[];
-  /** Tarjeta agrupada (una empresa, varios puestos, como en LinkedIn): se dibuja como línea de tiempo con estos
-      puestos, del más nuevo al más viejo. type pasa a ser la línea de la empresa (duración · país · modalidad);
-      period, role, desc y tags quedan como resumen de respaldo y no se muestran. */
+  /** Tarjeta agrupada (una empresa, varios puestos, como en LinkedIn): debajo del encabezado (period, role y company,
+      igual que en las demás) va la línea de tiempo con estos puestos, del más nuevo al más viejo. En ellas, period
+      va del puesto más viejo a hoy o al último, role es el puesto principal y type es país · modalidad; desc y tags
+      quedan como respaldo y no se muestran. */
   roles?: ExperienceRole[];
+  /** Agrupada que muestra un resumen de cada puesto adentro y "Ver más" para la vista ampliada (SomeClub). Sin esto,
+      solo los títulos y "Ver logros". */
+  preview?: boolean;
+  /** Muestra el tiempo en la empresa junto al period ("3 años 7 meses"). No se escribe: se calcula del period y suma
+      solo cada mes. Solo en Bellido Asesoramientos: en las demás, el rango alcanza. */
+  showDuration?: boolean;
 };
 
 type ExperienceRole = {
@@ -38,6 +48,9 @@ type ExperienceRole = {
   title: string;
   /** Tipo de empleo y ubicación, ej. "Autónomo · Argentina · En remoto" */
   meta?: string;
+  /** Resumen de una oración, para la tarjeta que muestra los puestos adentro (preview): así se leen todos. El detalle
+      (desc y bullets) queda para la vista ampliada */
+  summary?: string;
   desc?: string;
   bullets?: string[];
   /** Aptitudes (píldoras); si el puesto no tiene, no se dibuja nada */
@@ -51,7 +64,7 @@ type EducationItem = {
   desc: string;
   /** Punteo con un link opcional (botón "Ver Proyecto"): solo los de la UBA lo llevan */
   descBullets?: { text: string; url?: string }[];
-  /** Texto del enlace de la tarjeta; si falta, "Click para leer más →" */
+  /** Texto del botón de la tarjeta, sin flecha (el botón trae la suya); si falta, "Leer más" */
   clickHint?: string;
   longDesc: string;
   /** Secciones "Proyecto Destacado" de la vista ampliada (modal); con url llevan el botón "Ver Proyecto" (las
@@ -132,10 +145,11 @@ type Copy = {
     experienceTitle: string;
     educationTitle: string;
     coursesTitle: string;
-    /** Distintivo de un puesto vigente y botones de "Ver más" de las tarjetas agrupadas (celular) */
+    /** Distintivo de un puesto vigente; botón de las tarjetas agrupadas que abre su vista ampliada ("Ver logros"), y
+        el de la que muestra el detalle adentro cuando no entra ("Ver más") */
     current: string;
     showMore: string;
-    showLess: string;
+    seeMore: string;
     courses: { category: string; items: string[] }[];
     items: ExperienceItem[];
     education: EducationItem[];
@@ -297,15 +311,16 @@ export const translations: Record<Lang, Copy> = {
       educationTitle: "Educación",
       coursesTitle: "Formación Complementaria",
       current: "Actualidad",
-      showMore: "Ver más sobre mí",
-      showLess: "Ver menos",
+      showMore: "Ver logros",
+      seeMore: "Ver más",
       items: [
         {
           period: "Jun 2023 - Actualidad",
           logo: "bellido",
-          role: "Founder",
+          role: "Founder & Data Analyst",
           company: "Bellido Asesoramientos",
-          type: "3 años 7 meses · Argentina · Híbrido",
+          type: "Argentina · Híbrido",
+          showDuration: true,
           desc: "Uso los datos del negocio y de cada persona para decidir.",
           tags: [],
           roles: [
@@ -314,7 +329,15 @@ export const translations: Record<Lang, Copy> = {
               current: true,
               title: "Founder",
               meta: "Autónomo · Argentina · Híbrido",
-              desc: "Fundé Bellido Asesoramientos en 2023 y la dirijo de punta a punta: coaching fitness y clases particulares 1 a 1, con un equipo de profes y entrenadores, un método propio y venta online propia. Más de 70 personas acompañadas...",
+              desc: "Fundé Bellido Asesoramientos en 2023 y la dirijo de punta a punta: coaching fitness y clases particulares 1 a 1, con un equipo de profes y entrenadores, un método propio y venta online propia. Más de 70 personas acompañadas desde entonces.\n\nMi rol, en concreto:",
+              bullets: [
+                "Dirección y equipo: lidero a los profes y entrenadores y asigno cada caso según el perfil de la persona y lo que necesita.",
+                "Oferta y precios: armé la oferta de las dos áreas (packs mensuales, planes semanales y clases sueltas) y diseñé el precio por volumen: en el pack de 20 clases, cada clase sale 29 % menos que la suelta.",
+                "Método: definí el proceso que sigue todo el equipo: diagnóstico inicial, plan a medida en unos 2 días, seguimiento por WhatsApp y ajuste según cómo responde cada persona.",
+                "Ventas: armé el canal propio, con una página por área, carrito, cobro por Mercado Pago y formulario posterior. La primera charla es gratis y funciona como puerta de entrada.",
+                "Gestión con datos: fijo objetivos por persona y reviso cada semana el avance y la adherencia para decidir cuándo ajustar un plan.",
+                "Contenido propio: creo material de estudio gratuito para la UBA (palacios de estudio) que muestra cómo trabajamos antes de que alguien contrate.",
+              ],
             },
             {
               period: "Dic 2025 - Actualidad",
@@ -331,14 +354,24 @@ export const translations: Record<Lang, Copy> = {
               period: "Abr 2024 - Nov 2026",
               title: "Tutor Académico Particular (Matemática & Estadística)",
               meta: "Autónomo · Provincia de Buenos Aires, Argentina · En remoto",
-              desc: "Gestión integral de servicios educativos y coordinación de equipo docente, combinando la enseñanza directa con la administración de recursos humanos...",
+              desc: "Gestión integral de servicios educativos y coordinación de equipo docente, combinando la enseñanza directa con la administración de recursos humanos.",
+              bullets: [
+                "Liderazgo y Gestión de Recursos: Coordinación de un staff de profesionales capacitados para cubrir la demanda en niveles primario, secundario y universitario. Responsable de la captación de clientes y la delegación estratégica de clases para asegurar la cobertura del servicio.",
+                "Dominio Técnico (Clases propias): Enseñanza avanzada de Análisis Matemático, Álgebra Lineal y Estadística Descriptiva (Ciclo Básico Común UBA y Primer Año).",
+                "Comunicación Efectiva: Capacidad para simplificar y traducir conceptos abstractos complejos, adaptando la metodología al ritmo de aprendizaje del alumno.",
+              ],
               tags: ["Docencia", "Oratoria"],
             },
             {
               period: "Jun 2023 - Nov 2026",
               title: "Personal Trainer & Wellness Coach",
               meta: "Profesional independiente · Provincia de Buenos Aires, Argentina · Híbrido",
-              desc: "Gestión integral de cartera de clientes con foco en planificación estratégica y cumplimiento de objetivos a corto/mediano/largo plazo...",
+              desc: "Gestión integral de cartera de clientes con foco en planificación estratégica y cumplimiento de objetivos a corto/mediano/largo plazo.",
+              bullets: [
+                "Planificación basada en datos: Diseño y periodización de mesociclos de entrenamiento, ajustando variables de volumen e intensidad según la respuesta fisiológica y el análisis de progreso.",
+                "Gestión y retención de clientes: Seguimiento personalizado para maximizar la adherencia al plan, logrando consistencia en los resultados a través de comunicación efectiva y feedback continuo.",
+                "Enfoque orientado a resultados: Establecimiento de KPIs físicos claros y monitoreo semanal para garantizar la evolución constante y la satisfacción del cliente.",
+              ],
               tags: ["Planificación estratégica", "Análisis de KPI"],
             },
           ],
@@ -349,15 +382,22 @@ export const translations: Record<Lang, Copy> = {
           role: "Customer Experience",
           company: "Arcos Dorados",
           type: "Jornada parcial - Presencial",
-          desc: "Experiencia laboral intensiva en un entorno corporativo de altos estándares operativos. Ejecución precisa de procesos estandarizados bajo métricas de tiempo y eficiencia, resolución de problemas en momentos de alta demanda y coordinación constante con el staff.",
-          tags: ["Operaciones", "Trabajo en equipo", "Alta presión"],
+          desc: "Experiencia laboral intensiva en un entorno corporativo de altos estándares operativos.",
+          bullets: [
+            "Reputación Digital: Impulso de reseñas en Google y en la app de la marca, contribuyendo a mejorar la calificación del local.",
+            "Gestión Operativa: Ejecución precisa de procesos estandarizados bajo métricas de tiempo y eficiencia.",
+            "Resolución de Problemas: Respuesta a incidencias en momentos de alta demanda, sosteniendo la calidad del servicio.",
+            "Trabajo en Equipo: Coordinación constante con el staff para cumplir objetivos de venta y tiempos de entrega.",
+          ],
+          tags: ["Customer Experience", "Reputación online", "Gestión operativa"],
         },
         {
           period: "Ago 2024 - Dic 2024",
           logo: "someclub",
-          role: "Gerente de desarrollo de negocio",
+          role: "Desarrollo de Negocio & Ventas",
           company: "SomeClub",
-          type: "5 meses · Argentina · Híbrido",
+          type: "Argentina · Híbrido",
+          preview: true,
           desc: "Gestión de CRM, análisis de funnels y estrategia de prospección.",
           tags: [],
           roles: [
@@ -365,6 +405,7 @@ export const translations: Record<Lang, Copy> = {
               period: "Sep 2024 - Dic 2024",
               title: "Gerente de desarrollo de negocio",
               meta: "Jornada completa",
+              summary: "Gestioné el CRM, medí la conversión del funnel para optimizar las campañas de outbound y definí qué leads priorizar según el ICP.",
               bullets: [
                 "Gestión de CRM: administración y actualización de bases de datos de clientes, asegurando la integridad de la información para el seguimiento comercial.",
                 "Análisis de funnels: seguimiento de KPIs de conversión (tasa de respuesta, tasa de agendamiento) para optimizar las campañas de outbound marketing.",
@@ -376,6 +417,7 @@ export const translations: Record<Lang, Copy> = {
               period: "Ago 2024 - Dic 2024",
               title: "Appointment Setter & Closer",
               meta: "Jornada completa",
+              summary: "Prospecté por Instagram, califiqué leads B2B y B2C, agendé reuniones y cerré ventas manejando objeciones.",
               bullets: [
                 "Prospección: inicio de conversaciones con prospectos mediante Instagram.",
                 "Calificación B2B y B2C: detección de puntos de dolor e interés según el perfil de cliente ideal (ICP).",
@@ -391,8 +433,11 @@ export const translations: Record<Lang, Copy> = {
           role: "Consultor Comercial",
           company: "FIAT Argentina",
           type: "Jornada completa - Presencial",
-          desc: "Gestión integral del ciclo de ventas y asesoramiento comercial en el sector automotriz, enfocado en cumplimiento de objetivos mensuales y satisfacción del cliente. Cierre mediante técnicas de negociación consultiva y manejo de objeciones.",
-          tags: ["Negociación", "Sales", "KPIs comerciales"],
+          bullets: [
+            "Gestioné 162 oportunidades en Salesforce, desde el primer contacto hasta el cierre, con una conversión del 11,7 %.",
+            "Asesoré sobre modelos y planes de financiación, con negociación consultiva y manejo de objeciones.",
+          ],
+          tags: ["Salesforce", "Ventas consultivas", "Conversión"],
         },
         {
           period: "Ago 2023 - Dic 2023",
@@ -400,8 +445,10 @@ export const translations: Record<Lang, Copy> = {
           role: "Asistente de Investigación (Pasante)",
           company: "Fundación Apolo",
           type: "Contrato de prácticas - Presencial",
-          desc: "Participación en el programa ACAP del Gobierno de la Ciudad. Colaboración en proyectos de transparencia institucional y políticas públicas: búsqueda y síntesis de fuentes, soporte en organización de documentos y redacción de resúmenes ejecutivos.",
-          tags: ["Investigación", "Políticas públicas", "Research"],
+          bullets: [
+            "Analicé 25 fuentes sobre transparencia y políticas públicas en el programa ACAP (GCBA) y las sinteticé en 4 resúmenes ejecutivos, usados como insumo para la toma de decisiones.",
+          ],
+          tags: ["Investigación", "Políticas públicas", "Síntesis ejecutiva"],
         },
       ],
       education: [
@@ -465,7 +512,7 @@ export const translations: Record<Lang, Copy> = {
             { text: "Habilidades Blandas: Comunicación efectiva y empatía como bases que hoy complemento con la formación técnica." },
           ],
           // La tarjeta ya muestra todo el contenido: el click abre la vista ampliada
-          clickHint: "Ver en pantalla completa →",
+          clickHint: "Ver en pantalla completa",
           longDesc:
             "Formación humanista centrada en el pensamiento crítico y la conciencia social. Voluntariado en TECHO, deportes y actividades de acción social. Desarrollo de habilidades fundamentales que hoy complemento con mi formación técnica en Actuario y Ciencia de Datos.\n\nIniciativa y Ventas:\n• Para costear el viaje de egresados, me encargué de la venta de productos (tortas, rifas).\n• No me limité a vender mi parte; me ofrecí a gestionar y vender los productos de algunos compañeros para asegurar que todos llegaran al objetivo.\n• Fue mi primer contacto real con la venta y el trato con la gente.\n\nVoluntariado y Liderazgo:\n• Participación activa en proyectos sociales (TECHO).\n• Desarrollo de habilidades de trabajo en equipo, adaptabilidad en terreno y gestión de recursos bajo presión.\n\nHabilidades Blandas:\n• Comunicación efectiva y empatía como bases que hoy complemento con la formación técnica.",
         },
@@ -791,15 +838,16 @@ export const translations: Record<Lang, Copy> = {
       educationTitle: "Education",
       coursesTitle: "Complementary Training",
       current: "Current",
-      showMore: "See more about me",
-      showLess: "Show less",
+      showMore: "See achievements",
+      seeMore: "See more",
       items: [
         {
           period: "Jun 2023 - Present",
           logo: "bellido",
-          role: "Founder",
+          role: "Founder & Data Analyst",
           company: "Bellido Asesoramientos",
-          type: "3 yrs 7 mos · Argentina · Hybrid",
+          type: "Argentina · Hybrid",
+          showDuration: true,
           desc: "I use business and individual data to make decisions.",
           tags: [],
           roles: [
@@ -808,7 +856,15 @@ export const translations: Record<Lang, Copy> = {
               current: true,
               title: "Founder",
               meta: "Self-employed · Argentina · Hybrid",
-              desc: "I founded Bellido Asesoramientos in 2023 and run it end to end: fitness coaching and 1-on-1 private classes, with a team of teachers and trainers, my own method and my own online sales. More than 70 people supported...",
+              desc: "I founded Bellido Asesoramientos in 2023 and run it end to end: fitness coaching and 1-on-1 private classes, with a team of teachers and trainers, my own method and my own online sales. More than 70 people supported since then.\n\nMy role, specifically:",
+              bullets: [
+                "Leadership and team: I lead the teachers and trainers and assign each case based on the person's profile and what they need.",
+                "Offer and pricing: I built the offer for both areas (monthly packs, weekly plans and single classes) and designed volume pricing: in the 20-class pack, each class costs 29% less than a single one.",
+                "Method: I defined the process the whole team follows: an initial assessment, a tailored plan in about 2 days, follow-up over WhatsApp and adjustments based on how each person responds.",
+                "Sales: I built our own channel, with a page for each area, a cart, payment through Mercado Pago and a follow-up form. The first chat is free and works as the way in.",
+                "Data-driven management: I set goals for each person and review progress and adherence every week to decide when to adjust a plan.",
+                "Own content: I create free study material for UBA (study palaces) that shows how we work before anyone signs up.",
+              ],
             },
             {
               period: "Dec 2025 - Present",
@@ -825,14 +881,24 @@ export const translations: Record<Lang, Copy> = {
               period: "Apr 2024 - Nov 2026",
               title: "Private Academic Tutor (Math & Statistics)",
               meta: "Self-employed · Buenos Aires Province, Argentina · Remote",
-              desc: "End-to-end management of educational services and teaching team coordination, combining direct teaching with human resources administration...",
+              desc: "End-to-end management of educational services and teaching team coordination, combining direct teaching with human resources administration.",
+              bullets: [
+                "Leadership and Resource Management: Coordination of a staff of trained professionals to cover demand at primary, secondary and university levels. Responsible for client acquisition and the strategic delegation of classes to keep the service covered.",
+                "Technical Expertise (own classes): Advanced teaching of Mathematical Analysis, Linear Algebra and Descriptive Statistics (UBA CBC and First Year).",
+                "Effective Communication: Ability to simplify and translate complex abstract concepts, adapting the method to each student's learning pace.",
+              ],
               tags: ["Teaching", "Public Speaking"],
             },
             {
               period: "Jun 2023 - Nov 2026",
               title: "Personal Trainer & Wellness Coach",
               meta: "Independent professional · Buenos Aires Province, Argentina · Hybrid",
-              desc: "End-to-end client portfolio management focused on strategic planning and achieving short, medium and long-term goals...",
+              desc: "End-to-end client portfolio management focused on strategic planning and achieving short, medium and long-term goals.",
+              bullets: [
+                "Data-driven planning: Design and periodization of training mesocycles, adjusting volume and intensity based on physiological response and progress analysis.",
+                "Client management and retention: Personalized follow-up to maximize adherence to the plan, achieving consistent results through effective communication and continuous feedback.",
+                "Results-oriented approach: Clear physical KPIs and weekly monitoring to ensure steady progress and client satisfaction.",
+              ],
               tags: ["Strategic Planning", "KPI Analysis"],
             },
           ],
@@ -843,15 +909,22 @@ export const translations: Record<Lang, Copy> = {
           role: "Customer Experience",
           company: "Arcos Dorados",
           type: "Part-time - On-site",
-          desc: "Intense work experience in a corporate environment with high operational standards. Precise execution of standardized processes under time and efficiency metrics, problem-solving in high-demand moments, and constant coordination with staff.",
-          tags: ["Operations", "Teamwork", "High Pressure"],
+          desc: "Intensive work experience in a corporate environment with high operational standards.",
+          bullets: [
+            "Digital Reputation: Drove reviews on Google and the brand's app, helping improve the store's rating.",
+            "Operational Management: Precise execution of standardized processes under time and efficiency metrics.",
+            "Problem Solving: Handled incidents during peak demand, maintaining service quality.",
+            "Teamwork: Constant coordination with the staff to meet sales targets and delivery times.",
+          ],
+          tags: ["Customer Experience", "Online Reputation", "Operations"],
         },
         {
           period: "Aug 2024 - Dec 2024",
           logo: "someclub",
-          role: "Business Development Manager",
+          role: "Business Development & Sales",
           company: "SomeClub",
-          type: "5 mos · Argentina · Hybrid",
+          type: "Argentina · Hybrid",
+          preview: true,
           desc: "CRM management, funnel analysis and prospecting strategy.",
           tags: [],
           roles: [
@@ -859,6 +932,7 @@ export const translations: Record<Lang, Copy> = {
               period: "Sep 2024 - Dec 2024",
               title: "Business Development Manager",
               meta: "Full-time",
+              summary: "Managed the CRM, tracked funnel conversion to optimize outbound campaigns and defined which leads to prioritize by ICP.",
               bullets: [
                 "CRM management: administering and updating customer databases, ensuring data integrity for commercial follow-up.",
                 "Funnel analysis: tracking conversion KPIs (response rate, scheduling rate) to optimize outbound marketing campaigns.",
@@ -870,6 +944,7 @@ export const translations: Record<Lang, Copy> = {
               period: "Aug 2024 - Dec 2024",
               title: "Appointment Setter & Closer",
               meta: "Full-time",
+              summary: "Prospected on Instagram, qualified B2B and B2C leads, booked meetings and closed sales, handling objections.",
               bullets: [
                 "Prospecting: starting conversations with prospects through Instagram.",
                 "B2B and B2C qualification: detecting pain points and interests based on the ideal customer profile (ICP).",
@@ -885,8 +960,11 @@ export const translations: Record<Lang, Copy> = {
           role: "Sales Consultant",
           company: "FIAT Argentina",
           type: "Full-time - On-site",
-          desc: "End-to-end management of the sales cycle and commercial advisory in the automotive sector, focused on monthly target achievement and customer satisfaction. Closing through consultative negotiation techniques and objection handling.",
-          tags: ["Negotiation", "Sales", "Sales KPIs"],
+          bullets: [
+            "Managed 162 opportunities in Salesforce, from first contact to closing, with an 11.7% conversion rate.",
+            "Advised clients on car models and financing plans through consultative selling and objection handling.",
+          ],
+          tags: ["Salesforce", "Consultative Sales", "Conversion"],
         },
         {
           period: "Aug 2023 - Dec 2023",
@@ -894,8 +972,10 @@ export const translations: Record<Lang, Copy> = {
           role: "Research Assistant (Intern)",
           company: "Fundación Apolo",
           type: "Internship - On-site",
-          desc: "Participation in the ACAP program of the City Government. Collaboration on institutional transparency and public policy projects: source research and synthesis, document organization support, and executive summary writing.",
-          tags: ["Research", "Public Policy", "Analysis"],
+          bullets: [
+            "Analyzed 25 sources on transparency and public policy for the ACAP program (Buenos Aires City Government) and synthesized them into 4 executive summaries used to support decision-making.",
+          ],
+          tags: ["Research", "Public Policy", "Executive Synthesis"],
         },
       ],
       education: [
@@ -958,7 +1038,7 @@ export const translations: Record<Lang, Copy> = {
             { text: "Volunteering and Leadership: Active participation in social projects (TECHO), developing adaptability, teamwork, and resource management under pressure." },
             { text: "Soft Skills: Effective communication and empathy as foundations that I now complement with technical training." },
           ],
-          clickHint: "View full screen →",
+          clickHint: "View full screen",
           longDesc:
             "Humanist education centered on critical thinking and social awareness. Volunteering at TECHO, sports, and social action activities. Development of foundational skills that I now complement with my technical training in Actuarial Science and Data Science.\n\nInitiative and Sales:\n• To pay for the senior class trip, I took charge of selling products (cakes, raffles).\n• I didn't limit myself to selling my own share; I offered to manage and sell my classmates' products to ensure everyone reached the goal.\n• It was my first real contact with sales and dealing with people.\n\nVolunteering and Leadership:\n• Active participation in social projects (TECHO).\n• Development of teamwork skills, field adaptability, and resource management under pressure.\n\nSoft Skills:\n• Effective communication and empathy as foundations that I now complement with technical training.",
         },

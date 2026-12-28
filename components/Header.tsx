@@ -50,6 +50,8 @@ export default function Header() {
       document.documentElement.classList.remove("dark");
       localStorage.setItem("theme", "light");
     }
+    // Las barras del navegador siguen al tema (el meta lo crea el script del <head>, app/layout.tsx)
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", newDark ? "#050a1c" : "#e2e7ed");
   };
 
   // Scroll spy: la sección activa es la que tiene el centro más cerca del centro de la pantalla. Las posiciones se

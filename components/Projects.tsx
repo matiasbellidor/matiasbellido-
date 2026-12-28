@@ -26,9 +26,12 @@ import importsCover from "@/public/projects/Imagenes/Imports.webp";
 import bellidoIcon from "@/app/icon.png";
 import Section from "./Section";
 import AsesoramientoAnimation from "./AsesoramientoAnimation";
+import ReadMoreButton from "./ReadMoreButton";
 import { useHasFinePointer } from "./Magnetic";
 import { useLanguage } from "@/context/copy/portfolio";
 import { useModal } from "@/context/ModalContext";
+import { useScrollLock } from "@/lib/scrollLock";
+import { useModalFocus } from "@/lib/modalFocus";
 
 const BUDGENTS_PROPOSAL_URL = "/projects/Imagenes/Budgents.pdf";
 const NUTRIOPS_PROPOSAL_URL = "/projects/Imagenes/NutriOps.pdf";
@@ -45,6 +48,13 @@ const AGROCOW_GITHUB_URL = "https://github.com/Goat-Builders/agrocow";
 const AGROCOW_LANDING_URL = "https://agrocow.vercel.app/#1";
 const PICANTE_HACKA_GITHUB_URL = "https://github.com/matiasbellidor/picante-hacka";
 const PICANTE_HACKA_LINKEDIN_URL = "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539781582811979776/";
+
+/* "Propuesta" simple, sin brillo: el de la tarjeta y el de la vista ampliada (al lado del idioma). La única propuesta
+   que brilla es la de Bellido Asesoramientos (AsesoramientosProposalButton). Tema claro: vidrio oscuro neutro con
+   texto blanco (7:1 aun sobre una portada blanca), sin azul: si estas también eran azules, apagaban a esa. El alto
+   (py) lo pone cada lugar. */
+const PROPOSAL_SIMPLE =
+  "flex items-center gap-1.5 px-3 rounded-full bg-black/65 text-white border border-white/25 dark:bg-electric/20 dark:text-cyan dark:border-cyan/40 backdrop-blur-sm text-xs can-hover:hover:bg-black/80 dark:can-hover:hover:bg-electric/40 transition-colors duration-200 touch-manipulation focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan";
 
 // Tarjetas del modal "Mis Asesoramientos"
 const SERVICE_CARD =
@@ -141,11 +151,8 @@ function ProposalButton({ projectId, url, lang, onAsesoramientosClick, onOptions
 
   if (isAsesoramientos) return <AsesoramientosProposalButton label={label} onClick={handleClick} />;
 
-  /* Tema claro: vidrio oscuro neutro con texto blanco (7:1 aun sobre una portada blanca), sin azul. La única propuesta
-     azul es la de Bellido Asesoramientos: si estas también lo eran, la apagaban. */
   return (
-    <button onClick={handleClick}
-      className="absolute top-3 right-3 z-30 flex items-center gap-1.5 px-3 py-2 rounded-full bg-black/65 text-white border border-white/25 dark:bg-electric/20 dark:text-cyan dark:border-cyan/40 backdrop-blur-sm text-xs can-hover:hover:bg-black/80 dark:can-hover:hover:bg-electric/40 transition-colors duration-200 touch-manipulation">
+    <button onClick={handleClick} className={`absolute top-3 right-3 z-30 py-2 ${PROPOSAL_SIMPLE}`}>
       <FileText className="relative w-3.5 h-3.5" />
       <span className="relative">{label}</span>
       <ExternalLink className="relative w-3 h-3" />
@@ -155,8 +162,9 @@ function ProposalButton({ projectId, url, lang, onAsesoramientosClick, onOptions
 
 /* La única propuesta destacada: relleno sólido (texto blanco 4,8:1 en oscuro y 5,2:1 en claro), brillo y halo cada
    ~4 s que corren solo con el botón en pantalla y nunca con "reducir movimiento". Flecha y no link externo: abre
-   un modal. */
-function AsesoramientosProposalButton({ label, onClick }: { label: string; onClick: (e: React.MouseEvent) => void }) {
+   un modal. Va en la tarjeta (arriba a la derecha) y en la vista ampliada (wrapperClassName "relative" y tall: el
+   mismo alto que el botón de idioma). */
+function AsesoramientosProposalButton({ label, onClick, wrapperClassName = "absolute top-3 right-3 z-30", tall = false }: { label: string; onClick: (e: React.MouseEvent) => void; wrapperClassName?: string; tall?: boolean }) {
   const ref = useRef<HTMLButtonElement>(null);
   const inView = useInView(ref);
   const reduced = !!useReducedMotion();
@@ -169,7 +177,7 @@ function AsesoramientosProposalButton({ label, onClick }: { label: string; onCli
   useEffect(() => setMounted(true), []);
   const shimmer = mounted && !reduced;
   return (
-      <div className="absolute top-3 right-3 z-30">
+      <div className={wrapperClassName}>
         {shimmer && (
           <m.span
             aria-hidden="true"
@@ -184,7 +192,7 @@ function AsesoramientosProposalButton({ label, onClick }: { label: string; onCli
           whileTap={fine ? { scale: 0.97 } : undefined}
           transition={{ duration: 0.2, ease: "easeOut" }}
           // transition-all animaría también el transform que maneja Framer
-          className="relative overflow-hidden flex items-center gap-1.5 pl-3 pr-3.5 py-2 rounded-full bg-electric text-white text-xs font-semibold border border-white/25 shadow-[0_6px_20px_-6px_rgb(var(--accent-electric)/0.9)] can-hover:hover:shadow-glow can-hover:hover:brightness-110 transition-[box-shadow,filter] duration-200 touch-manipulation">
+          className={`relative overflow-hidden flex items-center gap-1.5 pl-3 pr-3.5 ${tall ? "py-2.5" : "py-2"} rounded-full bg-electric text-white text-xs font-semibold border border-white/25 shadow-[0_6px_20px_-6px_rgb(var(--accent-electric)/0.9)] can-hover:hover:shadow-glow can-hover:hover:brightness-110 transition-[box-shadow,filter] duration-200 touch-manipulation focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan`}>
           {shimmer && (
             <m.span
               aria-hidden="true"
@@ -210,6 +218,7 @@ export default function Projects() {
   /** Proyecto con el modal de opciones de "Propuesta" abierto */
   const [optionsFor, setOptionsFor] = useState<string | null>(null);
   const optionsCloseRef = useRef<HTMLButtonElement>(null);
+  const expandedCloseRef = useRef<HTMLButtonElement>(null);
   const [clicked, setClicked] = useState(false);
   const [email, setEmail] = useState("");
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -281,31 +290,35 @@ export default function Projects() {
     setGlobalModalOpen(expandedId !== null || emailModalOpen || canvaModalOpen || optionsFor !== null);
   }, [expandedId, emailModalOpen, canvaModalOpen, optionsFor, setGlobalModalOpen]);
 
+  /* Escape cierra solo la ventana de arriba: "Propuesta" de la vista ampliada abre las opciones o "Mis
+     Asesoramientos" encima, y cerrarlas no tiene que cerrar también el proyecto */
+  const overlayOnTop = useRef(false);
+  useEffect(() => {
+    overlayOnTop.current = optionsFor !== null || canvaModalOpen || emailModalOpen;
+  });
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { setExpandedId(null); setEmailModalOpen(false); setCanvaModalOpen(false); setOptionsFor(null); }
+      if (e.key !== "Escape") return;
+      if (overlayOnTop.current) { setEmailModalOpen(false); setCanvaModalOpen(false); setOptionsFor(null); }
+      else setExpandedId(null);
     };
     window.addEventListener("keydown", handleEsc);
     return () => window.removeEventListener("keydown", handleEsc);
   }, []);
 
-  useEffect(() => {
-    if (expandedId || emailModalOpen || canvaModalOpen || optionsFor) document.body.style.overflow = "hidden";
-    else document.body.style.overflow = "";
-    return () => { document.body.style.overflow = ""; };
-  }, [expandedId, emailModalOpen, canvaModalOpen, optionsFor]);
+  /* Al ir a otra página desde "Mis Asesoramientos" se cierra todo: si quedaba abierta la vista ampliada de abajo,
+     el Header seguía oculto (el estado de los modales vive en el layout) */
+  const leaveForPage = () => {
+    setCanvaModalOpen(false);
+    setExpandedId(null);
+  };
 
-  /* Modal de opciones: el foco va al botón de cerrar al abrir y vuelve a "Propuesta" al cerrar (teclado y lectores
-     de pantalla) */
-  useEffect(() => {
-    if (!optionsFor) return;
-    const opener = document.activeElement as HTMLElement | null;
-    const frame = requestAnimationFrame(() => optionsCloseRef.current?.focus());
-    return () => {
-      cancelAnimationFrame(frame);
-      opener?.focus?.();
-    };
-  }, [optionsFor]);
+  useScrollLock(Boolean(expandedId || emailModalOpen || canvaModalOpen || optionsFor));
+
+  /* Foco de la vista de un proyecto y del modal de opciones: al abrir va a "Cerrar" y al cerrar vuelve al botón que
+     la abrió ("Leer más", "Propuesta"), sin mover la página */
+  useModalFocus(Boolean(expandedId), expandedCloseRef);
+  useModalFocus(Boolean(optionsFor), optionsCloseRef);
 
   const handleLockClick = async () => {
     setClicked(true);
@@ -324,6 +337,17 @@ export default function Projects() {
 
   const handleModalLangToggle = () => setLang(lang === "es" ? "en" : "es");
   const expandedProject = allProjects.find((p) => p.id === expandedId);
+  /** Qué hace "Propuesta" en la vista ampliada: la misma lógica que ProposalButton en la tarjeta */
+  const expandedProposal: "services" | "options" | "link" | null = !expandedProject
+    ? null
+    : expandedProject.id === "asesoramientos"
+      ? "services"
+      : proposalOptions[expandedProject.id]
+        ? "options"
+        : expandedProject.proposalUrl
+          ? "link"
+          : null;
+  const proposalLabel = lang === "es" ? "Propuesta" : "Proposal";
 
   /* Celda de la fila (flex: todas las tarjetas de una fila quedan del mismo alto). data-step-row: parada de la
      navegación con flechas (SectionStepper) */
@@ -425,16 +449,35 @@ export default function Projects() {
               <m.div initial={{ opacity: 0, scale: 0.92, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.92, y: 20 }} transition={{ duration: 0.35 }}
                 className="relative modal-surface rounded-3xl overflow-hidden w-full max-w-5xl max-h-[95vh] md:max-h-[90vh] flex flex-col pointer-events-auto">
                 <div className="absolute top-3 right-3 md:top-4 md:right-4 z-50 flex items-center gap-2">
+                  {/* "Propuesta" de este proyecto, al lado del idioma, igual que el de la tarjeta: simple, salvo el de
+                     Bellido Asesoramientos, el único que brilla. Lleva al mismo lugar: link directo en otra pestaña,
+                     opciones para elegir el material o "Mis Asesoramientos" (esas dos se abren encima de esta). */}
+                  {expandedProposal === "services" ? (
+                    <AsesoramientosProposalButton label={proposalLabel} onClick={() => setCanvaModalOpen(true)} wrapperClassName="relative" tall />
+                  ) : expandedProposal === "link" ? (
+                    <a href={expandedProject.proposalUrl} target="_blank" rel="noopener noreferrer" className={`py-2.5 ${PROPOSAL_SIMPLE}`}>
+                      <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{proposalLabel}</span>
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                      <span className="sr-only">{lang === "es" ? "(se abre en otra pestaña)" : "(opens in a new tab)"}</span>
+                    </a>
+                  ) : expandedProposal === "options" ? (
+                    <button type="button" aria-haspopup="dialog" onClick={() => setOptionsFor(expandedProject.id)} className={`py-2.5 ${PROPOSAL_SIMPLE}`}>
+                      <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{proposalLabel}</span>
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                    </button>
+                  ) : null}
                   <button onClick={handleModalLangToggle} className="flex items-center gap-1.5 px-3 py-2.5 rounded-full glass hover:bg-cyan/20 transition-all touch-manipulation">
                     <Languages className="w-4 h-4 text-cyan" />
                     <span className="text-xs uppercase text-fg">{lang}</span>
                   </button>
-                  <button onClick={() => setExpandedId(null)} aria-label={lang === "es" ? "Cerrar" : "Close"} className="p-2.5 rounded-full glass hover:bg-cyan/20 transition-all touch-manipulation">
+                  <button ref={expandedCloseRef} onClick={() => setExpandedId(null)} aria-label={lang === "es" ? "Cerrar" : "Close"} className="p-2.5 rounded-full glass hover:bg-cyan/20 transition-all touch-manipulation">
                     <X className="w-5 h-5 text-fg" aria-hidden="true" />
                   </button>
                 </div>
                 {/* Enfocable: sin links adentro, es la única forma de bajar con el teclado */}
-                <div tabIndex={0} aria-label={expandedProject.title} className="overflow-y-auto focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cyan">
+                <div tabIndex={0} aria-label={expandedProject.title} className="overflow-y-auto overscroll-contain focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cyan">
 
                   <div className="relative w-full aspect-video max-h-[70vh] overflow-hidden flex items-center justify-center" style={{ background: expandedProject.imageBg ?? "#000000" }}>
                     <Image src={expandedProject.image} alt={expandedProject.title} fill quality={90} sizes="(max-width: 1024px) 100vw, 1024px" className="object-contain" priority />
@@ -477,7 +520,7 @@ export default function Projects() {
       <AnimatePresence>
         {emailModalOpen && (
           <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setEmailModalOpen(false)} className="fixed inset-0 z-[70] flex items-center justify-center p-6 bg-black/80 backdrop-blur-sm">
-            <m.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 20 }} transition={{ type: "spring", duration: 0.5 }} onClick={(e) => e.stopPropagation()} className="relative modal-surface rounded-2xl p-6 md:p-8 max-w-md w-full max-h-[calc(100dvh-2rem)] overflow-y-auto shadow-glow-lg">
+            <m.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 20 }} transition={{ type: "spring", duration: 0.5 }} onClick={(e) => e.stopPropagation()} className="relative modal-surface rounded-2xl p-6 md:p-8 max-w-md w-full max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain shadow-glow-lg">
               <button onClick={() => setEmailModalOpen(false)} aria-label={lang === "es" ? "Cerrar" : "Close"} className="absolute top-4 right-4 p-2 rounded-full hover:bg-white/10 transition-colors"><X className="w-5 h-5 text-fg-soft" aria-hidden="true" /></button>
               <div className="flex justify-center mb-4"><Lock className="w-12 h-12 text-cyan" strokeWidth={1.5} /></div>
               <h3 className="font-display text-2xl md:text-3xl font-bold text-center mb-2 text-cyan">{t.projects.modal.title}</h3>
@@ -497,7 +540,7 @@ export default function Projects() {
         {canvaModalOpen && (
           <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setCanvaModalOpen(false)} className="fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm">
             <m.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 20 }} transition={{ type: "spring", duration: 0.5 }} onClick={(e) => e.stopPropagation()}
-              className="relative modal-surface rounded-2xl p-4 sm:p-8 max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-glow-lg">
+              className="relative modal-surface rounded-2xl p-4 sm:p-8 max-w-2xl w-full max-h-[92vh] overflow-y-auto overscroll-contain shadow-glow-lg">
               <button onClick={() => setCanvaModalOpen(false)} aria-label={lang === "es" ? "Cerrar" : "Close"} className="absolute top-4 right-4 p-2 rounded-full hover:bg-white/10 transition-colors"><X className="w-5 h-5 text-fg-soft" /></button>
               {/* modal-surface (opaco): el vidrio quedaba gris en tema claro y el texto no se leía. px-10: no choca
                  con la X */}
@@ -506,7 +549,7 @@ export default function Projects() {
                  de AgroCow (logo, título, descripción y flecha). <a> y no <Link>: es un HTML estático (ver Footer) */}
               <a
                 href={ASESORAMIENTOS_HUB_PAGE}
-                onClick={() => setCanvaModalOpen(false)}
+                onClick={leaveForPage}
                 className="group mb-3 flex min-h-[68px] items-center gap-3.5 rounded-2xl border border-cyan/20 bg-cyan/[0.04] px-3.5 py-3 text-left transition-[transform,background-color,border-color,box-shadow] duration-200 ease-out can-hover:hover:-translate-y-0.5 can-hover:hover:border-cyan/50 can-hover:hover:bg-cyan/[0.08] can-hover:hover:shadow-glow active:scale-[0.98] motion-reduce:transform-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan touch-manipulation sm:mb-4"
               >
                 <Image src={bellidoIcon} alt="" width={88} height={88} className="h-11 w-11 shrink-0 rounded-full shadow-[0_2px_8px_rgb(0_0_0/0.3)]" />
@@ -521,7 +564,7 @@ export default function Projects() {
               {/* En el celular la franja de la animación (.service-band) se achica para que entren las dos tarjetas */}
               <div className="grid gap-3 sm:gap-4 sm:grid-cols-2">
                 {/* Cierra el modal al navegar: si no, quedan el scroll trabado y el Header oculto */}
-                <Link href={ASESORAMIENTOS_FITNESS_PAGE} onClick={() => setCanvaModalOpen(false)} className={SERVICE_CARD}>
+                <Link href={ASESORAMIENTOS_FITNESS_PAGE} onClick={leaveForPage} className={SERVICE_CARD}>
                   <div aria-hidden="true" className="service-band relative overflow-hidden bg-[#05070D] bg-[radial-gradient(circle_at_50%_55%,rgb(34_211_238/0.14),transparent_65%)]">
                     <AsesoramientoAnimation variant="fitness" className="absolute inset-0 h-full w-full" />
                   </div>
@@ -534,7 +577,7 @@ export default function Projects() {
                     </span>
                   </div>
                 </Link>
-                <Link href={ASESORAMIENTOS_EDUCATION_PAGE} onClick={() => setCanvaModalOpen(false)} className={SERVICE_CARD}>
+                <Link href={ASESORAMIENTOS_EDUCATION_PAGE} onClick={leaveForPage} className={SERVICE_CARD}>
                   <div aria-hidden="true" className="service-band relative overflow-hidden bg-[#05070D] bg-[radial-gradient(circle_at_50%_55%,rgb(34_211_238/0.14),transparent_65%)]">
                     <AsesoramientoAnimation variant="educativo" className="absolute inset-0 h-full w-full" />
                   </div>
@@ -566,7 +609,7 @@ export default function Projects() {
               exit={{ scale: 0.9, y: 20 }}
               transition={{ type: "spring", duration: 0.5 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative modal-surface rounded-2xl p-6 md:p-8 max-w-md w-full max-h-[calc(100dvh-2rem)] overflow-y-auto shadow-glow-lg"
+              className="relative modal-surface rounded-2xl p-6 md:p-8 max-w-md w-full max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain shadow-glow-lg"
             >
               <button ref={optionsCloseRef} onClick={() => setOptionsFor(null)} aria-label={lang === "es" ? "Cerrar" : "Close"} className="absolute top-4 right-4 p-2 rounded-full hover:bg-white/10 transition-colors touch-manipulation"><X className="w-5 h-5 text-fg-soft" aria-hidden="true" /></button>
               <h3 id="proposal-options-title" className="font-display text-2xl md:text-3xl font-bold text-center mb-2 px-8 text-cyan">{optionsProject.title}</h3>
@@ -749,17 +792,16 @@ function ProjectCard({ project, index, onClick, lang, onAsesoramientosClick, onO
         </div>
 
         {/* Botón real: la tarjeta entera se abre con el mouse; esto la abre con teclado y lector de pantalla (un
-           role="button" en la tarjeta anidaría los botones de Propuesta) */}
-        <button
-          type="button"
+           role="button" en la tarjeta anidaría los botones de Propuesta). Con brillo y flecha en un círculo, para
+           que se vea que abre la vista ampliada. */}
+        <ReadMoreButton
+          className="mt-4"
+          label={project.clickHint ?? (lang === "es" ? "Leer más" : "Read more")}
           onClick={(e) => {
             e.stopPropagation();
             onClick();
           }}
-          className="mt-3 self-start rounded text-xs uppercase tracking-wider text-cyan dark:text-cyan/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
-        >
-          {project.clickHint ?? (lang === "es" ? "Leer más →" : "Read more →")}
-        </button>
+        />
       </div>
     </m.article>
   );
