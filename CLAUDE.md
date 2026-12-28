@@ -16,6 +16,7 @@ Para cualquier cambio en `/fitness` (textos, planes, fotos, diseño, secciones) 
 - `npm run dev` (puerto 3000). No corras `npm run build` ni otro `next dev` con ese servidor vivo: pisan `.next` y lo rompen.
 - `npx tsc --noEmit`: el build ignora los errores de TypeScript (`next.config.js`), así que hay que correrlo a mano.
 - `node scripts/fitness-photos.mjs`: regenera las copias `-hd` de las fotos de `/fitness`.
+- `python scripts/pdf-pages.py` (necesita `pypdfium2` y `pillow`): cada vez que cambia o se suma un PDF del visor (propuestas, presentaciones, CV), regenera sus páginas como imágenes en `public/paginas-pdf/` y `lib/pdfPages.ts`. En el celular el visor muestra esas imágenes, porque el PDF embebido no se puede leer ahí.
 
 ## Convenciones
 - Todo el copy vive en `context/copy/`, un archivo por parte del sitio (`portfolio` es la home; `fitness`, `educativo`, `hub`, `founderLock`), bloques `es` y `en`, con voseo. Si cambiás uno, cambiá el otro. Van separados para que cada página baje solo sus textos: un componente importa `useLanguage` del archivo de su página. `context/LanguageContext.tsx` solo guarda el idioma elegido.

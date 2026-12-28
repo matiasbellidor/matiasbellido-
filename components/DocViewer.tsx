@@ -7,6 +7,7 @@ import { ArrowUpRight, Download, X } from "lucide-react";
 import githubLogo from "@/public/logos/github.png";
 import { useModalFocus } from "@/lib/modalFocus";
 import { useFreezeBehind } from "@/lib/freezeBehind";
+import PdfPreview from "@/components/PdfPreview";
 
 /* Vista previa de los materiales de un proyecto sin salir del portfolio, como el CV: un PDF (propuesta,
    presentación) con su botón de descarga, o el README de un repo de GitHub (app/api/readme) con «Ver repo completo».
@@ -132,7 +133,7 @@ function usePdfStatus(src: string | null): Status {
   return state.src === src ? state.status : "loading";
 }
 
-/* PDF embebido, como el CV */
+/* PDF: el visor del navegador en la compu y las páginas como imágenes en el celular (PdfPreview), como el CV */
 function PdfBody({ doc, es, status }: { doc: Extract<ViewerDoc, { kind: "pdf" }>; es: boolean; status: Status }) {
   if (status === "missing") {
     return (
@@ -142,22 +143,8 @@ function PdfBody({ doc, es, status }: { doc: Extract<ViewerDoc, { kind: "pdf" }>
       />
     );
   }
-  return (
-    <>
-      {status === "ready" ? (
-        <iframe
-          src={`${doc.src}#view=FitH`}
-          title={es ? `Vista previa: ${doc.title}` : `Preview: ${doc.title}`}
-          className="block w-full flex-1 bg-white"
-        />
-      ) : (
-        <Loading es={es} />
-      )}
-      <p className="text-center text-xs text-fg-muted px-4 py-2.5 border-t border-cyan/10">
-        {es ? "¿No ves la vista previa? Usá el botón de descarga." : "Can't see the preview? Use the download button."}
-      </p>
-    </>
-  );
+  if (status !== "ready") return <Loading es={es} />;
+  return <PdfPreview src={doc.src} title={es ? `Vista previa: ${doc.title}` : `Preview: ${doc.title}`} es={es} />;
 }
 
 /* README con el mismo contenido que en GitHub. Si GitHub no responde, queda «Ver repo completo» arriba. */

@@ -8,6 +8,7 @@ import { useModal } from "@/context/ModalContext";
 import { CV_FILES } from "@/lib/contact";
 import { useScrollLock } from "@/lib/scrollLock";
 import { useFreezeBehind } from "@/lib/freezeBehind";
+import PdfPreview from "@/components/PdfPreview";
 
 /* Vista previa y descarga del CV. Son dos PDF en /public (uno por idioma), listados en lib/contact.ts: para
    actualizarlos se reemplaza el archivo con el mismo nombre. Abre en el idioma de la página y el que lo mira puede
@@ -127,22 +128,18 @@ export default function CVModal({ open, onClose }: { open: boolean; onClose: () 
                 </button>
               </div>
 
-              {/* Vista previa. Algunos navegadores mobile no muestran PDFs embebidos: para esos queda el botón de
-                 descarga. */}
-              <iframe
-                src={`${CV_PATH}#view=FitH`}
+              {/* Vista previa: el visor del navegador en la compu y las páginas como imágenes en el celular. key: al
+                 cambiar de idioma vuelve arriba. */}
+              <PdfPreview
+                key={CV_PATH}
+                src={CV_PATH}
                 title={
                   lang === "es"
                     ? `Vista previa del CV de Matías Bellido en ${cvLang === "es" ? "español" : "inglés"}`
                     : `Matías Bellido's resume preview in ${cvLang === "es" ? "Spanish" : "English"}`
                 }
-                className="block w-full flex-1 bg-white"
+                es={lang === "es"}
               />
-              <p className="text-center text-xs text-fg-muted px-4 py-2.5 border-t border-cyan/10">
-                {lang === "es"
-                  ? "¿No ves la vista previa? Usá el botón de descarga."
-                  : "Can't see the preview? Use the download button."}
-              </p>
             </m.div>
           </div>
         </>
