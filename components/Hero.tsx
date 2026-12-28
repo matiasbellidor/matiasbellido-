@@ -11,6 +11,10 @@ const MAPS_URL =
 import Magnetic from "@/components/Magnetic";
 import HeroCard from "@/components/hero/HeroCard";
 import type { Intent } from "@/components/hero/intents";
+import { preselectContactReason, type ContactReason } from "@/lib/contact";
+
+/* Motivo de Contacto que deja elegido cada camino de la tarjeta. "Solo curioseando" no toca el formulario. */
+const INTENT_REASON: Record<Intent, ContactReason | null> = { recruiter: "job", project: "project", browsing: null };
 
 /* La barra recién hace falta después de elegir en la tarjeta: baja en su propio archivo y no pesa en la carga */
 const IntentBar = dynamic(() => import("@/components/hero/IntentBar"), { ssr: false });
@@ -43,6 +47,9 @@ export default function Hero() {
   const choose = useCallback((next: Intent) => {
     setBarLoaded(true);
     setIntent(next);
+    /* El camino deja elegido el motivo que le corresponde en Contacto; ahí se puede desmarcar */
+    const reason = INTENT_REASON[next];
+    if (reason) preselectContactReason(reason);
   }, []);
   const closeIntent = useCallback(() => setIntent(null), []);
 

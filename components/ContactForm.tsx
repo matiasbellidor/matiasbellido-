@@ -31,7 +31,7 @@ const PROVIDERS = {
 
 type Provider = keyof typeof PROVIDERS;
 
-const REASONS: ContactReason[] = ["project", "partnership"];
+const REASONS: ContactReason[] = ["job", "project", "partnership"];
 
 /* Mismos inputs que el modal de Symbiosis. El radio va aparte: rounded-full en los de una línea, rounded-2xl en el
    textarea. */
@@ -88,13 +88,15 @@ export default function ContactForm({ to }: { to: string }) {
 
   return (
     <form onSubmit={handleSubmit} className="relative glass rounded-2xl p-5 sm:p-8 text-left space-y-5">
-      {/* Motivo opcional: dos botones que se prenden y se apagan (aria-pressed). Tocar el elegido lo apaga y el mail
-         vuelve al asunto general; con radios, una vez elegido no se podía desmarcar. Mismas pills que el selector
-         de proveedor, del mismo ancho; apiladas en mobile (los textos son largos). pr: no pisa el botón de copiar de
-         la esquina. */}
+      {/* Motivo opcional: píldoras que se prenden y se apagan (aria-pressed). Tocar la elegida la apaga y el mail
+         vuelve al asunto general. Cada una con su borde fino, del ancho de su texto: como texto suelto dentro de una
+         sola pill no se notaba que eran botones. La elegida se rellena con el acento. La tarjeta del Hero deja una
+         elegida ("Soy reclutador" → job, "Quiero ayuda en un proyecto" → project). 36 px de alto, y el ::after suma
+         4 px arriba y abajo para el dedo (44 px). En celulares de 320 px, 13 px de letra: con 14 se partían en dos
+         renglones. pr: no pisa el botón de copiar de la esquina. */}
       <div>
         <p id="contact-reason" className={`${labelClass} pr-8`}>{f.reasonLabel}</p>
-        <div role="group" aria-labelledby="contact-reason" className="grid grid-cols-1 sm:grid-cols-2 gap-1 p-1 rounded-3xl sm:rounded-full bg-white/5 border border-cyan/20">
+        <div role="group" aria-labelledby="contact-reason" className="flex flex-wrap gap-2">
           {REASONS.map((key) => {
             const on = reason === key;
             return (
@@ -104,7 +106,7 @@ export default function ContactForm({ to }: { to: string }) {
                 type="button"
                 aria-pressed={on}
                 onClick={() => setReason(on ? null : key)}
-                className={`flex w-full min-h-10 items-center justify-center px-3 py-2 rounded-full text-center text-sm font-semibold leading-tight touch-manipulation transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan/70 ${on ? "bg-cyan/15 text-cyan ring-1 ring-cyan/50" : "text-fg-soft can-hover:hover:text-cyan"}`}
+                className={`relative inline-flex min-h-9 max-w-full items-center rounded-full border px-3.5 min-[360px]:px-4 py-1.5 text-left text-[13px] min-[360px]:text-sm font-medium leading-snug touch-manipulation transition-[background-color,border-color,color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan/70 after:absolute after:inset-x-0 after:-inset-y-1 after:content-[''] ${on ? "border-cyan/50 bg-cyan/15 text-cyan" : "border-cyan/20 text-fg-soft can-hover:hover:border-cyan/45 can-hover:hover:text-fg"}`}
               >
                 {f.reasons[key].label}
               </button>

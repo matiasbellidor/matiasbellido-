@@ -199,7 +199,7 @@ type Copy = {
       emailLine: string;
       /** Motivo opcional: si se elige, el mail sale con su asunto, su primera línea y su placeholder */
       reasonLabel: string;
-      reasons: Record<"project" | "partnership", { label: string; subject: string; intro: string; placeholder: string }>;
+      reasons: Record<"job" | "project" | "partnership", { label: string; subject: string; intro: string; placeholder: string }>;
     };
   };
 };
@@ -679,6 +679,12 @@ export const translations: Record<Lang, Copy> = {
         emailLine: "Mi email:",
         reasonLabel: "Motivo (opcional)",
         reasons: {
+          job: {
+            label: "Tengo una propuesta laboral",
+            subject: "Portfolio · Propuesta laboral",
+            intro: "Te escribo por una propuesta laboral.",
+            placeholder: "Contame el puesto, la empresa, la modalidad (remota, presencial o híbrida) y cómo sigue el proceso.",
+          },
           project: {
             label: "Necesito ayuda con un proyecto",
             subject: "Portfolio · Ayuda con un proyecto",
@@ -1155,6 +1161,12 @@ export const translations: Record<Lang, Copy> = {
         emailLine: "My email:",
         reasonLabel: "Reason (optional)",
         reasons: {
+          job: {
+            label: "I have a job opportunity",
+            subject: "Portfolio · Job opportunity",
+            intro: "I'm reaching out about a job opportunity.",
+            placeholder: "Tell me about the role, the company, the work model (remote, on-site or hybrid) and the next steps.",
+          },
           project: {
             label: "I need help with a project",
             subject: "Portfolio · Help with a project",

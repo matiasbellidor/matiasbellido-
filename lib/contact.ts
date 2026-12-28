@@ -8,8 +8,9 @@ export const CV_FILES = {
   en: "Matias_Bellido_Data_Analytics_CV.EN.pdf",
 } as const;
 
-/* Motivo del formulario de Contacto. Cada uno arma su propio asunto y su propio comienzo del mail. */
-export type ContactReason = "project" | "partnership";
+/* Motivo del formulario de Contacto. Cada uno arma su propio asunto y su propio comienzo del mail. job: el camino
+   "Soy reclutador" de la tarjeta del Hero; project: "Quiero ayuda en un proyecto". */
+export type ContactReason = "job" | "project" | "partnership";
 
 let pending: ContactReason | null = null;
 const listeners = new Set<(reason: ContactReason) => void>();
