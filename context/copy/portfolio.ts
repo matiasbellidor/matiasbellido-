@@ -12,6 +12,9 @@ type ProjectItem = {
   /** Chip debajo del título, con el mismo estilo que `role` (ej. la hackathon donde se hizo) */
   badge?: string;
   desc: string;
+  /** La tarjeta muestra entero el primer párrafo de desc, sin cortarlo en 3 líneas; el resto se lee con «Leer más».
+      Para descripciones con párrafos (la primera frase cuenta el proyecto) en tarjetas que quedaban con aire. */
+  fullIntro?: boolean;
   tags: string[];
 };
 
@@ -433,8 +436,9 @@ export const translations: Record<Lang, Copy> = {
           role: "Consultor Comercial",
           company: "FIAT Argentina",
           type: "Jornada completa - Presencial",
+          desc: "Rol comercial de punta a punta, combinando asesoramiento financiero al cliente con seguimiento de cada oportunidad en CRM.",
           bullets: [
-            "Gestioné 162 oportunidades en Salesforce, desde el primer contacto hasta el cierre, con una conversión del 11,7 %.",
+            "Gestioné 162 oportunidades en Salesforce, desde el primer contacto hasta el cierre, con una conversión del 16,8 %.",
             "Asesoré sobre modelos y planes de financiación, con negociación consultiva y manejo de objeciones.",
           ],
           tags: ["Salesforce", "Ventas consultivas", "Conversión"],
@@ -442,9 +446,10 @@ export const translations: Record<Lang, Copy> = {
         {
           period: "Ago 2023 - Dic 2023",
           logo: "apolo",
-          role: "Asistente de Investigación (Pasante)",
+          role: "Asistente de Investigación",
           company: "Fundación Apolo",
           type: "Contrato de prácticas - Presencial",
+          desc: "Research para decisiones públicas: evalué qué evidencia era sólida y la traduje en conclusiones claras y accionables.",
           bullets: [
             "Analicé 25 fuentes sobre transparencia y políticas públicas en el programa ACAP (GCBA) y las sinteticé en 4 resúmenes ejecutivos, usados como insumo para la toma de decisiones.",
           ],
@@ -581,7 +586,9 @@ export const translations: Record<Lang, Copy> = {
         date: "Dic 2026",
         category: "Hackathon · Seguridad Web",
         badge: "Picanthon",
-        title: "Picante Hacka",
+        // El nombre del repo y de la portada es "Picante Hacka"; el título cuenta qué es y qué hace
+        title: "Tienda “Anti-Hackers”",
+        fullIntro: true,
         desc: "En Picanthon, el hackathon de seguridad web de Picante, armé con mi equipo una tienda online en Flask con 10 funciones de ecommerce y la atacamos nosotros mismos antes que lo hiciera cualquier otro.\n\nEl portero\n• Un proxy vigila cada visita y, ante señales claras de ataque (inyección SQL, XSS, rutas trampa como /.env, escaneos automatizados), la desvía a una copia idéntica de la tienda con datos inventados.\n• La copia queda como evidencia: clientes, pedidos y reseñas falsos, nunca la base real.\n\nLas defensas\n• Cobertura del Top 10 de OWASP: control de acceso por dueño de sesión, cookies firmadas, consultas parametrizadas, cabeceras de seguridad, límite de intentos de login y verificación de firma en el webhook de pago.\n• 356 tests automatizados, más un script que verifica el despliegue en producción.",
         tags: ["Python", "Flask", "SQLite", "OWASP Top 10"],
       },
@@ -692,10 +699,10 @@ export const translations: Record<Lang, Copy> = {
       contactNote: "Todos mis canales de contacto",
       contactLabels: { email: "Correo electrónico", cv: "Curriculum Vitae" },
       notice: {
-        label: "Otra forma de contactarme",
-        title: "¿Preferís LinkedIn?",
-        text: "También podés contactarme por este medio.",
-        cta: "Ir a LinkedIn",
+        label: "Otra vía de contacto",
+        title: "Contacto por LinkedIn",
+        text: "Si lo preferís, también estoy disponible por esta vía para consultas y propuestas profesionales.",
+        cta: "Ver perfil",
         close: "Cerrar aviso",
       },
       // Secciones de /bellido-asesoramientos (página estática): "Áreas" = #features, "Historia" = #solutions
@@ -960,8 +967,9 @@ export const translations: Record<Lang, Copy> = {
           role: "Sales Consultant",
           company: "FIAT Argentina",
           type: "Full-time - On-site",
+          desc: "End-to-end sales role, combining financial advice for customers with tracking every opportunity in the CRM.",
           bullets: [
-            "Managed 162 opportunities in Salesforce, from first contact to closing, with an 11.7% conversion rate.",
+            "Managed 162 opportunities in Salesforce, from first contact to closing, with a 16.8% conversion rate.",
             "Advised clients on car models and financing plans through consultative selling and objection handling.",
           ],
           tags: ["Salesforce", "Consultative Sales", "Conversion"],
@@ -969,9 +977,10 @@ export const translations: Record<Lang, Copy> = {
         {
           period: "Aug 2023 - Dec 2023",
           logo: "apolo",
-          role: "Research Assistant (Intern)",
+          role: "Research Assistant",
           company: "Fundación Apolo",
           type: "Internship - On-site",
+          desc: "Research for public decision-making: I assessed which evidence was solid and turned it into clear, actionable conclusions.",
           bullets: [
             "Analyzed 25 sources on transparency and public policy for the ACAP program (Buenos Aires City Government) and synthesized them into 4 executive summaries used to support decision-making.",
           ],
@@ -1103,7 +1112,8 @@ export const translations: Record<Lang, Copy> = {
         date: "Dec 2026",
         category: "Hackathon · Web Security",
         badge: "Picanthon",
-        title: "Picante Hacka",
+        title: "“Anti-Hacker” Store",
+        fullIntro: true,
         desc: "At Picanthon, Picante's web security hackathon, I built an online store in Flask with 10 e-commerce features with my team, and we attacked it ourselves before anyone else could.\n\nThe gatekeeper\n• A proxy watches every visit and, on clear signs of an attack (SQL injection, XSS, trap paths like /.env, automated scans), diverts it to an identical copy of the store seeded with fake data.\n• The copy stays as evidence: fake customers, orders, and reviews, never the real database.\n\nThe defenses\n• OWASP Top 10 coverage: session-owner access control, signed cookies, parameterized queries, security headers, login rate limiting, and signature verification on the payment webhook.\n• 356 automated tests, plus a script that checks the production deployment.",
         tags: ["Python", "Flask", "SQLite", "OWASP Top 10"],
       },
@@ -1210,9 +1220,9 @@ export const translations: Record<Lang, Copy> = {
       contactLabels: { email: "Email", cv: "Curriculum Vitae" },
       notice: {
         label: "Another way to reach me",
-        title: "Prefer LinkedIn?",
-        text: "You can also contact me through this channel.",
-        cta: "Go to LinkedIn",
+        title: "Contact via LinkedIn",
+        text: "If you prefer, I am also available here for professional inquiries and proposals.",
+        cta: "View profile",
         close: "Close notice",
       },
       brand: { title: "Bellido Asesoramientos", home: "Home", areas: "Areas", story: "Story", contact: "Contact", fitness: "Fitness", education: "Education" },

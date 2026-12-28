@@ -263,7 +263,7 @@ export default function Projects() {
   // Proyectos con más de un material: "Propuesta" abre un modal para elegir
   const proposalOptions: Record<string, { title: string; options: ProposalOption[] }> = {
     picantehacka: {
-      title: "Picante Hacka",
+      title: t.projects.picantehacka.title,
       options: [
         { href: PICANTE_HACKA_GITHUB_URL, label: lang === "es" ? "Repositorio en GitHub" : "GitHub repository", sub: lang === "es" ? "Código y documentación" : "Code and documentation", logo: githubLogo },
         { href: PICANTE_HACKA_LINKEDIN_URL, label: lang === "es" ? "Publicación en LinkedIn" : "LinkedIn post", sub: lang === "es" ? "Anuncio del equipo" : "Team announcement", logo: linkedinLogo },
@@ -648,6 +648,7 @@ type ProjectCardProps = {
     role?: string;
     badge?: string;
     desc: string;
+    fullIntro?: boolean;
     tags: string[];
     proposalUrl: string;
     imageBg?: string;
@@ -785,8 +786,12 @@ function ProjectCard({ project, index, onClick, lang, onAsesoramientosClick, onO
           </div>
         )}
         {/* Sin flex-1: estirada con la fila mostraba texto debajo de los "…". mt-auto en los tags los alinea abajo
-           en toda la fila */}
-        <p className="text-sm text-fg-soft leading-relaxed mb-4 line-clamp-3">{project.desc}</p>
+           en toda la fila. fullIntro: el primer párrafo entero desde xl, donde entra en el alto de la fila (medido en
+           1280 y 1440 px); más angosto sigue en 3 líneas, porque entero estiraba la fila y dejaba aire en las demás
+           (en el carrusel del celular, 60 px en todas). El resto queda para «Leer más». */}
+        <p className={`text-sm text-fg-soft leading-relaxed mb-4 line-clamp-3 ${project.fullIntro ? "xl:line-clamp-none" : ""}`}>
+          {project.fullIntro ? project.desc.split("\n\n")[0] : project.desc}
+        </p>
         <div className="mt-auto flex flex-wrap gap-2 pt-3 border-t border-white/5">
           {project.tags.map((tag) => <span key={tag} className="text-[10px] px-2.5 py-1 rounded-full bg-white/85 font-medium text-cyan border border-cyan/20 dark:bg-electric/10 dark:font-normal">{tag}</span>)}
         </div>

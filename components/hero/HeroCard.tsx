@@ -156,7 +156,7 @@ export default function HeroCard({ onChoose }: { onChoose: (intent: Intent) => v
 
       <m.div
         style={{ rotateX: springRotateX, rotateY: springRotateY, transformStyle: "preserve-3d" }}
-        className="relative will-change-transform"
+        className="pointer-events-none relative will-change-transform"
       >
         <div data-flipped={flipped} className={styles.flip}>
           {/* Frente: la foto de siempre. Toda la foto es un botón: un toque en cualquier parte, Enter o Espacio la dan

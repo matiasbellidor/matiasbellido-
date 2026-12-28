@@ -18,9 +18,9 @@ export const viewport: Viewport = {
    Vista previa al compartir (WhatsApp, LinkedIn, X): app/opengraph-image.jpg (1200 × 630, liviana para que
    WhatsApp la muestre grande) con su texto alternativo en opengraph-image.alt.txt; Next la suma a og:image y a
    twitter:image. Los textos de OG y X van aparte del título de la pestaña. */
-const SHARE_TITLE = "Matías Rodrigo Bellido · Data Analyst";
+const SHARE_TITLE = "Matías Rodrigo Bellido · Actuario & Data Analyst";
 const SHARE_DESCRIPTION =
-  "Estudiante de Actuario (FCE-UBA) con foco en Data Analysis e IA aplicada. Founder & Data Analyst de Bellido Asesoramientos desde 2023. Proyectos, experiencia y CV.";
+  "Convierto datos complejos en decisiones claras. Analizo con rigor actuarial y automatizo procesos críticos con IA para que empresas y personas ahorren tiempo y costos.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -4,6 +4,11 @@
   display: grid;
   transform-style: preserve-3d;
   transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+  /* Solo la cara visible recibe el mouse. Esta capa y la de la inclinación están en el mismo plano 3D que las caras
+     y Chrome, al buscar qué hay bajo el cursor, a veces elegía esta capa en vez de la cara: la cara perdía el :hover
+     de .glass y su brillo se prendía y apagaba al pasar por los botones. Los eventos de las caras igual suben al
+     contenedor (inclinación, clic para girar). */
+  pointer-events: none;
 }
 
 .flip[data-flipped="true"] {
@@ -12,6 +17,7 @@
 
 .face {
   grid-area: 1 / 1;
+  pointer-events: auto;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   /* Safari ignora backface-visibility en caras con backdrop-filter (.glass): la cara que se va pasa a opacity 0

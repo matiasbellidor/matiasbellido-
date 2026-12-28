@@ -71,7 +71,7 @@ export default function HeroCardBack({
           <button type="button" onClick={() => onChoose("project")} className={`${choice} border border-cyan/40 bg-cyan/10 font-semibold text-cyan can-hover:hover:bg-cyan/20`}>
             {c.project}
           </button>
-          <button type="button" onClick={() => onChoose("browsing")} className={`${choice} font-medium text-fg-soft can-hover:hover:bg-cyan/10 can-hover:hover:text-fg`}>
+          <button type="button" onClick={() => onChoose("browsing")} className={`${choice} border border-cyan/25 font-medium text-fg-soft can-hover:hover:bg-cyan/10 can-hover:hover:text-fg`}>
             {c.browsing}
           </button>
         </div>
