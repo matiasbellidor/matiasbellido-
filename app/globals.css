@@ -257,6 +257,157 @@ button:active {
   }
 }
 
+/* README de GitHub adentro del portfolio (components/DocViewer.tsx). El HTML viene de GitHub (app/api/readme), así
+   que se estiliza por etiqueta, con los colores del tema. */
+.readme {
+  color: var(--fg-soft);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.readme > :first-child,
+.readme > .markdown-heading:first-child > :first-child {
+  margin-top: 0;
+}
+.readme h1,
+.readme h2,
+.readme h3,
+.readme h4 {
+  color: var(--fg);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 2rem 0 0.75rem;
+}
+.readme h1 {
+  font-size: 1.75rem;
+}
+.readme h2 {
+  font-size: 1.3rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgb(var(--accent-cyan) / 0.15);
+}
+.readme h3 {
+  font-size: 1.1rem;
+}
+.readme h4 {
+  font-size: 1rem;
+}
+.readme p,
+.readme ul,
+.readme ol,
+.readme blockquote,
+.readme pre,
+.readme table,
+.readme details {
+  margin: 0 0 1rem;
+}
+.readme ul,
+.readme ol {
+  padding-left: 1.4rem;
+}
+.readme ul {
+  list-style: disc;
+}
+.readme ol {
+  list-style: decimal;
+}
+.readme li + li {
+  margin-top: 0.3rem;
+}
+.readme li > ul,
+.readme li > ol {
+  margin: 0.3rem 0 0;
+}
+.readme strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+.readme a {
+  color: rgb(var(--accent-cyan));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: rgb(var(--accent-cyan) / 0.4);
+}
+.readme code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  padding: 0.1em 0.35em;
+  border-radius: 0.35rem;
+  background: rgb(var(--accent-cyan) / 0.08);
+}
+.readme pre {
+  overflow-x: auto;
+  padding: 0.9rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(var(--accent-cyan) / 0.12);
+  background: rgb(var(--accent-cyan) / 0.05);
+  line-height: 1.5;
+}
+.readme pre code {
+  padding: 0;
+  background: none;
+  font-size: 0.82rem;
+}
+.readme blockquote {
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 3px solid rgb(var(--accent-cyan) / 0.35);
+}
+.readme img {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+.readme hr {
+  margin: 1.75rem 0;
+  border: 0;
+  border-top: 1px solid rgb(var(--accent-cyan) / 0.15);
+}
+.readme markdown-accessiblity-table {
+  display: block;
+  overflow-x: auto;
+  margin: 0 0 1rem;
+}
+.readme table {
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+/* En las tablas las palabras no se cortan por la mitad ("Component-es"): solo las rutas y nombres de código, que
+   son los que harían la tabla más ancha que el visor. Si aun así no entra, la tabla se desliza (arriba). */
+.readme th,
+.readme td {
+  overflow-wrap: break-word;
+}
+.readme th code,
+.readme td code {
+  overflow-wrap: anywhere;
+}
+.readme th,
+.readme td {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid rgb(var(--accent-cyan) / 0.15);
+  text-align: left;
+  vertical-align: top;
+}
+.readme th {
+  color: var(--fg);
+  font-weight: 600;
+  background: rgb(var(--accent-cyan) / 0.06);
+}
+.readme svg.octicon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  vertical-align: -0.125em;
+}
+.readme summary {
+  cursor: pointer;
+  color: var(--fg);
+  font-weight: 600;
+}
+
 /* Overlay detrás del modal: oscuro en dark, gris translúcido en
    light (para no tapar con negro puro sobre fondo claro). */
 .modal-overlay {

@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, type CSSProperties } from "react";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { m, AnimatePresence, useAnimation, useInView, useReducedMotion, type MotionProps } from "framer-motion";
-import { Lock, X, Mail, Languages, Code2, Briefcase, ExternalLink, FileText, Crown, ArrowRight, ArrowUpRight, Rocket, ChevronDown } from "lucide-react";
+import { Lock, X, Mail, Languages, Code2, Briefcase, FileText, Crown, ArrowRight, ArrowUpRight, Rocket, ChevronDown } from "lucide-react";
 /* Imágenes importadas (no la ruta como texto): el link lleva una huella del contenido y next/image nunca sirve una
    versión vieja de su caché */
 import githubLogo from "@/public/logos/github.png";
@@ -27,6 +27,7 @@ import bellidoIcon from "@/app/icon.png";
 import Section from "./Section";
 import AsesoramientoAnimation from "./AsesoramientoAnimation";
 import ReadMoreButton from "./ReadMoreButton";
+import DocViewer, { type ViewerDoc } from "./DocViewer";
 import { useHasFinePointer } from "./Magnetic";
 import { useLanguage } from "@/context/copy/portfolio";
 import { useModal } from "@/context/ModalContext";
@@ -35,10 +36,10 @@ import { useModalFocus } from "@/lib/modalFocus";
 import { useAlignRows } from "@/lib/alignRows";
 
 const BUDGENTS_PROPOSAL_URL = "/projects/Imagenes/Budgents.pdf";
-const NUTRIOPS_PROPOSAL_URL = "/projects/Imagenes/NutriOps.pdf";
+const NUTRIOPS_PROPOSAL_URL = "/projects/Imagenes/NutriOps - Propuesta.pdf";
 const ONEIRIC_PROPOSAL_URL = "/projects/Imagenes/OneiricAi.pdf";
 const IMPORTS_PROPOSAL_URL = "/projects/Imagenes/Importaciones.pdf";
-const ZIRA_GITHUB_URL = "https://github.com/felipebridge/aleph-hackathon";
+const ZIRA_GITHUB_URL = "https://github.com/Goat-Builders/zira";
 const ASESORAMIENTOS_FITNESS_PAGE = "/fitness";
 const ASESORAMIENTOS_EDUCATION_PAGE = "/educativo";
 /** Página principal de Bellido Asesoramientos (quiénes somos, método y servicios) */
@@ -57,6 +58,10 @@ const PICANTE_HACKA_LINKEDIN_URL = "https://www.linkedin.com/feed/update/urn:li:
 const PROPOSAL_SIMPLE =
   "flex items-center gap-1.5 px-3 rounded-full bg-black/65 text-white border border-white/25 dark:bg-electric/20 dark:text-cyan dark:border-cyan/40 backdrop-blur-sm text-xs can-hover:hover:bg-black/80 dark:can-hover:hover:bg-electric/40 transition-colors duration-200 touch-manipulation focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan";
 
+// Cada material del modal de opciones de "Propuesta"
+const OPTION_ROW =
+  "group flex min-h-[68px] items-center gap-3.5 rounded-2xl border border-cyan/20 bg-cyan/[0.04] px-3.5 py-3 transition-[transform,background-color,border-color,box-shadow] duration-200 ease-out can-hover:hover:-translate-y-0.5 can-hover:hover:border-cyan/50 can-hover:hover:bg-cyan/[0.08] can-hover:hover:shadow-glow active:scale-[0.98] motion-reduce:transform-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan touch-manipulation";
+
 // Tarjetas del modal "Mis Asesoramientos"
 const SERVICE_CARD =
   "group flex flex-col overflow-hidden rounded-2xl border border-cyan/30 bg-cyan/[0.05] text-center transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-cyan/70 hover:shadow-glow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan";
@@ -66,34 +71,42 @@ const SERVICE_CTA =
 type ProjectMeta = {
   id: string;
   image: StaticImageData;
-  proposalUrl: string;
+  /** Qué abre «Propuesta» adentro del portfolio (DocViewer): una clave de `docs` en Projects. Sin esto y sin
+      opciones (proposalOptions), la tarjeta no lleva «Propuesta». */
+  proposalDoc?: DocKey;
   /** Color medido del borde de la imagen (promedio del 2 % de cada lado; un degradé si cambia de arriba a abajo):
       rellena las bandas de object-contain y de la vista ampliada. Se vuelve a medir si cambia la imagen. */
   imageBg?: string;
   comingSoon?: boolean;
 };
 
-/** Opción del modal de "Propuesta" en los proyectos con más de un material */
-type ProposalOption = { href: string; label: string; sub: string; logo: StaticImageData };
+/** Materiales que se ven adentro del portfolio (DocViewer), en vez de abrir otra pestaña */
+type DocKey = "oneiric" | "budgents" | "nutriops" | "imports" | "nexstockProposal" | "nexstockSlides" | "zira" | "picantehacka";
+
+/** Opción del modal de "Propuesta" en los proyectos con más de un material: un material que se ve adentro (doc) o un
+    link que sí sale del sitio (href, como la publicación de LinkedIn) */
+type ProposalOption = { label: string; sub: string; logo: StaticImageData } & ({ doc: DocKey; href?: never } | { href: string; doc?: never });
 
 // El orden de cada arreglo es el de la página (sus textos están en context/copy/portfolio.ts)
 const digitalProjectsMeta: ProjectMeta[] = [
-  { id: "picantehacka", image: picanteHackaCover, proposalUrl: "", imageBg: "#07080b" },
-  { id: "agrocow", image: agrocowCover, proposalUrl: "", imageBg: "#17201d" },
-  { id: "zira", image: ziraCover, proposalUrl: ZIRA_GITHUB_URL, imageBg: "#020203" },
-  { id: "nexstock", image: nexstockCover, proposalUrl: "", imageBg: "#f6f8f8" },
+  { id: "picantehacka", image: picanteHackaCover, imageBg: "#07080b" },
+  { id: "agrocow", image: agrocowCover, imageBg: "#17201d" },
+  // Matías (2026-12-28): ZIRA abre directo el README del repo, con «Ver repo completo». AgroCow no: su README
+  // adentro del visor se veía mal, así que sigue con sus dos links afuera (landing y repo)
+  { id: "zira", image: ziraCover, proposalDoc: "zira", imageBg: "#020203" },
+  { id: "nexstock", image: nexstockCover, imageBg: "#f6f8f8" },
   // Pedido de Matías (2026-12-18): Budgents entre los primeros 6 por importancia; oneiric se queda arriba
   // ("los colores quedan mejor" en esta fila) y nutriops pasa al desplegable "Ver más proyectos"
-  { id: "oneiric", image: oneiricCover, proposalUrl: ONEIRIC_PROPOSAL_URL, imageBg: "#05091a" },
-  { id: "budgents", image: budgentsCover, proposalUrl: BUDGENTS_PROPOSAL_URL, imageBg: "linear-gradient(#212327, #0d0e12)" },
-  { id: "nutriops", image: nutriopsCover, proposalUrl: NUTRIOPS_PROPOSAL_URL, imageBg: "#edebe9" },
+  { id: "oneiric", image: oneiricCover, proposalDoc: "oneiric", imageBg: "#05091a" },
+  { id: "budgents", image: budgentsCover, proposalDoc: "budgents", imageBg: "linear-gradient(#212327, #0d0e12)" },
+  { id: "nutriops", image: nutriopsCover, proposalDoc: "nutriops", imageBg: "#edebe9" },
   // Desenfocada desde el archivo: un blur de CSS había que repintarlo en cada cuadro de la entrada
-  { id: "symbiosis", image: symbiosisCover, proposalUrl: "", comingSoon: true, imageBg: "linear-gradient(#161b20, #020305)" },
+  { id: "symbiosis", image: symbiosisCover, comingSoon: true, imageBg: "linear-gradient(#161b20, #020305)" },
 ];
 
 const businessProjectsMeta: ProjectMeta[] = [
-  { id: "asesoramientos", image: asesoramientosCover, proposalUrl: "" },
-  { id: "imports", image: importsCover, proposalUrl: IMPORTS_PROPOSAL_URL, imageBg: "#272a2c" },
+  { id: "asesoramientos", image: asesoramientosCover },
+  { id: "imports", image: importsCover, proposalDoc: "imports", imageBg: "#272a2c" },
 ];
 
 // Logos con fondo propio: van enteros (object-contain) sobre su imageBg
@@ -136,27 +149,25 @@ function RichDescription({ text }: { text: string }) {
   );
 }
 
-/* Con onOptionsClick, "Propuesta" abre el modal para elegir material; si no, abre su link directo */
-function ProposalButton({ projectId, url, lang, onAsesoramientosClick, onOptionsClick }: { projectId: string; url: string; lang: string; onAsesoramientosClick: () => void; onOptionsClick?: () => void }) {
+/* "Propuesta" de la tarjeta: abre una ventana adentro del portfolio (el material, las opciones o "Mis
+   Asesoramientos"); ninguna saca del sitio, así que no lleva la flecha de link externo */
+function ProposalButton({ projectId, lang, onAsesoramientosClick, onProposalClick }: { projectId: string; lang: string; onAsesoramientosClick: () => void; onProposalClick?: () => void }) {
   const label = lang === "es" ? "Propuesta" : "Proposal";
   const isAsesoramientos = projectId === "asesoramientos";
-  const hasUrl = isAsesoramientos || !!onOptionsClick || url !== "";
-  if (!hasUrl) return null;
+  if (!isAsesoramientos && !onProposalClick) return null;
 
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (isAsesoramientos) onAsesoramientosClick();
-    else if (onOptionsClick) onOptionsClick();
-    else window.open(url, "_blank");
+    else onProposalClick?.();
   };
 
   if (isAsesoramientos) return <AsesoramientosProposalButton label={label} onClick={handleClick} />;
 
   return (
-    <button onClick={handleClick} className={`absolute top-3 right-3 z-30 py-2 ${PROPOSAL_SIMPLE}`}>
-      <FileText className="relative w-3.5 h-3.5" />
+    <button type="button" aria-haspopup="dialog" onClick={handleClick} className={`absolute top-3 right-3 z-30 py-2 ${PROPOSAL_SIMPLE}`}>
+      <FileText className="relative w-3.5 h-3.5" aria-hidden="true" />
       <span className="relative">{label}</span>
-      <ExternalLink className="relative w-3 h-3" />
     </button>
   );
 }
@@ -164,10 +175,13 @@ function ProposalButton({ projectId, url, lang, onAsesoramientosClick, onOptions
 /* La única propuesta destacada: relleno sólido (texto blanco 4,8:1 en oscuro y 5,2:1 en claro), brillo y halo cada
    ~4 s que corren solo con el botón en pantalla y nunca con "reducir movimiento". Flecha y no link externo: abre
    un modal. Va en la tarjeta (arriba a la derecha) y en la vista ampliada (wrapperClassName "relative" y tall: el
-   mismo alto que el botón de idioma). */
-function AsesoramientosProposalButton({ label, onClick, wrapperClassName = "absolute top-3 right-3 z-30", tall = false }: { label: string; onClick: (e: React.MouseEvent) => void; wrapperClassName?: string; tall?: boolean }) {
+   mismo alto que el botón de idioma; inModal). El de la tarjeta se frena mientras una ventana lo tapa: es un bucle
+   de Framer Motion que corre en el hilo principal y, debajo del fondo difuminado, obligaba a redibujarlo entero en
+   cada cuadro (el zoom del visor de PDF se trababa). */
+function AsesoramientosProposalButton({ label, onClick, wrapperClassName = "absolute top-3 right-3 z-30", tall = false, inModal = false }: { label: string; onClick: (e: React.MouseEvent) => void; wrapperClassName?: string; tall?: boolean; inModal?: boolean }) {
   const ref = useRef<HTMLButtonElement>(null);
-  const inView = useInView(ref);
+  const { isModalOpen } = useModal();
+  const inView = useInView(ref) && (inModal || !isModalOpen);
   const reduced = !!useReducedMotion();
   // Escala solo con mouse: en el celular el toque la dejaba pegada
   const fine = useHasFinePointer();
@@ -218,6 +232,8 @@ export default function Projects() {
   const [canvaModalOpen, setCanvaModalOpen] = useState(false);
   /** Proyecto con el modal de opciones de "Propuesta" abierto */
   const [optionsFor, setOptionsFor] = useState<string | null>(null);
+  /** Material abierto en el visor (PDF o README): va encima de todo lo demás */
+  const [docKey, setDocKey] = useState<DocKey | null>(null);
   const optionsCloseRef = useRef<HTMLButtonElement>(null);
   const expandedCloseRef = useRef<HTMLButtonElement>(null);
   const [clicked, setClicked] = useState(false);
@@ -264,46 +280,72 @@ export default function Projects() {
   const businessProjects = businessProjectsMeta.map((meta) => ({ ...meta, ...projectContentMap[meta.id] }));
   const allProjects = [...digitalProjects, ...businessProjects];
 
+  /* Materiales que se ven adentro del portfolio (DocViewer), como el CV: los PDF con su botón de descarga y los
+     repos con su README y «Ver repo completo». El nombre de descarga es el que queda en la compu de quien lo baja. */
+  const es = lang === "es";
+  const readmeSub = es ? "README del repositorio" : "Repository README";
+  const docs: Record<DocKey, ViewerDoc> = {
+    oneiric: { kind: "pdf", title: "OneiricAi", subtitle: "Pitch · SideQuest Hackathon", src: ONEIRIC_PROPOSAL_URL, fileName: "OneiricAi - Pitch SideQuest.pdf" },
+    budgents: { kind: "pdf", title: "Budgents", subtitle: es ? "Propuesta" : "Proposal", src: BUDGENTS_PROPOSAL_URL, fileName: "Budgents - Propuesta.pdf" },
+    nutriops: { kind: "pdf", title: "NutriOps", subtitle: es ? "Propuesta" : "Proposal", src: NUTRIOPS_PROPOSAL_URL, fileName: "NutriOps - Propuesta.pdf" },
+    imports: { kind: "pdf", title: "Bellido Importaciones", subtitle: es ? "Propuesta" : "Proposal", src: IMPORTS_PROPOSAL_URL, fileName: "Bellido Importaciones - Propuesta.pdf" },
+    nexstockProposal: { kind: "pdf", title: "NexStock", subtitle: es ? "Propuesta formal" : "Formal proposal", src: NEXSTOCK_PROPOSAL_PDF, fileName: "NexStock - Propuesta formal.pdf" },
+    nexstockSlides: { kind: "pdf", title: "NexStock", subtitle: es ? "Presentación" : "Presentation", src: NEXSTOCK_PRESENTATION_PPT, fileName: "NexStock - Presentación.pdf" },
+    zira: { kind: "readme", title: "ZIRA", subtitle: readmeSub, repo: "zira", repoUrl: ZIRA_GITHUB_URL },
+    picantehacka: { kind: "readme", title: t.projects.picantehacka.title, subtitle: readmeSub, repo: "picantehacka", repoUrl: PICANTE_HACKA_GITHUB_URL },
+  };
+  const openDoc = docKey ? docs[docKey] : null;
+
   // Proyectos con más de un material: "Propuesta" abre un modal para elegir
   const proposalOptions: Record<string, { title: string; options: ProposalOption[] }> = {
     picantehacka: {
       title: t.projects.picantehacka.title,
       options: [
-        { href: PICANTE_HACKA_GITHUB_URL, label: lang === "es" ? "Repositorio en GitHub" : "GitHub repository", sub: lang === "es" ? "Código y documentación" : "Code and documentation", logo: githubLogo },
-        { href: PICANTE_HACKA_LINKEDIN_URL, label: lang === "es" ? "Publicación en LinkedIn" : "LinkedIn post", sub: lang === "es" ? "Anuncio del equipo" : "Team announcement", logo: linkedinLogo },
+        { doc: "picantehacka", label: es ? "Repositorio en GitHub" : "GitHub repository", sub: es ? "README del proyecto" : "Project README", logo: githubLogo },
+        { href: PICANTE_HACKA_LINKEDIN_URL, label: es ? "Publicación en LinkedIn" : "LinkedIn post", sub: es ? "Anuncio del equipo" : "Team announcement", logo: linkedinLogo },
       ],
     },
     agrocow: {
       title: "AgroCow",
       options: [
-        { href: AGROCOW_LANDING_URL, label: "Landing Page", sub: lang === "es" ? "Presentación del pitch" : "Pitch presentation", logo: agrocowLogo },
-        { href: AGROCOW_GITHUB_URL, label: lang === "es" ? "Repositorio en GitHub" : "GitHub repository", sub: lang === "es" ? "Código y documentación" : "Code and documentation", logo: githubLogo },
+        { href: AGROCOW_LANDING_URL, label: "Landing Page", sub: es ? "Presentación del pitch" : "Pitch presentation", logo: agrocowLogo },
+        { href: AGROCOW_GITHUB_URL, label: es ? "Repositorio en GitHub" : "GitHub repository", sub: es ? "Código y documentación" : "Code and documentation", logo: githubLogo },
       ],
     },
     nexstock: {
       title: "NexStock",
       options: [
-        { href: NEXSTOCK_PROPOSAL_PDF, label: lang === "es" ? "Propuesta formal" : "Formal proposal", sub: lang === "es" ? "Documento · PDF" : "Document · PDF", logo: nexstockLogo },
-        { href: NEXSTOCK_PRESENTATION_PPT, label: lang === "es" ? "Presentación" : "Presentation", sub: lang === "es" ? "Diapositivas · PDF" : "Slides · PDF", logo: powerpointLogo },
+        { doc: "nexstockProposal", label: es ? "Propuesta formal" : "Formal proposal", sub: es ? "Documento · PDF" : "Document · PDF", logo: nexstockLogo },
+        { doc: "nexstockSlides", label: es ? "Presentación" : "Presentation", sub: es ? "Diapositivas · PDF" : "Slides · PDF", logo: powerpointLogo },
       ],
     },
   };
   const optionsProject = optionsFor ? proposalOptions[optionsFor] : undefined;
 
-  useEffect(() => {
-    setGlobalModalOpen(expandedId !== null || emailModalOpen || canvaModalOpen || optionsFor !== null);
-  }, [expandedId, emailModalOpen, canvaModalOpen, optionsFor, setGlobalModalOpen]);
+  /** Qué hace «Propuesta» de un proyecto (en la tarjeta y en la vista ampliada): opciones o el material directo */
+  const proposalAction = (id: string): (() => void) | undefined => {
+    if (proposalOptions[id]) return () => setOptionsFor(id);
+    const key = allProjects.find((p) => p.id === id)?.proposalDoc;
+    return key ? () => setDocKey(key) : undefined;
+  };
 
-  /* Escape cierra solo la ventana de arriba: "Propuesta" de la vista ampliada abre las opciones o "Mis
-     Asesoramientos" encima, y cerrarlas no tiene que cerrar también el proyecto */
+  useEffect(() => {
+    setGlobalModalOpen(expandedId !== null || emailModalOpen || canvaModalOpen || optionsFor !== null || docKey !== null);
+  }, [expandedId, emailModalOpen, canvaModalOpen, optionsFor, docKey, setGlobalModalOpen]);
+
+  /* Escape cierra solo la ventana de arriba: el visor va encima de todo; "Propuesta" de la vista ampliada abre las
+     opciones o "Mis Asesoramientos" encima, y cerrarlas no tiene que cerrar también el proyecto */
   const overlayOnTop = useRef(false);
+  const docOnTop = useRef(false);
   useEffect(() => {
     overlayOnTop.current = optionsFor !== null || canvaModalOpen || emailModalOpen;
+    docOnTop.current = docKey !== null;
   });
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      if (overlayOnTop.current) { setEmailModalOpen(false); setCanvaModalOpen(false); setOptionsFor(null); }
+      if (docOnTop.current) setDocKey(null);
+      else if (overlayOnTop.current) { setEmailModalOpen(false); setCanvaModalOpen(false); setOptionsFor(null); }
       else setExpandedId(null);
     };
     window.addEventListener("keydown", handleEsc);
@@ -317,7 +359,7 @@ export default function Projects() {
     setExpandedId(null);
   };
 
-  useScrollLock(Boolean(expandedId || emailModalOpen || canvaModalOpen || optionsFor));
+  useScrollLock(Boolean(expandedId || emailModalOpen || canvaModalOpen || optionsFor || docKey));
 
   /* Foco de la vista de un proyecto y del modal de opciones: al abrir va a "Cerrar" y al cerrar vuelve al botón que
      la abrió ("Leer más", "Propuesta"), sin mover la página */
@@ -341,16 +383,8 @@ export default function Projects() {
 
   const handleModalLangToggle = () => setLang(lang === "es" ? "en" : "es");
   const expandedProject = allProjects.find((p) => p.id === expandedId);
-  /** Qué hace "Propuesta" en la vista ampliada: la misma lógica que ProposalButton en la tarjeta */
-  const expandedProposal: "services" | "options" | "link" | null = !expandedProject
-    ? null
-    : expandedProject.id === "asesoramientos"
-      ? "services"
-      : proposalOptions[expandedProject.id]
-        ? "options"
-        : expandedProject.proposalUrl
-          ? "link"
-          : null;
+  /** «Propuesta» de la vista ampliada: lo mismo que en la tarjeta (proposalAction) */
+  const expandedProposal = expandedProject && expandedProject.id !== "asesoramientos" ? proposalAction(expandedProject.id) : undefined;
   const proposalLabel = lang === "es" ? "Propuesta" : "Proposal";
 
   /* Celda de la fila (flex: todas las tarjetas de una fila quedan del mismo alto). data-step-row: parada de la
@@ -363,7 +397,7 @@ export default function Projects() {
         onClick={project.id === "symbiosis" ? handleLockClick : () => setExpandedId(project.id)}
         lang={lang}
         onAsesoramientosClick={() => setCanvaModalOpen(true)}
-        onOptionsClick={proposalOptions[project.id] ? () => setOptionsFor(project.id) : undefined}
+        onProposalClick={proposalAction(project.id)}
         lockControls={project.id === "symbiosis" ? lockControls : undefined}
         locked={project.id === "symbiosis" ? clicked : undefined}
         eager={gridNear}
@@ -454,22 +488,14 @@ export default function Projects() {
                 className="relative modal-surface rounded-3xl overflow-hidden w-full max-w-5xl max-h-[95vh] md:max-h-[90vh] flex flex-col pointer-events-auto">
                 <div className="absolute top-3 right-3 md:top-4 md:right-4 z-50 flex items-center gap-2">
                   {/* "Propuesta" de este proyecto, al lado del idioma, igual que el de la tarjeta: simple, salvo el de
-                     Bellido Asesoramientos, el único que brilla. Lleva al mismo lugar: link directo en otra pestaña,
-                     opciones para elegir el material o "Mis Asesoramientos" (esas dos se abren encima de esta). */}
-                  {expandedProposal === "services" ? (
-                    <AsesoramientosProposalButton label={proposalLabel} onClick={() => setCanvaModalOpen(true)} wrapperClassName="relative" tall />
-                  ) : expandedProposal === "link" ? (
-                    <a href={expandedProject.proposalUrl} target="_blank" rel="noopener noreferrer" className={`py-2.5 ${PROPOSAL_SIMPLE}`}>
+                     Bellido Asesoramientos, el único que brilla. Lleva al mismo lugar, siempre encima de esta ventana:
+                     el material en el visor, las opciones para elegirlo o "Mis Asesoramientos". */}
+                  {expandedProject.id === "asesoramientos" ? (
+                    <AsesoramientosProposalButton label={proposalLabel} onClick={() => setCanvaModalOpen(true)} wrapperClassName="relative" tall inModal />
+                  ) : expandedProposal ? (
+                    <button type="button" aria-haspopup="dialog" onClick={expandedProposal} className={`py-2.5 ${PROPOSAL_SIMPLE}`}>
                       <FileText className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>{proposalLabel}</span>
-                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                      <span className="sr-only">{lang === "es" ? "(se abre en otra pestaña)" : "(opens in a new tab)"}</span>
-                    </a>
-                  ) : expandedProposal === "options" ? (
-                    <button type="button" aria-haspopup="dialog" onClick={() => setOptionsFor(expandedProject.id)} className={`py-2.5 ${PROPOSAL_SIMPLE}`}>
-                      <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>{proposalLabel}</span>
-                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
                     </button>
                   ) : null}
                   <button onClick={handleModalLangToggle} className="flex items-center gap-1.5 px-3 py-2.5 rounded-full glass hover:bg-cyan/20 transition-all touch-manipulation">
@@ -616,28 +642,55 @@ export default function Projects() {
               className="relative modal-surface rounded-2xl p-6 md:p-8 max-w-md w-full max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain shadow-glow-lg"
             >
               <button ref={optionsCloseRef} onClick={() => setOptionsFor(null)} aria-label={lang === "es" ? "Cerrar" : "Close"} className="absolute top-4 right-4 p-2 rounded-full hover:bg-white/10 transition-colors touch-manipulation"><X className="w-5 h-5 text-fg-soft" aria-hidden="true" /></button>
-              <h3 id="proposal-options-title" className="font-display text-2xl md:text-3xl font-bold text-center mb-2 px-8 text-cyan">{optionsProject.title}</h3>
+              {/* Siempre en un renglón: si el título no entra (Tienda “Anti-Hackers” en el celular), la letra se achica lo
+                 justo. 100cqi = ancho libre de este div; 0.56 = ancho medio de una letra de Inter en negrita, con margen.
+                 Los títulos cortos quedan en su tamaño de siempre. */}
+              <div className="mb-2 px-8 [container-type:inline-size]">
+                <h3
+                  id="proposal-options-title"
+                  style={{ "--chars": optionsProject.title.length } as CSSProperties}
+                  className="font-display font-bold leading-[1.25] text-center whitespace-nowrap text-cyan text-[length:min(1.5rem,calc(100cqi/(var(--chars)*0.56)))] md:text-[length:min(1.875rem,calc(100cqi/(var(--chars)*0.56)))]"
+                >
+                  {optionsProject.title}
+                </h3>
+              </div>
               <p className="text-center text-fg-soft text-sm mb-6">{lang === "es" ? "Accedé a los materiales del proyecto:" : "Access the project materials:"}</p>
+              {/* Los materiales propios se abren en el visor, encima de este modal (al cerrarlo se vuelve acá); solo
+                 lo que vive afuera (la publicación de LinkedIn) sale a otra pestaña y lleva la flecha diagonal */}
               <div className="space-y-3">
-                {optionsProject.options.map(({ href, label, sub, logo }) => (
-                  <a key={href} href={href} target="_blank" rel="noopener noreferrer"
-                    className="group flex min-h-[68px] items-center gap-3.5 rounded-2xl border border-cyan/20 bg-cyan/[0.04] px-3.5 py-3 transition-[transform,background-color,border-color,box-shadow] duration-200 ease-out can-hover:hover:-translate-y-0.5 can-hover:hover:border-cyan/50 can-hover:hover:bg-cyan/[0.08] can-hover:hover:shadow-glow active:scale-[0.98] motion-reduce:transform-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan touch-manipulation">
-                    <Image src={logo} alt="" width={88} height={88} className="h-11 w-11 shrink-0 rounded-full shadow-[0_2px_8px_rgb(0_0_0/0.3)]" />
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[15px] font-semibold leading-tight text-fg">{label}</p>
-                      <p className="mt-0.5 text-xs text-fg-muted">{sub}</p>
-                    </div>
-                    <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-cyan/10 text-fg-muted transition-colors can-hover:group-hover:bg-cyan/20 can-hover:group-hover:text-cyan">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                    <span className="sr-only">{lang === "es" ? "(se abre en otra pestaña)" : "(opens in a new tab)"}</span>
-                  </a>
-                ))}
+                {optionsProject.options.map((option) => {
+                  const doc = option.doc;
+                  const inner = (
+                    <>
+                      <Image src={option.logo} alt="" width={88} height={88} className="h-11 w-11 shrink-0 rounded-full shadow-[0_2px_8px_rgb(0_0_0/0.3)]" />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[15px] font-semibold leading-tight text-fg">{option.label}</p>
+                        <p className="mt-0.5 text-xs text-fg-muted">{option.sub}</p>
+                      </div>
+                      <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-cyan/10 text-fg-muted transition-colors can-hover:group-hover:bg-cyan/20 can-hover:group-hover:text-cyan">
+                        {doc ? <ArrowRight className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" />}
+                      </span>
+                    </>
+                  );
+                  return doc ? (
+                    <button key={option.label} type="button" aria-haspopup="dialog" onClick={() => setDocKey(doc)} className={`${OPTION_ROW} w-full text-left`}>
+                      {inner}
+                    </button>
+                  ) : (
+                    <a key={option.label} href={option.href} target="_blank" rel="noopener noreferrer" className={OPTION_ROW}>
+                      {inner}
+                      <span className="sr-only">{lang === "es" ? "(se abre en otra pestaña)" : "(opens in a new tab)"}</span>
+                    </a>
+                  );
+                })}
               </div>
             </m.div>
           </m.div>
         )}
       </AnimatePresence>
+
+      {/* Visor de propuestas y README: encima de todo (de las opciones y de la vista ampliada) */}
+      <DocViewer doc={openDoc} onClose={() => setDocKey(null)} lang={lang} />
     </Section>
   );
 }
@@ -654,7 +707,6 @@ type ProjectCardProps = {
     desc: string;
     fullIntro?: boolean;
     tags: string[];
-    proposalUrl: string;
     imageBg?: string;
     comingSoon?: boolean;
     comingSoonLabel?: string;
@@ -664,8 +716,8 @@ type ProjectCardProps = {
   onClick: () => void;
   lang: string;
   onAsesoramientosClick: () => void;
-  /** "Propuesta" abre el modal para elegir material */
-  onOptionsClick?: () => void;
+  /** Qué abre «Propuesta» (el visor o las opciones); sin esto, la tarjeta no lo lleva */
+  onProposalClick?: () => void;
   /** Solo Symbiosis: animación del candado del ribbon */
   lockControls?: ReturnType<typeof useAnimation>;
   /** Solo Symbiosis: flash rojo mientras se "desbloquea" */
@@ -717,11 +769,13 @@ function useRowShown(cardRef: React.RefObject<HTMLElement>, active: boolean) {
   return shown;
 }
 
-/* Candado del ribbon de Symbiosis: late solo en pantalla y nunca con "reducir movimiento". Es un componente propio
-   para que entrar y salir de pantalla re-dibuje solo el ícono; el sacudón del clic usa los mismos controles. */
+/* Candado del ribbon de Symbiosis: late solo en pantalla, nunca con "reducir movimiento" y tampoco mientras una
+   ventana lo tapa. Es un componente propio para que entrar y salir de pantalla re-dibuje solo el ícono; el sacudón
+   del clic usa los mismos controles. */
 function LockPulse({ controls, locked }: { controls: ReturnType<typeof useAnimation>; locked?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref);
+  const { isModalOpen } = useModal();
+  const inView = useInView(ref) && !isModalOpen;
   const reduced = !!useReducedMotion();
   useEffect(() => {
     if (locked) return;
@@ -738,7 +792,7 @@ function LockPulse({ controls, locked }: { controls: ReturnType<typeof useAnimat
   );
 }
 
-function ProjectCard({ project, index, onClick, lang, onAsesoramientosClick, onOptionsClick, lockControls, locked, eager, sizes }: ProjectCardProps) {
+function ProjectCard({ project, index, onClick, lang, onAsesoramientosClick, onProposalClick, lockControls, locked, eager, sizes }: ProjectCardProps) {
   const cardRef = useRef<HTMLElement>(null);
   const isCarousel = useIsCarousel();
   const rowShown = useRowShown(cardRef, isCarousel);
@@ -753,7 +807,7 @@ function ProjectCard({ project, index, onClick, lang, onAsesoramientosClick, onO
   return (
     <m.article ref={cardRef} {...motionProps} onClick={onClick}
       className="relative glass rounded-2xl overflow-hidden flex flex-col group flex-1 w-full cursor-pointer can-hover:hover:shadow-glow transition-shadow touch-manipulation">
-      <ProposalButton projectId={project.id} url={project.proposalUrl} lang={lang} onAsesoramientosClick={onAsesoramientosClick} onOptionsClick={onOptionsClick} />
+      <ProposalButton projectId={project.id} lang={lang} onAsesoramientosClick={onAsesoramientosClick} onProposalClick={onProposalClick} />
 
       {project.comingSoon && (
         <div className="absolute top-3 left-3 z-30 flex items-center gap-1.5 px-3 py-2 rounded-full bg-black/60 backdrop-blur-sm text-cyan border border-cyan/40 text-xs">
