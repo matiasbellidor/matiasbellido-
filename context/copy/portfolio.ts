@@ -199,7 +199,7 @@ type Copy = {
       emailLine: string;
       /** Motivo opcional: si se elige, el mail sale con su asunto, su primera línea y su placeholder */
       reasonLabel: string;
-      reasons: Record<"job" | "project" | "partnership", { label: string; subject: string; intro: string; placeholder: string }>;
+      reasons: Record<"job" | "project" | "event", { label: string; subject: string; intro: string; placeholder: string }>;
     };
   };
 };
@@ -667,7 +667,7 @@ export const translations: Record<Lang, Copy> = {
         emailLabel: "Tu email",
         emailPlaceholder: "tu@email.com",
         messageLabel: "Mensaje",
-        messagePlaceholder: "Contame en qué te puedo ayudar...",
+        messagePlaceholder: "Contame tu consulta o en qué te puedo ayudar...",
         submit: "Abrir en {provider}",
         hint: "Se abre {provider} con el asunto y el mensaje listos: solo te queda tocar Enviar.",
         copyEmail: "Copiar mi email",
@@ -680,22 +680,22 @@ export const translations: Record<Lang, Copy> = {
         reasonLabel: "Motivo (opcional)",
         reasons: {
           job: {
-            label: "Tengo una propuesta laboral",
+            label: "Trabajo",
             subject: "Portfolio · Propuesta laboral",
             intro: "Te escribo por una propuesta laboral.",
             placeholder: "Contame el puesto, la empresa, la modalidad (remota, presencial o híbrida) y cómo sigue el proceso.",
           },
           project: {
-            label: "Necesito ayuda con un proyecto",
+            label: "Proyecto",
             subject: "Portfolio · Ayuda con un proyecto",
             intro: "Te escribo porque necesito ayuda con un proyecto.",
             placeholder: "Contame qué necesitás, con qué datos contás y para cuándo lo querés.",
           },
-          partnership: {
-            label: "Quiero proponerte una sociedad",
-            subject: "Portfolio · Propuesta de sociedad",
-            intro: "Te escribo para proponerte una sociedad.",
-            placeholder: "Contame la idea, en qué etapa está y qué rol te imaginás para mí.",
+          event: {
+            label: "Evento",
+            subject: "Portfolio · Invitación a un evento o charla",
+            intro: "Te escribo para invitarte a un evento o charla.",
+            placeholder: "Contame del evento o la charla: el tema, la fecha, si es presencial u online y qué te gustaría que cuente.",
           },
         },
       },
@@ -1149,7 +1149,7 @@ export const translations: Record<Lang, Copy> = {
         emailLabel: "Your email",
         emailPlaceholder: "you@email.com",
         messageLabel: "Message",
-        messagePlaceholder: "Tell me how I can help...",
+        messagePlaceholder: "Tell me your question or how I can help...",
         submit: "Open in {provider}",
         hint: "{provider} opens with the subject and message ready: just hit Send.",
         copyEmail: "Copy my email",
@@ -1162,22 +1162,22 @@ export const translations: Record<Lang, Copy> = {
         reasonLabel: "Reason (optional)",
         reasons: {
           job: {
-            label: "I have a job opportunity",
+            label: "Job",
             subject: "Portfolio · Job opportunity",
             intro: "I'm reaching out about a job opportunity.",
             placeholder: "Tell me about the role, the company, the work model (remote, on-site or hybrid) and the next steps.",
           },
           project: {
-            label: "I need help with a project",
+            label: "Project",
             subject: "Portfolio · Help with a project",
             intro: "I'm reaching out because I need help with a project.",
             placeholder: "Tell me what you need, what data you have and when you need it.",
           },
-          partnership: {
-            label: "I want to propose a partnership",
-            subject: "Portfolio · Partnership proposal",
-            intro: "I'm reaching out to propose a partnership.",
-            placeholder: "Tell me the idea, what stage it's at and what role you see for me.",
+          event: {
+            label: "Event",
+            subject: "Portfolio · Event or talk invitation",
+            intro: "I'm reaching out to invite you to an event or talk.",
+            placeholder: "Tell me about the event or talk: the topic, the date, whether it's in person or online and what you'd like me to cover.",
           },
         },
       },
