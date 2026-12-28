@@ -32,6 +32,7 @@ import { useLanguage } from "@/context/copy/portfolio";
 import { useModal } from "@/context/ModalContext";
 import { useScrollLock } from "@/lib/scrollLock";
 import { useModalFocus } from "@/lib/modalFocus";
+import { useAlignRows } from "@/lib/alignRows";
 
 const BUDGENTS_PROPOSAL_URL = "/projects/Imagenes/Budgents.pdf";
 const NUTRIOPS_PROPOSAL_URL = "/projects/Imagenes/NutriOps.pdf";
@@ -242,6 +243,9 @@ export default function Projects() {
      Acá no va estado que cambie al scrollear: re-dibujaría todas las tarjetas mientras entran (eso vive en
      ProjectCard y LockPulse). */
   const gridRef = useRef<HTMLDivElement>(null);
+  /* Cada parte de la tarjeta (data-eq) con el alto de la más alta de su fila: todo arranca a la misma altura. El texto
+     (data-fill) usa el aire que le queda. */
+  useAlignRows("projects", lang);
   const gridNear = useInView(gridRef, { once: true, margin: "800px 0px 800px 0px" });
 
   const projectContentMap: Record<string, typeof t.projects.oneiric> = {
@@ -771,42 +775,43 @@ function ProjectCard({ project, index, onClick, lang, onAsesoramientosClick, onO
         )}
       </div>
       <div className="p-6 flex flex-col flex-1">
-        <p className="text-[10px] uppercase tracking-[0.2em] text-fg-muted mb-2">{project.date} - {project.category}</p>
-        <h3 className="font-display text-xl font-bold mb-2 text-cyan">{project.title}</h3>
-        {project.role && (
-          <div className="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-gradient-to-r from-cyan/15 to-electric/10 border border-cyan/30 mb-3">
-            <Crown className="w-3 h-3 text-cyan" strokeWidth={2} />
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-cyan">{project.role}</span>
-          </div>
-        )}
-        {project.badge && (
-          <div className="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-gradient-to-r from-cyan/15 to-electric/10 border border-cyan/30 mb-3">
-            <Rocket className="w-3 h-3 text-cyan" strokeWidth={2} aria-hidden="true" />
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-cyan">{project.badge}</span>
+        <p data-eq="meta" className="text-[10px] uppercase tracking-[0.2em] text-fg-muted mb-2">{project.date} - {project.category}</p>
+        <h3 data-eq="title" className="font-display text-xl font-bold mb-2 text-cyan">{project.title}</h3>
+        {/* La etiqueta va en una caja (data-eq) para igualar su alto por fila sin estirar la píldora */}
+        {(project.role || project.badge) && (
+          <div data-eq="chip" className="mb-3">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gradient-to-r from-cyan/15 to-electric/10 border border-cyan/30">
+              {project.role ? <Crown className="w-3 h-3 text-cyan" strokeWidth={2} aria-hidden="true" /> : <Rocket className="w-3 h-3 text-cyan" strokeWidth={2} aria-hidden="true" />}
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-cyan">{project.role || project.badge}</span>
+            </div>
           </div>
         )}
         {/* Sin flex-1: estirada con la fila mostraba texto debajo de los "…". mt-auto en los tags los alinea abajo
-           en toda la fila. fullIntro: el primer párrafo entero desde xl, donde entra en el alto de la fila (medido en
-           1280 y 1440 px); más angosto sigue en 3 líneas, porque entero estiraba la fila y dejaba aire en las demás
-           (en el carrusel del celular, 60 px en todas). El resto queda para «Leer más». */}
-        <p className={`text-sm text-fg-soft leading-relaxed mb-4 line-clamp-3 ${project.fullIntro ? "xl:line-clamp-none" : ""}`}>
+           en toda la fila. fullIntro: el primer párrafo entero desde xl (más angosto, entero estiraba la fila y el
+           carrusel del celular); el resto queda para «Leer más». data-fill (useAlignRows): si la fila le deja aire,
+           muestra los renglones que entran ahí en vez de dejarlo vacío. */}
+        <p data-fill="" className={`text-sm text-fg-soft leading-relaxed mb-4 line-clamp-3 ${project.fullIntro ? "xl:line-clamp-none" : ""}`}>
           {project.fullIntro ? project.desc.split("\n\n")[0] : project.desc}
         </p>
-        <div className="mt-auto flex flex-wrap gap-2 pt-3 border-t border-white/5">
+        {/* data-eq: la línea de arriba de los tags queda a la misma altura en toda la fila aunque en una tarjeta
+           ocupen 2 renglones; content-start/items-start los dejan arriba sin estirarlos */}
+        <div data-eq="tags" className="mt-auto flex flex-wrap content-start items-start gap-2 pt-3 border-t border-white/5">
           {project.tags.map((tag) => <span key={tag} className="text-[10px] px-2.5 py-1 rounded-full bg-white/85 font-medium text-cyan border border-cyan/20 dark:bg-electric/10 dark:font-normal">{tag}</span>)}
         </div>
 
         {/* Botón real: la tarjeta entera se abre con el mouse; esto la abre con teclado y lector de pantalla (un
            role="button" en la tarjeta anidaría los botones de Propuesta). Con brillo y flecha en un círculo, para
-           que se vea que abre la vista ampliada. */}
-        <ReadMoreButton
-          className="mt-4"
-          label={project.clickHint ?? (lang === "es" ? "Leer más" : "Read more")}
-          onClick={(e) => {
-            e.stopPropagation();
-            onClick();
-          }}
-        />
+           que se vea que abre la vista ampliada. En su caja (data-eq), abajo: si en una tarjeta el texto ocupa 2
+           renglones («Click para recibir novedades» en 1024 px), los tags de la fila siguen a la misma altura. */}
+        <div data-eq="actions" className="mt-4 flex flex-col justify-end">
+          <ReadMoreButton
+            label={project.clickHint ?? (lang === "es" ? "Leer más" : "Read more")}
+            onClick={(e) => {
+              e.stopPropagation();
+              onClick();
+            }}
+          />
+        </div>
       </div>
     </m.article>
   );
