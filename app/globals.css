@@ -1716,3 +1716,14 @@ html:not(.intro-seen):has(.intro-loader) .hero-reveal {
     opacity: 1;
   }
 }
+
+/* Texto de las tarjetas de Experiencia en el celular: 15 px, más lo que useFitCards le suma a cada tarjeta
+   (--exp-fit) para llenar el alto de la más alta. Desde md se usa text-base. */
+@media (max-width: 767.98px) {
+  .exp-fit {
+    font-size: calc(15px + var(--exp-fit, 0px));
+  }
+  .exp-fit-sm {
+    font-size: calc(13px + var(--exp-fit, 0px));
+  }
+}

@@ -198,6 +198,49 @@ function RoleDetails({ role }: { role: Role }) {
   );
 }
 
+/** En el celular las tarjetas miden lo mismo (la más alta) y las que tienen menos texto lo llenan con letra más
+    grande: cada texto marcado con .exp-fit (globals.css) suma --exp-fit px, de a 0,5 hasta 2, lo más que entre sin
+    que la tarjeta pase el alto de la fila. Lo que sobra lo reparten los puestos y las viñetas (max-md:justify-*).
+    Se rehace al cambiar el ancho, el idioma o cuando termina de cargar la fuente. */
+const FIT_STEP = 0.5;
+const FIT_MAX = 2;
+function useFitCards(carouselRef: RefObject<HTMLElement>, active: boolean, contentKey: string) {
+  useEffect(() => {
+    const root = carouselRef.current;
+    if (!root) return;
+    const boxes = () => Array.from(root.querySelectorAll<HTMLElement>("[data-card-box]"));
+    let frame = 0;
+    const run = () => {
+      frame = 0;
+      for (const box of boxes()) box.style.removeProperty("--exp-fit");
+      if (!active) return;
+      const all = boxes();
+      const height = Math.max(...all.map((box) => box.offsetHeight));
+      for (const box of all) {
+        if (!box.querySelector(".exp-fit, .exp-fit-sm")) continue;
+        let best = 0;
+        for (let fit = FIT_STEP; fit <= FIT_MAX; fit += FIT_STEP) {
+          box.style.setProperty("--exp-fit", `${fit}px`);
+          if (box.offsetHeight > height + 0.5) break;
+          best = fit;
+        }
+        box.style.setProperty("--exp-fit", `${best}px`);
+      }
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(run);
+    };
+    schedule();
+    const ro = new ResizeObserver(schedule);
+    ro.observe(root);
+    document.fonts?.ready.then(schedule);
+    return () => {
+      ro.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [carouselRef, active, contentKey]);
+}
+
 /** Menos de md (768 px): el carrusel de una tarjeta por vez está activo */
 function useIsMobile() {
   const [mobile, setMobile] = useState(false);
@@ -296,6 +339,7 @@ export default function Experience() {
   const eduRef = useRef<HTMLDivElement>(null);
   const coursesRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
+  useFitCards(carouselRef, isMobile, lang);
   const eduSnap = useSnapIndex(eduRef, t.experience.education.length);
   const coursesSnap = useSnapIndex(coursesRef, t.experience.courses.length);
   /** La fila del carrusel ya entró (o está por entrar): aparecen todas sus tarjetas */
@@ -477,16 +521,17 @@ export default function Experience() {
         {/* touch-action pan-x pan-y: el navegador decide por la dirección del gesto (con pan-x solo se trababa el
            vertical). overflow-y-hidden + pb-6 -mb-4: la fila no scrollea en vertical mientras las tarjetas entran
            con y: 20. scroll-pl-* = px-*: el snap alinea cada tarjeta con el margen de la sección.
-           Desde md todas las tarjetas miden lo mismo, la más alta: la fila las estira (align-items: stretch, sin JS).
-           En el celular (una tarjeta por vez) cada una mide lo que necesita (items-start): estiradas, la de Bellido
-           Asesoramientos, que tiene solo los títulos y "Ver logros", dejaba un hueco grande antes del botón. */}
+           Todas las tarjetas miden lo mismo, la más alta: la fila las estira (align-items: stretch, sin JS). En el
+           celular (una tarjeta por vez) las más cortas llenan ese alto sin hueco: la letra un poco más grande, los
+           puestos o las viñetas repartidos en todo el alto (max-md:flex-1 + justify) y, en Bellido Asesoramientos,
+           la modalidad de cada puesto debajo de su título (solo celular). */}
         {/* Región con foco: se recorre con las flechas del teclado (axe: scrollable-region-focusable) */}
         <div ref={carouselRef}
           data-carousel
           tabIndex={0}
           role="region"
           aria-label={t.experience.experienceTitle}
-          className="flex items-start md:items-stretch gap-6 overflow-x-auto overflow-y-hidden snap-x snap-proximity no-scrollbar pb-6 -mb-4 -mx-5 px-5 scroll-pl-5 sm:-mx-6 sm:px-6 sm:scroll-pl-6 md:-mx-16 md:px-16 md:scroll-pl-16"
+          className="flex gap-6 overflow-x-auto overflow-y-hidden snap-x snap-proximity no-scrollbar pb-6 -mb-4 -mx-5 px-5 scroll-pl-5 sm:-mx-6 sm:px-6 sm:scroll-pl-6 md:-mx-16 md:px-16 md:scroll-pl-16"
           style={{
             touchAction: "pan-x pan-y",
             overscrollBehaviorX: "contain",
@@ -540,11 +585,12 @@ export default function Experience() {
                      puesto, así se leen los dos, y "Ver más". La lista va en el flujo: si un resumen no entra, la fila
                      crece (todas las tarjetas miden lo mismo) en vez de cortarlo. */
                   <>
-                    <ol className="flex flex-col border-l border-cyan/20 ml-1.5 min-w-0">
+                    <ol className="flex flex-col border-l border-cyan/20 ml-1.5 min-w-0 max-md:flex-1 max-md:justify-between">
                       {item.roles.map((r, ri) => (
                         <li key={r.title + r.period} className={`group/role relative pl-5 last:pb-0 min-w-0 ${item.preview ? "pb-5" : "pb-4"}`}>
                           <RoleHead role={r} currentLabel={t.experience.current} onOpen={() => openRoles(i, ri)} openLabel={item.preview ? t.experience.seeMore : t.experience.showMore} />
-                          {item.preview && r.summary && <p className="text-sm md:text-base text-fg-soft leading-relaxed mt-2 break-words">{r.summary}</p>}
+                          {r.meta && <p className="exp-fit-sm md:hidden mt-1.5 text-fg-muted leading-snug break-words">{r.meta}</p>}
+                          {item.preview && r.summary && <p className="exp-fit md:text-base text-fg-soft leading-relaxed mt-2 break-words">{r.summary}</p>}
                         </li>
                       ))}
                     </ol>
@@ -555,13 +601,14 @@ export default function Experience() {
                   </>
                 ) : (
                 <>
-                {/* Viñetas alineadas a la izquierda, con el mismo estilo que los puestos de las tarjetas agrupadas;
-                   flex-1 deja las etiquetas al pie, como hacía el párrafo */}
+                {/* Viñetas alineadas a la izquierda, con el mismo estilo que los puestos de las tarjetas agrupadas. Sin
+                   aptitudes (etiquetas) en las tarjetas, pedido de Matías. Todo junto arriba: si la tarjeta es más
+                   corta que la de al lado queda aire abajo, no entre las viñetas (separadas se veía mal). */}
                 {item.bullets ? (
-                  <div className="mb-4 flex-1 min-w-0">
+                  <div className="min-w-0">
                     {/* Frase de apertura opcional, arriba de las viñetas (Arcos Dorados) */}
-                    {item.desc && <p className="text-sm md:text-base text-fg-soft leading-relaxed mb-3 break-words">{item.desc}</p>}
-                    <ul className="text-sm md:text-base text-fg-soft leading-relaxed list-disc pl-4 marker:text-cyan/60 space-y-1 text-left break-words">
+                    {item.desc && <p className="exp-fit md:text-base text-fg-soft leading-relaxed mb-3 break-words">{item.desc}</p>}
+                    <ul className="exp-fit md:text-base text-fg-soft leading-relaxed list-disc pl-4 marker:text-cyan/60 space-y-1 text-left break-words">
                       {item.bullets.map((b) => (
                         <li key={b}>
                           <BulletText text={b} />
@@ -570,13 +617,8 @@ export default function Experience() {
                     </ul>
                   </div>
                 ) : (
-                  <p className="text-sm md:text-base text-fg-soft leading-relaxed mb-4 flex-1">{item.desc}</p>
+                  <p className="exp-fit md:text-base text-fg-soft leading-relaxed flex-1">{item.desc}</p>
                 )}
-                <div className="flex flex-wrap gap-2">
-                  {item.tags.map((tag) => (
-                    <span key={tag} className="text-xs px-3 py-1 rounded-full bg-electric/10 text-cyan border border-cyan/20">{tag}</span>
-                  ))}
-                </div>
                 </>
                 )}
               </div>
